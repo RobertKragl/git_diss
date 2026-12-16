@@ -10,17 +10,19 @@ The general error mechanisms described in Section~\ref{sec:fundamental_measureme
 Current sensing introduces an additional constraint: the insertion resistance must be low enough to preserve the commutation-loop damping.
 The discussion below therefore briefly addresses both measurement accuracy and the probe's influence on the switching transient.
 
-\subsubsection*{Small Signal Response}
-The current probe must support both conventional switching-current measurements and the analysis of the EMC-relevant,high-frequency range.
+\subsubsection*{Small-Signal Response}
+The current probe must support both conventional switching-current measurements and the analysis of the EMC-relevant high-frequency range.
 In the measurements considered here, the switching-current spectrum approaches the noise floor at approximately \SI{120}{MHz}.
 The low-pass channel must therefore have a \SI{-3}{dB} bandwidth above this frequency, while the high-pass channel must retain a rising magnitude response up to \SI{500}{MHz}, the upper limit for EMC-relevant components considered here (Section~\ref{sec:VoltageRequirements}).
 
 Conventional current sensors generally fall short of the high-pass target: typical usable bandwidths are approximately \SIrange{20}{50}{MHz} for commercial Rogowski coils, \SI{10}{MHz} to \SI{100}{MHz} for magnetoresistive sensors, and \SIrange{1}{10}{MHz} for Hall-effect sensors~\cite{xin_review_2022}.
-Custom Rogowski coils with very few turns can reach higher frequencies, but their response is sensitive to position and orientation, requiring careful calibration and controlled placement.
-A shunt-based approach is therefore selected to support high-bandwidth measurements with robust integration into the commutation cell.
+Custom Rogowski coils with very few turns can reach higher frequencies, but their response is sensitive to position and orientation, requiring careful calibration and controlled placement~\cite{wang_transmission_2023}.
+Current transformers achieve bandwidths of a few hundred megahertz but cannot measure DC, are prone to core saturation, and add insertion inductance to the commutation loop~\cite{xin_review_2022}.
+Coaxial shunts provide bandwidths in the gigahertz range but are bulky and likewise increase the commutation-loop inductance~\cite{klever_high-bandwidth_2023}.
+A shunt integrated into the commutation-cell PCB is therefore selected to combine high bandwidth with low insertion impedance and robust integration.
 
-\subsubsection*{Large Signal Response}
-The current probe must capture switching-current peaks, which can substantially exceed the device's nominal current rating, particularly at high temperatures.
+\subsubsection*{Large-Signal Response}
+The current probe must capture switching-current peaks, which can substantially exceed the device's nominal current rating, particularly at high temperatures~\cite{fritz_toward_2020}.
 Unlike the rated blocking voltage used to specify the voltage-probe range, the nominal current does not provide an upper bound for the current-probe range.
 The required range is therefore based on the largest observed peak.
 
@@ -32,37 +34,40 @@ Because current and voltage transients are governed by the same commutation-loop
 \subsubsection*{Loading and Measurement Intrusion}
 The shunt must not materially change the behavior of the switching transient.
 The dominant resonance involves the commutation-loop inductance and the DUT's parasitic capacitances.
-Its quality factor is an EMC-relevant characteristic, so additional damping from the measurement would alter the behavior under investigation.
-As a design rule, the inserted resistance is limited to one tenth of the intrinsic damping resistance of the commutation cell.
+Its quality factor determines the amplitude and decay of the resulting oscillation and is therefore an EMC-relevant characteristic~\cite{kragl_impact_2024}; additional damping from the measurement would alter the behavior under investigation.
+As a design rule, the inserted resistance is limited to one tenth of the intrinsic damping resistance of the commutation cell~\cite{horowitz_art_2015}.
 
-Although recent research points to additional damping mechanisms \cite{GaNRoss}, conventional analyses often treat the switching device's on-state resistance as the dominant contribution to commutation-loop damping.
-Values range from \SIrange{20}{50}{m\ohm} for the considered \SI{750}{V} and \SI{1200}{V} SiC MOSFETs in D2PAK packages~\cite{robert_bosch_gmbh_datasheet_2023,robert_bosch_gmbh_datasheet_2023-1}.
-The sense resistance must therefore not exceed \SI{2}{m\ohm}.
+Although recent research points to additional damping mechanisms \cite{gholizadeh_voltage-dependent_2026}, conventional analyses often treat the switching device's on-state resistance as the dominant contribution to commutation-loop damping.
+Values range from \SIrange{20}{50}{m\Omega} for the considered \SI{750}{V} and \SI{1200}{V} SiC MOSFETs in D2PAK packages~\cite{robert_bosch_gmbh_datasheet_2023,robert_bosch_gmbh_datasheet_2023-1}.
+Applying the one-tenth rule to the lower bound of \SI{20}{m\Omega}, the sense resistance must not exceed \SI{2}{m\Omega}.
 
-Low insertion resistance also limits the bandwidth of an uncompensated shunt, motivating active compensation.
+Low insertion resistance, however, limits the bandwidth of an uncompensated shunt.
+Its parasitic inductance $\mi{L}{shunt}$ forms a zero at $\mi{f}{L} = \mi{R}{shunt}/(2\pi\mi{L}{shunt})$, above which the inductive voltage drop dominates the measured signal.
+For a given parasitic inductance, a smaller resistance therefore lowers this frequency, which motivates active compensation of the shunt response.
 
 \subsubsection*{Parasitic Coupling}
 The coupling mechanisms discussed in Section~\ref{sec:VoltageRequirements} also apply to the current probe.
 Coupling from the switching node is particularly critical because the sensing circuit is placed nearby and operates with higher gain than the voltage probe.
+At \SI{150}{A} and \SI{2}{m\Omega}, the full-scale shunt voltage is only \SI{300}{mV}, so even small coupled disturbances correspond to substantial current errors.
 Layout and shielding must therefore minimize coupling into the sensitive amplification path.
 
 \subsubsection*{Transmission Line Effects}
 The short-line criterion derived in Section~\ref{sec:VoltageRequirements} also applies to the current-sensing circuit.
-At \SI{500}{MHz}, the same FR4 assumption limits non-\SI{50}{\ohm} connections to \SI{2.9}{cm}.
+At \SI{500}{MHz}, the same FR4 assumption limits non-\SI{50}{\Omega} connections to \SI{2.9}{cm}.
 This constraint applies to the interconnections between the shunt element, compensation amplifier, and filter stage.
 These stages must therefore be integrated closely rather than connected through unmatched cables.
 
 \subsubsection*{Output Interface and Signal Routing}
-As in the voltage-probe concept, a \SI{50}{\ohm} output interface is required for the low-pass and high-pass signal paths.
+As in the voltage-probe concept, a \SI{50}{\Omega} output interface is required for the low-pass and high-pass signal paths.
 The milliohm-range shunt cannot directly drive this interface without additional signal conditioning.
 An active stage must therefore provide both the required output level and the defined interface impedance.
 
 \subsubsection*{Isolation for Combined Measurements}
 For standalone current measurements, the probe does not require galvanic isolation.
-Isolation becomes necessary only when commutation current and LISN disturbance voltage are acquired simultaneously: the oscilloscope ground is then fixed to the aluminium base plate and cannot serve as the shunt reference.
-An optically isolated voltage probe can then provide the required separation while retaining the \SI{50}{\ohm} signal interface.
-\\
-\\
+Isolation becomes necessary only when commutation current and LISN disturbance voltage are acquired simultaneously.
+In this case, the LISN measurement fixes the oscilloscope ground to the aluminium base plate, which therefore cannot serve as the shunt reference.
+An optically isolated probe can then transmit the shunt signal while providing the required galvanic separation and retaining the \SI{50}{\Omega} signal interface~\cite{pmk_gmbh_firefly_2022}.
+
 The design requirements are summarized in \tref{tab:CurrentProbeRequirements}.
 
 \begin{table}[htbp]
@@ -79,7 +84,7 @@ The design requirements are summarized in \tref{tab:CurrentProbeRequirements}.
     Peak current & $I_{\mathrm{max}}= \SI{150}{A}$ \\
     Sense resistance & $R_{\mathrm{shunt}}\leq\SI{2}{m\Omega}$ \\
     Internal connections & $l_{\max}\leq\SI{2.9}{cm}$ \\
-    Output interface & \SI{50}{\ohm} \\
+    Output interface & \SI{50}{\Omega} \\
     Galvanic isolation & Required for combined current and LISN measurements \\
     \bottomrule
 \end{tabularx}

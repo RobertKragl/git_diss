@@ -32,11 +32,12 @@ The design comprises three main blocks: a frequency-compensated voltage divider,
 \subsubsection*{Frequency-Compensated Voltage Divider}
 The frequency-compensated voltage divider is the probe's input stage. It attenuates the drain-source voltage of the MOSFET to a level suitable for the subsequent amplifiers while maintaining a flat frequency response over the target bandwidth.
 
-The divider is particularly sensitive to parasitic effects because its high impedance makes even small parasitic capacitances produce significant time constants. At the same time, the physical dimensions must be kept small to satisfy the transmission-line length constraint and limit parasitic inductance. 
+The divider is particularly sensitive to parasitic effects because its high impedance makes even small parasitic capacitances produce significant time constants~\cite{kuhnke_frequency_2023}. 
+At the same time, the physical dimensions must be kept small to satisfy the transmission-line length constraint and limit parasitic inductance. 
 
 
 \begin{table}
-	\caption{Parameter values of frequency compensated voltage divider}
+	\caption{Parameter values of the frequency-compensated voltage divider.}
 	\label{tab:VoltageDividerParameters}
 	\centering
 	\begin{tabular}{lll}
@@ -55,7 +56,7 @@ The divider is particularly sensitive to parasitic effects because its high impe
 
 At low frequencies, the divider ratio is determined by the resistors. 
 At higher frequencies, parasitic capacitances of the resistors and PCB form a capacitive divider whose ratio generally differs from the resistive ratio, resulting in a non-flat frequency response. 
-To form a frequency-compensated voltage divider, capacitors larger than the parasitic capacitances are connected in parallel with the resistors and adjusted so that the effective capacitive and resistive divider ratios match:
+To form a frequency-compensated voltage divider, capacitors larger than the parasitic capacitances are connected in parallel with the resistors and adjusted so that the effective capacitive and resistive divider ratios match~\cite{kuhnke_frequency_2023}:
 
 \begin{equation}
 	\mi{a}{CR} = \frac{\mi{R}{sens}}{\mi{R}{sens} + \mi{R}{HV}} = \frac{\mi{C}{HV,tot}}{\mi{C}{sens} + \mi{C}{HV,tot}}.
@@ -84,8 +85,8 @@ The sense capacitor must provide the required capacitance while maintaining a se
 Commercially available capacitor technologies intended for high-frequency use were evaluated using a VNA within the probe's voltage-divider and unity-gain circuit rather than as standalone components.
 Port 1 was connected to the high-impedance input of the voltage divider, and port 2 to the output of the unity-gain stage.
 The unity-gain stage provides a \SI{50}{\Omega} output impedance.
-Its bandwidth exceeds the capacitor resonance frequencies considered here, as shown in \fref{fig:VNA_rawUG} and discussed below.
-Compared with a direct one-port measurement of the capacitor, this two-port arrangement reduces the influence of de-embedding errors on the estimated parasitic inductance.
+Although its \SI{3}{dB} bandwidth is approximately \SI{320}{MHz}, its transmission remains measurable up to \SI{1}{GHz}, so the capacitor resonances considered here can still be identified, as shown in \fref{fig:VNA_rawUG} and discussed below.
+Compared with a direct one-port measurement of the capacitor, this two-port arrangement reduces the influence of de-embedding errors on the estimated parasitic inductance~\cite{stepins_measuring_2014}.
 The in-circuit measurements therefore provide the basis for the following comparison of capacitor technologies.
 
 \begin{figure}[ht]
@@ -100,7 +101,7 @@ The resonance peaks, in contrast, arise from the interaction of the capacitance 
 The inductance was therefore estimated from the measured capacitance and resonance frequency using the resonance relation given above.
 The resulting inductance estimates in \tref{tab:CapComp} lie between approximately \SI{680}{pH} and \SI{820}{pH}.
 All evaluated capacitors use the same standard 0805 package.
-The similar inductances therefore suggest that package size, rather than capacitor technology, is the dominant factor.
+The similar inductances therefore suggest that package size, rather than capacitor technology, is the dominant factor, which is consistent with the literature~\cite{cain_parasitic_2026}.
 
 \begin{table}[ht]
 	\caption{Comparison of different high-frequency capacitor technologies.}
@@ -122,8 +123,8 @@ The similar inductances therefore suggest that package size, rather than capacit
 The similar package inductances require a sufficiently small capacitance per capacitor to keep the resonance frequency above the target bandwidth of \SI{500}{MHz}.
 Increasing the capacitance of a single capacitor would lower its resonance frequency if the package inductance remained unchanged.
 The total sense capacitance can nevertheless be increased by connecting several of these small-capacitance capacitors in parallel.
-For identical capacitors, the total capacitance ideally increases in proportion to the number of capacitors, while the equivalent parasitic inductance decreases by the same factor.
-Therefore, the resonance frequency should remain unchanged.
+In theory, for identical capacitors, the total capacitance ideally increases in proportion to the number of capacitors, while the equivalent parasitic inductance decreases by the same factor~\cite{horowitz_art_2015}.
+Therefore, the resonance frequency ideally remains unchanged.
 The practical effectiveness of this approach was evaluated using parallel-connected \SI{39}{pF} mica capacitors, as shown in \fref{fig:CsenseParallel}.
 
 \begin{figure}[ht]
@@ -150,15 +151,14 @@ The additional capacitance required is therefore
 This value defines the capacitance to be implemented in each signal path.
 
 The high-voltage capacitor \mi{C}{HV} was implemented as a PCB-integrated parallel-plate capacitor because no available discrete capacitor technology meets both the high-voltage and high-frequency requirements.
-Integration avoids a separate component package and its mounting connections.
-Removing these elements can reduce the associated parasitic inductance.
+Integration avoids a separate component package and its mounting connections, thereby reducing the associated parasitic inductance~\cite{peng_emi_2026}.
 The electrode geometry and connecting traces must nevertheless remain compact to limit inductive effects at high frequencies.
 
 The capacitors in the two signal paths are arranged symmetrically to help maintain matched capacitive-divider ratios.
 \fref{fig:VoltageDividerPCB} shows the electrode arrangement in a cross-section of the probe PCB.
 The positive signal path uses copper areas on the top and second PCB layers.
 The negative signal path uses the corresponding bottom and fifth layers.
-A mismatch in the capacitive-divider ratios would convert part of a common-mode input into a differential signal.
+A mismatch in the capacitive-divider ratios would convert part of a common-mode input into a differential signal~\cite{stimac_analysis_2023}.
 Matching the two ratios is therefore necessary to preserve the probe's CMRR at high frequencies.
 
 \begin{figure}[ht]
@@ -199,16 +199,16 @@ The $RC$ time constant formed by \mi{R}{HV} and the implemented high-voltage cap
 Although the intended response is predominantly capacitive well above this frequency, resistor parasitics can still affect the high-frequency behavior.
 
 The high-voltage resistance is limited to \SI{2}{M\Omega} to reduce the influence of parasitic capacitance on the high-frequency response.
-Problems occured with the parasitic capacitance \mi{C}{\sigma 2,HV}, which forms between the resistor's conductive path and the sense polygon.
+The critical parasitic element is the capacitance \mi{C}{\sigma 2,HV} between the resistor's conductive path and the sense polygon.
 Together with the resistance, this capacitance introduces time constants that can affect the frequency range of interest.
-The selected resistance is therefore lower than the \SI{10}{M\Omega} commonly used in commercial high-voltage probes.
-A thin-film rather than a thick-film resistor is used to further reduce the parasitic effect.
+The selected resistance is therefore lower than the \SI{10}{M\Omega} commonly used in commercial high-voltage probes~\cite{pmk_gmbh_bumblebee_2017}.
+A thin-film rather than a thick-film resistor is used to further reduce the parasitic effect~\cite{ziegler_evaluation_2023}.
 \fref{fig:VoltageDividerPCB_Polygon} also shows the PCB cutout beneath the resistor, which reduces capacitive coupling to the sense polygon.
 The resistance, resistor technology, and PCB geometry are thus selected together to limit the influence of this parasitic capacitance.
 
-\paragraph*{Shielding}
+\paragraph*{Interchannel Shielding}
 Shielding is used to reduce capacitive coupling between the positive and negative signal paths.
-In the earlier four-layer PCB, parasitic capacitance \mi{C}{\sigma 2,sens} coupled the two paths.
+In the earlier four-layer PCB~\cite{kragl_active_2025}, parasitic capacitance \mi{C}{\sigma 2,sens} coupled the two paths.
 \fref{fig:VoltageDividerPCB} shows the shielding layer introduced between the paths in the redesigned six-layer PCB.
 This layer reduces the interchannel coupling identified in the earlier design.
 
@@ -228,13 +228,13 @@ This layer reduces the interchannel coupling identified in the earlier design.
 A unity-gain stage buffers the voltage divider to isolate it from the loading introduced by the subsequent subtractor circuits.
 The divider's output impedance varies with frequency because of the sense capacitance.
 The buffer must therefore combine high input impedance with a low, approximately constant output impedance.
-Low noise and sufficient bandwidth are required to preserve the switching waveform for analyses such as overshoot, \sddt{v}, and \mi{e}{sw}, while also enabling accurate high-frequency measurement.
+Low noise and sufficient bandwidth are required to preserve the switching waveform for analyses such as overshoot, \sddt{v}, and \mi{E}{sw}, while also enabling accurate high-frequency measurement.
 These requirements motivate an architecture that combines DC precision with wide bandwidth.
 
 A composite-loop architecture was selected to combine the complementary characteristics of a precision operational amplifier and a high-speed buffer.
 Precision operational amplifiers provide low offset and drift but have limited gain-bandwidth products.
-High-speed buffers, in contrast, offer multi-gigahertz bandwidth and high slew rates but typically have poorer DC and input impedance characteristics.
-The composite loop assigns low- and high-frequency signal components to separate paths so that each amplifier contributes in its intended frequency range.
+High-speed buffers, in contrast, offer multi-gigahertz bandwidth and high slew rates but typically have poorer DC precision.
+The composite loop assigns low- and high-frequency signal components to separate paths so that each amplifier contributes in its intended frequency range~\cite{carter_op_2009}.
 
 \fref{fig:EME_ESB_UG} shows the composite-loop circuit used to implement the two signal paths.
 The series capacitor \mi{C}{2} and resistor \mi{R}{3} form a high-pass filter at the input of the high-speed buffer \mti{OP}{1}.
@@ -256,7 +256,7 @@ The two paths thus provide high-frequency transmission and low-frequency correct
 		\toprule
 		\textbf{Parameter} & \textbf{Value}\\
 		\midrule
-		\mti{OP}{1} & BUF802 			\\
+		\mti{OP}{1} & BUF802~\cite{texas_instrument_buf802_2021} 			\\
 		\mi{R}{1} & \SI{52.2}{k\Omega}	\\
 		\mi{R}{3} & \SI{30}{\Omega}		\\		
 		\mi{R}{5} & \SI{10}{k\Omega}	\\
@@ -270,7 +270,7 @@ The two paths thus provide high-frequency transmission and low-frequency correct
 		\toprule
 		\textbf{Parameter} & \textbf{Value}\\
 		\midrule
-		\mti{OP}{2} & OPA140 \\
+		\mti{OP}{2} & OPA140~\cite{texas_instrument_opa140_2010}\\
 		\mi{R}{2} & \SI{11}{k\Omega} \\
 		\mi{R}{4} & \SI{2.44}{k\Omega} \\
 		\mi{R}{6} & \SI{2}{k\Omega} \\
@@ -283,18 +283,18 @@ The two paths thus provide high-frequency transmission and low-frequency correct
 
 The low- and high-frequency path gains must match to obtain a flat response through the crossover region.
 The low-frequency gain is set by the input attenuation factor $\alpha$ and the feedback factor $\beta$ of the precision-amplifier path.
-According to the buffer datasheet, matching this gain to the buffer gain $G$ requires
+According to the buffer datasheet~\cite{texas_instrument_buf802_2021}, matching this gain to the buffer gain $G$ requires
 \begin{align}
-	\sfrac{\alpha}{\beta} &= G \\
-	\alpha &= \frac{\mi{R}{2}}{\mi{R}{1} + \mi{R}{2}}  \\
-	\beta &= \frac{\mi{R}{4}}{\mi{R}{4} + \mi{R}{5}}
+	\sfrac{\alpha}{\beta} &= G, \\
+	\alpha &= \frac{\mi{R}{2}}{\mi{R}{1} + \mi{R}{2}},  \\
+	\beta &= \frac{\mi{R}{4}}{\mi{R}{4} + \mi{R}{5}}.
 \end{align}
 Because $G$ varies between devices, the precision amplifier's feedback network must be trimmed during commissioning to satisfy this matching condition.
 
 In addition to matching the paths within each amplifier, the positive and negative unity-gain stages must have equal overall gains.
 Device-to-device gain variations and unequal loading by the subtractor can cause an interchannel gain mismatch.
 A voltage divider formed by \mi{R}{8} and \mi{R}{9} is therefore trimmed during commissioning to balance the two channels.
-Any residual mismatch converts a common-mode input into a non-zero differential output and degrades the CMRR.
+Any residual mismatch converts a common-mode input into a non-zero differential output and degrades the CMRR~\cite{stimac_analysis_2023}.
 
 \fref{fig:VNA_rawUG} shows the small-signal frequency response of the unity-gain stage measured using a VNA.
 The magnitude of $\mi{S}{21}$ is approximately \SI{-2.2}{dB} at low frequencies and exhibits a small peak of approximately \SI{-1.6}{dB} near \SI{3.6}{MHz}.
@@ -333,7 +333,7 @@ This high-pass response enables analysis of the EMC-relevant device behavior usi
 
 \subsubsection*{Low-Pass Subtractor}
 The low-pass subtractor uses a conventional differential-amplifier topology to subtract the two buffered divider signals.
-\fref{fig:EME_ESB_LP} shows the equivalent circuit implemented with the OPA817 operational amplifier.
+\fref{fig:EME_ESB_LP} shows the equivalent circuit implemented with the OPA817 operational amplifier~\cite{carter_op_2009}.
 \tref{tab:ComponentsLowPass_Voltage} lists the component values that determine its nominal differential gain.
 
 \begin{figure}[ht]
@@ -350,7 +350,7 @@ The low-pass subtractor uses a conventional differential-amplifier topology to s
 		\toprule
 		\textbf{Parameter} & \textbf{Value}\\
 		\midrule
-		\mti{OP}{LP} & OPA817 		\\
+		\mti{OP}{LP} & OPA817~\cite{texas_instrument_opa817_2022}\\
 		\mi{R}{10} & \SI{180}{\Omega}\\
 		\mi{R}{11} & \SI{180}{\Omega}\\		
 		\mi{R}{12} & \SI{180}{\Omega}\\
@@ -369,17 +369,17 @@ The low-pass subtractor uses a conventional differential-amplifier topology to s
 	\end{tabular}
 \end{table}
 
-For an ideal operational amplifier, the circuit gives the output voltage
+For an ideal operational amplifier, the circuit gives the output voltage~\cite{carter_op_2009}
 \begin{equation}
-	\mi{v}{LP} = \mi{v}{UG+}\cdot\frac{\mi{R}{11}}{\mi{R}{10}+\mi{R}{11}}\cdot\frac{\mi{R}{12}+\mi{R}{13}}{\mi{R}{12}} - \mi{v}{UG-}\cdot\frac{\mi{R}{13}}{\mi{R}{12}} 
+	\mi{v}{LP} = \mi{v}{UG+}\cdot\frac{\mi{R}{11}}{\mi{R}{10}+\mi{R}{11}}\cdot\frac{\mi{R}{12}+\mi{R}{13}}{\mi{R}{12}} - \mi{v}{UG-}\cdot\frac{\mi{R}{13}}{\mi{R}{12}}.
 \end{equation}
 For a symmetric resistor design, where $\mi{R}{10} = \mi{R}{12}$ and $\mi{R}{11} = \mi{R}{13}$, this simplifies to
 \begin{equation}
-	\mi{v}{LP} = \frac{\mi{R}{11}}{\mi{R}{10}} \cdot (\mi{v}{UG+} - \mi{v}{UG-})
+	\mi{v}{LP} = \frac{\mi{R}{11}}{\mi{R}{10}} \cdot (\mi{v}{UG+} - \mi{v}{UG-}).
 \end{equation}
 The equal resistor values in \tref{tab:ComponentsLowPass_Voltage} therefore give a nominal differential gain of unity.
 This gain describes the subtractor output before the series resistor \mi{R}{14}.
-With a \SI{50}{\ohm} oscilloscope input, the voltage measured at the low-pass output is
+With a \SI{50}{\Omega} oscilloscope input, the voltage measured at the low-pass output is
 \begin{equation}
 	\mi{v}{LP,osci} = \mi{v}{LP}\cdot\frac{\mi{R}{osci}}{\mi{R}{14}+\mi{R}{osci}} = \mi{v}{LP}\cdot\frac{50}{10+50} \approx 0.83\mi{v}{LP},
 \end{equation}
@@ -410,7 +410,7 @@ This small-signal bandwidth is distinct from the approximately \SI{120}{MHz} usa
 The high-pass subtractor uses two cascaded high-pass stages to obtain the \SI{+40}{dB/dec} response required by the method introduced in Chapter~\ref{ch:Methods}.
 A third stage converts the differential signal to a single-ended output.
 \fref{fig:EME_ESB_HP} shows the equivalent circuit of this three-stage implementation.
-\tref{tab:ComponentsHighPass_Voltage} lists the component values used in the circuit.
+\tref{tab:ComponentsHighPass_Voltage} lists the component values used in the circuit, which is built around LMH5401~\cite{texas_instrument_lmh5401_2014} and THS4302~\cite{texas_instrument_ths4302_2002} amplifiers.
 Corresponding components in the positive and negative signal paths have equal nominal values to maintain symmetry.
 
 \begin{figure}[ht]
@@ -427,7 +427,7 @@ Corresponding components in the positive and negative signal paths have equal no
 		\toprule
 		\textbf{Parameter} & \textbf{Value}\\
 		\midrule
-		\mti{OP}{HP1} & LMH5401 		\\
+		\mti{OP}{HP1} & LMH5401~\cite{texas_instrument_lmh5401_2014}\\
 		\mi{C}{7}, \mi{C}{8} & \SI{6}{pF}\\
 		\mi{R}{15}, \mi{R}{16} & \SI{10}{\Omega}\\
 		\mi{R}{17}, \mi{R}{18} & \SI{400}{\Omega}\\	
@@ -441,7 +441,7 @@ Corresponding components in the positive and negative signal paths have equal no
 		\toprule
 		\textbf{Parameter} & \textbf{Value}\\
 		\midrule
-		\mti{OP}{HP2} & LMH5401 		\\
+		\mti{OP}{HP2} & LMH5401~\cite{texas_instrument_lmh5401_2014} 		\\
 		\mi{C}{9}, \mi{C}{10} & \SI{6}{pF}\\
 		\mi{R}{21}, \mi{R}{22} & \SI{10}{\Omega}\\		
 		\mi{R}{23}, \mi{R}{24} & \SI{200}{\Omega}\\		
@@ -455,7 +455,7 @@ Corresponding components in the positive and negative signal paths have equal no
 		\toprule
 		\textbf{Parameter} & \textbf{Value}\\
 		\midrule
-		\mti{OP}{HP3} & THS4302\\
+		\mti{OP}{HP3} & THS4302~\cite{texas_instrument_ths4302_2002}\\
 		\mi{R}{27} & \SI{50}{\Omega}\\		
 		\mi{R}{28} & \SI{200}{\Omega}\\
 		\mi{R}{g} & \SI{50}{\Omega}\\		
@@ -468,7 +468,7 @@ Corresponding components in the positive and negative signal paths have equal no
 The voltage at the oscilloscope is determined by the three stage gains and the output-loading factor.
 It can be calculated as
 \begin{equation}
-	\mi{v}{HP,osci} = \mi{G}{HP1} \cdot \mi{G}{HP2} \cdot \mi{G}{HP3} \cdot \mti{G}{out} \cdot (\mi{v}{UG+} - \mi{v}{UG-})
+	\mi{v}{HP,osci} = \mi{G}{HP1} \cdot \mi{G}{HP2} \cdot \mi{G}{HP3} \cdot \mti{G}{out} \cdot (\mi{v}{UG+} - \mi{v}{UG-}),
 \end{equation}
 with the stage voltage gains and output-loading factor
 \begin{align}
@@ -477,7 +477,7 @@ with the stage voltage gains and output-loading factor
 	\mi{G}{HP3} &= \frac{\mi{R}{f}}{\mi{R}{out}+\mi{R}{26}+\mi{R}{g}}\\
 	\mti{G}{out} &= \frac{\mi{R}{osci}}{\mi{R}{29}+\mi{R}{osci}} = \frac{50}{10+50} \approx 0.83.
 \end{align}
-Here, \mi{R}{osci} is the \SI{50}{\ohm} oscilloscope input resistance and \mi{R}{29} is the final series resistor.
+Here, \mi{R}{osci} is the \SI{50}{\Omega} oscilloscope input resistance and \mi{R}{29} is the final series resistor.
 Well below both $RC$ pole frequencies, each of the first two stages contributes an approximately \SI{+20}{dB/dec} magnitude slope.
 Their product therefore yields the target \SI{+40}{dB/dec} response, while the third stage provides frequency-independent gain in this idealized representation.
 
@@ -493,7 +493,7 @@ Implementing a second-order response in a single stage would require a different
 The gain distribution must therefore balance the available signal headroom against the noise contributions of subsequent stages.
 
 Sufficient gain in the preceding stages reduces the input-referred noise contributions of later stages.
-For a cascade described by stage noise factors and available power gains, Friis' formula expresses this relation as
+For a cascade described by stage noise factors and available power gains, Friis' formula expresses this relation as~\cite{carter_op_2009}
 \begin{equation}
 	\mi{F}{total} = \mi{F}{1} + \frac{\mi{F}{2}-1}{\mi{G}{P,1}} + \frac{\mi{F}{3}-1}{\mi{G}{P,1}\cdot\mi{G}{P,2}} + \cdots
 \end{equation}
@@ -514,17 +514,18 @@ This alternative yielded a lower SNR, supporting the use of a dedicated differen
 \fref{fig:VNA_rawHP} shows the small-signal frequency response of the high-pass subtractor measured using a VNA.
 The magnitude of the measured forward transmission $\mi{S}{21}$ rises with an approximately \SI{+40}{dB/dec} slope between \SI{20}{MHz} and \SI{560}{MHz}.
 A broad maximum of approximately \SI{35}{dB} occurs between \SI{700}{MHz} and \SI{800}{MHz}.
-The leveling off is consistent with the finite gain-bandwidth product of the LMH5401 amplifiers, specified as \SI{8}{GHz}.
-The gain required by the high-pass stages increases with frequency, while the finite gain-bandwidth product limits the bandwidth available at higher gains.
+Two effects contribute to this leveling off.
+First, the \SI{880}{MHz} pole of $\mi{G}{HP2}$ reduces the slope of the second stage towards \SI{0}{dB/dec} in this frequency range.
+Second, the gain required by the high-pass stages increases with frequency, whereas the finite gain-bandwidth product of the LMH5401 amplifiers, specified as \SI{8}{GHz}~\cite{texas_instrument_lmh5401_2014}, limits the bandwidth available at higher gains.
 The response therefore levels off when the increasing gain requirement can no longer be maintained within the available amplifier bandwidth.
 
-The measured response therefore supports the use of the high-pass path for analyzing EMC-relevant signal components of SiC MOSFETs.
+Because the \SI{+40}{dB/dec} slope is maintained up to \SI{560}{MHz}, the measured response supports the use of the high-pass path for analyzing EMC-relevant signal components of SiC MOSFETs.
 
 \subsubsection*{Shielding Concept and Implementation}
 
 Shielding is required to limit parasitic coupling between the probe and its environment.
-The nearby switching node is the primary interference source because changes in its potential can couple capacitively into the probe circuitry.
-A grounded enclosure is therefore used to reduce this coupling.
+The nearby switching node is the primary interference source because changes in its potential can couple capacitively into the probe circuitry~\cite{ott_noise_1988}.
+A grounded enclosure is therefore used to reduce this coupling~\cite{morrison_grounding_2007}.
 
 \fref{fig:Pic_EMEProbe} shows the metal housing used to implement the shielding.
 The housing is connected to analog ground and, through this connection, to oscilloscope ground.

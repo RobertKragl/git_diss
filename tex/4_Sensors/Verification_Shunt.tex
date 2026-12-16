@@ -5,126 +5,155 @@
 \subsection{Verification}
 \label{sec:CurrentVerification}
 
-This section verifies the active current shunt in both the frequency and time domain.
-Because the shunt is intended to resolve high-frequency commutation currents while preserving the low-frequency switching waveform, the verification must demonstrate not only the expected transfer behavior of the two filter paths, but also the overall usability of the probe in a measurement setup with finite source impedance and strong common-mode disturbance.
+This section characterizes the active current shunt in the frequency and time domains and establishes the limits of its verification.
+The shunt combines a low-pass path for the switching waveform with a high-pass path for high-frequency commutation currents.
+Assessing its performance therefore requires measurements of both transfer functions and tests under switching conditions, where parasitic coupling and common-mode disturbances can affect the result.
 
-Accordingly, the verification is divided into a small-signal characterization using a vector network analyzer (VNA) and a large-signal validation using a passive shunt reference measurement.
-The small-signal tests confirm the transfer functions of the low-pass and high-pass channels, while the large-signal tests assess the probe response under realistic switching conditions and verify that the active shunt does not introduce relevant distortion into the measured waveform.
+The verification proceeds from controlled small-signal measurements to tests in the intended switching environment.
+A vector network analyzer (VNA) characterizes the frequency response of both channels.
+A passive shunt then provides an independent reference for the low-pass waveform during switching, while common-mode and shielding tests assess sensitivity to parasitic error sources.
+Noise measurements characterize the frequency-dependent measurement floor.
+No independent large-signal reference is available for the high-pass channel, so its accuracy under switching conditions cannot be verified.
 
-\textbf{Small-Signal:}
 
-The VNA measurements of the low-pass and high-pass channels are shown in \fref{fig:VNA_Shunt_LP} and \fref{fig:VNA_Shunt_HP}.
-For the low-pass path, the measured transfer includes the complete signal chain from the passive shunt through the compensation amplifier and low-pass filter to the VNA input.
-The low-pass channel exhibits a bandwidth of \mi{f}{3dB} = \SI{475}{MHz} before the gain begins to rise.
-Compared with the compensation-amplifier transfer function in \fref{fig:VNA_AShunt_comp_S}, this gain increase occurs at a higher frequency.
-The reason is that the higher gain delays the point at which the secondary parasitic transmission path becomes dominant.
-This bandwidth is more than sufficient for the intended SiC discrete-device measurements, where the noise floor typically starts to rise around \SI{100}{MHz}.
-	
+\subsubsection*{Small-Signal Verification}
+Small-signal verification characterizes the frequency response of both channels using a VNA.
+The measurement includes the complete signal chain from the passive shunt through the compensation amplifier to the low-pass or high-pass output.
+Unlike the voltage-probe verification, which characterizes two differential input paths separately, this measurement excites the shunt through its single-ended MMCX measurement port and acquires a single-ended output.
+Consequently, only one VNA measurement is shown for each channel.
+
+Unlike in the high-input-impedance voltage-probe measurement in \eref{eq:TF_DAVP}, the VNA port termination cannot be neglected when calculating the current-shunt transfer function.
+The conversion from shunt current to output voltage must account for the VNA port impedance, $\mi{Z}{0} = \SI{50}{\Omega}$.
+Accordingly, the shunt's transfer function is
+
+\begin{align}
+    \mi{a}{shunt} 	&= \frac{\mi{v}{out}}{\mi{i}{shunt}} \\
+					&= \mi{Z}{0}\cdot \frac{\mi{S}{21}}{1-\mi{S}{11}},
+	\label{eq:TF_Shunt}
+\end{align}
+where \mi{v}{out} denotes the output voltage of the low-pass or high-pass channel.
+
+The VNA measurement of the complete low-pass path is shown in \fref{fig:VNA_Shunt_LP}.
+The low-pass channel exhibits a bandwidth of $\mi{f}{3dB} = \SI{475}{MHz}$ before the gain begins to rise.
+This rise occurs at a higher frequency than in the compensation-amplifier response in \fref{fig:VNA_AShunt_comp}, which leaves the \SI{3}{dB} band at \SI{369}{MHz}.
+The parasitic transmission path identified in \fref{fig:VNA_AShunt_comp_S} therefore becomes dominant only at higher frequencies in the complete low-pass channel.
+The measured low-pass bandwidth therefore exceeds the \SI{120}{MHz} requirement in \tref{tab:CurrentProbeRequirements}.
+
 \begin{figure}[ht]
 	\centering
 	\input{"figures/5_CurrentProbe/VNA_Shunt_LP.tex"}
-	\caption{VNA measurement of low-pass of active current shunt.}\label{fig:VNA_Shunt_LP}
+	\caption{VNA measurement of the low-pass channel of the active current shunt.}\label{fig:VNA_Shunt_LP}
 \end{figure}
 
-The S-parameter measurement of the high-pass channel is shown in \fref{fig:VNA_Shunt_HP}.
-The high-pass channel exhibits an approximately linear gain increase of \SI{+40}{dB/dec} from \SI{10}{MHz} to \SI{350}{MHz}, where it begins to roll off due to the limited bandwidth of the employed amplifiers.
+The high-pass channel exhibits a rising response with a slope of approximately \SI{+40}{dB/dec} from \SI{10}{MHz} to \SI{350}{MHz}, as shown in \fref{fig:VNA_Shunt_HP}.
+Above \SI{350}{MHz}, the response begins to roll off because of the finite gain-bandwidth product of the employed amplifiers~\cite{analog_devices_ada4927_2016}.
 The rising response therefore does not extend to the \SI{500}{MHz} design target.
+Reducing the gain could extend the bandwidth, but would leave insufficient amplification for the high-pass signal to rise above the measurement floor.
+The usable range nevertheless covers the \SIrange{180}{340}{MHz} band in which the high-pass channel of the voltage probe is independently verified, so that voltage and current spectra can be compared within this band.
 
 \begin{figure}[ht]
 	\centering
 	\input{"figures/5_CurrentProbe/VNA_Shunt_HP.tex"}
-	\caption{VNA measurement of high-pass of active current shunt.}\label{fig:VNA_Shunt_HP}
+	\caption{VNA measurement of the high-pass channel of the active current shunt.}\label{fig:VNA_Shunt_HP}
 \end{figure}
 
-For the transfer-function calculation of the current shunt, the \SI{50}{\Omega} VNA port termination cannot be neglected, unlike in the voltage-probe case with high input impedance in \eref{eq:TF_probe}.
-Therefore, the shunt transfer function is derived from the impedance matrix $Z$, which is obtained from the measured VNA $S$-parameter matrix.
-Accordingly, \mi{a}{shunt} is calculated as
-
-\begin{align}
-    \mi{a}{shunt} &= \frac{\mi{v}{LP}}{\mi{i}{shunt}} \\
-					&= \mi{Z}{21}\cdot \frac{1}{1+\frac{\mi{Z}{22}}{\SI{50}{\Omega}}}
-	\label{eq:TF_Shunt}
-\end{align}
 
 
+\subsubsection*{Large-Signal Verification with a Passive Reference Shunt}
+Large-signal verification compares the active current shunt with a passive reference during switching.
+Unlike for the voltage probe, the available pulse generator cannot provide an independent high-frequency current reference.
+A \SI{40}{A} pulse at \SI{400}{V} would require a load of approximately \SI{10}{\Omega} that withstands a pulse power of \SI{16}{kW} and simultaneously provides an attenuated \SI{50}{\Omega} reference output.
+No such attenuator is available for this setup.
+The passive shunt therefore permits comparison of the low-pass waveforms, while the high-pass channel remains characterized only by small-signal VNA measurements; its accuracy under switching conditions cannot be verified.
 
-\textbf{Large-Signal Verification with a High-Ohmic Passive Shunt:}
-For the active current shunt, no dedicated \SI{50}{\Omega} pulse generator is available because no suitable high-frequency attenuator with low input impedance and \SI{50}{\Omega} output is available.
-For verification at \SI{60}{A}, an input resistance of approximately \SI{13}{\Omega} would be required, which is not available.
-
-Therefore, the large-signal verification is performed together with the verification of parasitic coupling and common-mode errors.
-This approach has the disadvantage that only the low-pass channel can be verified, since no reference measurement is available for the high-pass channel.
+A \SI{250}{m\Omega} passive shunt serves as the reference.
+The active and passive shunts are placed in the commutation loop by replacing the D2PAK source connectors with SMD shunts.
+A semi-rigid coaxial SMA cable provides the signal pick-up.
+The setup is shown in \fref{fig:Diss_Pic_PShunt}.
+The reference resistance exceeds the insertion-resistance limit of \tref{tab:CurrentProbeRequirements} and therefore increases the damping of the commutation loop.
+Because both shunts measure the same current simultaneously, this additional damping does not affect the comparison, but the recorded waveforms are not representative of the undisturbed commutation cell.
 
 \begin{figure}[ht]
 	\centering
 	\tikzsetnextfilename{Diss_Pic_PShunt}
-	\includegraphics[scale=1]{figures/5_CurrentProbe/Diss_Pic_PShunt.pdf}
-	\caption{Realization of the passive shunt for verification.}\label{fig:Diss_Pic_PShunt}
+	\import{./figures/5_CurrentProbe/}{"Diss_Pic_PShunt.pdf_tex"}
+	\caption{Passive \SI{250}{m\Omega} reference shunt used for verification.}\label{fig:Diss_Pic_PShunt}
 \end{figure}
 
-As a reference, a high-ohmic shunt with \SI{250}{m\Omega} is used.
-Its transfer function is shown in \fref{fig:VNA_PShunt}, where it exhibits a \mi{f}{3dB} bandwidth of \SI{385}{MHz}, which is sufficient for the low-pass verification.
-The shunts are placed in the commutation loop by replacing the D2PAK source connectors with SMD shunts, while a semi-rigid coaxial SMA cable is used as the pick-up.
-A photograph of the setup is shown in \fref{fig:Diss_Pic_PShunt}.
+The reference shunt's VNA measurement is shown in \fref{fig:VNA_PShunt}.
+Its bandwidth of $\mi{f}{3dB} = \SI{385}{MHz}$ is sufficient for the low-pass comparison up to the \SI{120}{MHz} target.
 
 \begin{figure}[ht]
 	\centering
 	\input{"figures/5_CurrentProbe/VNA_PShunt.tex"}
-	\caption{VNA measurement of \SI{250}{m\Omega} passive shunt.}\label{fig:VNA_PShunt}
+	\caption{VNA measurement of the \SI{250}{m\Omega} passive reference shunt.}\label{fig:VNA_PShunt}
 \end{figure}
 
 
-The measured current waveforms for a classical double-pulse test are shown in \fref{fig:MS_Current_AvsPShunt_TD}, comparing the low-pass of the active shunt with the passive shunt.
-In addition, the common-mode error of the active shunt is plotted.
-It is obtained by connecting both inputs of the active shunt to the same source potential, which should ideally produce zero output.
+A double-pulse test compares the active shunt's low-pass waveform with the passive reference to assess large-signal distortion and parasitic coupling under switching conditions.
+A separate common-mode test connects both inputs of the active shunt to the same source potential, so the differential input is zero and the ideal output is also zero.
+The reference waveform, low-pass response, and residual common-mode output are shown together in \fref{fig:MS_Current_AvsPShunt_TD}.
 
 \begin{figure}[ht]
 	\centering
 	\tikzsetnextfilename{MS_Current_AvsPShunt_TD}
 	\includegraphics[scale=1]{figures/5_CurrentProbe/MS_Current_AvsPShunt_TD.pdf}
-	\caption{Time-domain verification using a passive shunt.}\label{fig:MS_Current_AvsPShunt_TD}
+	\caption{Time-domain comparison of the active shunt's low-pass channel with the passive reference shunt, including the residual output under common-mode excitation.}\label{fig:MS_Current_AvsPShunt_TD}
 \end{figure}
 
-The measured waveforms show very good agreement between the active and passive shunts, both in the transient slope and in the observed overvoltage.
-Only a small deviation appears in the second period of the main oscillation.
-This deviation cannot be attributed to common-mode error, which is clearly much smaller.
-It is therefore most likely caused by residual capacitive coupling from the voltage transient into the current shunt.
+The active and passive shunts show close agreement in the transient slope and observed overshoot.
+A small deviation appears in the second period of the main oscillation.
+The common-mode output is much smaller than this deviation and therefore does not account for it.
+Residual capacitive coupling from the voltage transient into the current shunt is a possible cause.
+The parasitic inductance and the finite bandwidth of the reference shunt and its pick-up may also contribute, so the deviation cannot be attributed unambiguously to the active shunt.
 
 
-To determine how much the shield of the probe influences the measurement, a measurement with and without the shield is performed, the results of which are shown in \fref{fig:Influence_Current_Shield_TD} and \fref{fig:Influence_Current_Shield_FD}.
-The influence of the capacitive coupling is barely visible in the time domain, where the unshielded measurement shows only a slightly higher overshoot and ringing.
-However, when the frequency domain is considered, high differences in the two measurements can be seen.
-This indicates that the shield mainly shields the high-pass path of the active shunt, which is more sensitive to coupling due to smaller signals and higher gains.
+The effect of shielding is assessed by comparing measurements with and without the probe shield.
+The time-domain waveforms in \fref{fig:Influence_Current_Shield_TD} differ only slightly: the unshielded measurement shows more overshoot and ringing.
+In the frequency domain, the difference is more pronounced, as shown in \fref{fig:Influence_Current_Shield_FD}.
+The stronger high-frequency effect suggests that shielding is particularly important for the high-pass path, where smaller signals and higher gain increase sensitivity to coupling.
 
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/5_CurrentProbe/Influence_Shield_TD.pdf}
-	\caption{Time-domain measurement results of PMTX05, at 800V, 30A room temperature, influence of the shield on the measurement.}\label{fig:Influence_Current_Shield_TD}
+	\caption{Time-domain current measurements with and without the probe shield (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Influence_Current_Shield_TD}
 \end{figure}
 
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/5_CurrentProbe/Influence_Shield_FD.pdf}
-	\caption{Frequency-domain measurement results of PMTX05, at 800V, 30A room temperature, influence of the shield on the measurement.}\label{fig:Influence_Current_Shield_FD}
+	\caption{Frequency-domain current measurements with and without the probe shield (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Influence_Current_Shield_FD}
 \end{figure}
 
-\textbf{Noise Performance Characterization:}
-The final step of this section is not a strict verification, but rather a characterization of the shunt's noise behavior.
-This analysis is important because the active current shunt combines a low-pass path optimized for the switching waveform with a high-pass path intended to resolve the commutation transient.
-The key question is therefore whether the additional gain and bandwidth of the active path raise the noise floor in a way that degrades the measurement of either the low-frequency current waveform or the high-frequency current spike.
+\subsubsection*{Noise Performance Characterization}
+Noise characterization assesses how the active current shunt and the oscilloscope contribute to the measurement floor.
+This distinction is particularly important for the high-pass channel, which amplifies small high-frequency current components along with noise.
 
-Figure~\ref{fig:MS_Current_Noise} shows the frequency-domain noise of the active shunt for an acquisition length corresponding to the pulse-train duration used later in the measurement campaign.
-To separate probe noise from the oscilloscope contribution, the measurement is performed for four conditions: the active shunt at the oscilloscope resolution used for subsequent signal measurements, the oscilloscope alone at the same resolution, the active shunt with full ADC resolution, and the oscilloscope alone with full ADC resolution.
-This decomposition makes it possible to distinguish the intrinsic probe-noise floor from the quantization-noise floor of the acquisition system.
-
-In the low-frequency range, the observed noise is dominated by the oscilloscope quantization floor.
-With increasing frequency, however, the active shunt exhibits a gradual rise in noise that follows the gain characteristic of the high-pass channel.
-This behavior is consistent with the principle already discussed for the voltage probe: the high-pass path amplifies both the desired signal and the input-referred noise, so the noise floor follows the slope of the transfer function.
-However, because the shunt amplifiers provide higher gain than the voltage-probe stage, the thermal noise of the operational amplifiers becomes dominant over the oscilloscope quantization noise at a lower frequency, namely around \SI{120}{MHz} instead of \SI{220}{MHz}. 
+As for the voltage probe, four measurement configurations separate the shunt's noise contribution from that of the oscilloscope at two vertical resolution settings.
+Each uses an acquisition length corresponding to the pulse-train duration in the subsequent measurements.
+At the vertical resolution used for switching signals, \fref{fig:MS_Current_Noise} compares the noise spectra with the active shunt connected and with the oscilloscope alone.
+The same comparison is repeated at full ADC resolution.
+Together, these measurements show where probe noise exceeds the oscilloscope quantization floor.
 
 \begin{figure}[hbt]
 	\centering
 	\includegraphics[scale=1]{figures/5_CurrentProbe/Diss_Current_NoiseContribution.pdf}
-	\caption{Frequency-domain measurement of the noise behavior of the high-pass of the active current shunt.}\label{fig:MS_Current_Noise}
+	\caption{Frequency-domain noise spectra of the active current shunt and oscilloscope alone at switching-measurement and full-ADC resolution settings.}\label{fig:MS_Current_Noise}
 \end{figure}
+
+At low frequencies, the measured noise is dominated by the oscilloscope quantization noise at the vertical resolution used for switching signals (HV Resolution).
+With increasing frequency, the shunt contribution (Probe + Full Resolution) rises with the high-pass response and exceeds this quantization noise at approximately \SI{120}{MHz}.
+The voltage probe shows a similar trend in \fref{fig:Diss_Voltage_NoiseContribution}, but there the probe noise becomes dominant only at approximately \SI{200}{MHz}.
+The earlier crossover for the current shunt is consistent with its higher amplifier gain and its different input stage (compensation amplifier instead of unity-gain buffer).
+The intrinsic noise of the oscilloscope front end (Full Resolution) never dominates the measured spectra.
+As with the voltage-probe spectra, high-pass current spectra must be interpreted relative to the noise floor under the chosen acquisition settings, and pulse-train averaging reduces the uncorrelated probe noise in the same way.
+
+\subsubsection*{Verification Summary and Measurement Limits}
+The low-pass channel exceeds its bandwidth target with a small-signal bandwidth of \SI{475}{MHz}.
+Under switching conditions, it agrees closely with the passive reference shunt in transient slope and overshoot, and the residual common-mode output is small compared with the remaining deviation.
+The probe shield reduces overshoot and ringing in the time domain and, more pronouncedly, high-frequency components in the spectrum.
+
+The high-pass response rises only up to approximately \SI{350}{MHz}, below the \SI{500}{MHz} design target, but covers the band in which the voltage probe is independently verified.
+Because no independent large-signal reference is available for the high-pass channel, its accuracy during switching remains unverified, and high-pass current spectra are interpreted as comparative rather than absolute values.
+Probe noise exceeds the oscilloscope quantization noise above approximately \SI{120}{MHz}, so the measured noise floor is included in all subsequent current spectra.
 

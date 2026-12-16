@@ -21,62 +21,67 @@ Piecewise-linear and Gaussian-smoothed transitions can have substantially differ
 
 \subsubsection*{Maximum Slew Rate {$\boldmath\sddt{v}_\mathrm{max}$}}
 The maximum voltage slew rate, $\sddt{v}_\mathrm{max}$, quantifies the steepest rate of voltage change during a switching transient. 
-However, it does not map directly to a spectral behavior; its value is influenced by the voltage change, related to the DC-link voltage \mi{V}{DC}, and by the transition duration, related to the rise time \mi{t}{10-90\%}. 
-Like the rise time, it is therefore most useful for comparing transients of similar shape.
+Its value is influenced by the voltage change, related to the DC-link voltage \mi{V}{DC}, and by the transition duration, related to the rise time \mi{t}{10-90\%}. 
+For transients of the same shape, $\sddt{v}_\mathrm{max}$ therefore provides a reliable ranking of the high-frequency spectral content: a higher slew rate, whether caused by a larger voltage change or a shorter transition, corresponds to a higher spectral envelope above the second corner frequency.
 
-Although slew rate is commonly used to quantify switching-related EM emissions, the author considers it unsuitable for this purpose. 
-Instead, it should only be used when specifying driver-isolation requirements. 
-A voltage transient across the isolation capacitance generates a displacement current, $i = C_\mathrm{iso}\sfrac{\mathrm{d}v}{\mathrm{d}t}$, which can interfere with the driver's normal operation.
+For transients of different shape, however, $\sddt{v}_\mathrm{max}$ has no meaningful relation to the spectral content.
+As a single local value, it captures only the steepest point of the transition and not the shape of the transition as a whole, which determines the spectral decay.
+Two transients with identical $\sddt{v}_\mathrm{max}$ can thus exhibit substantially different emission spectra, as illustrated by the piecewise-linear and Gaussian-smoothed transitions in \fref{fig:Diss_SpectrumCreation_Heisenberg}.
+Although slew rate is commonly used to quantify switching-related EM emissions~\cite{tlig_conducted_2025}, it should therefore not be used as a general emission metric.
+Instead, it is more appropriate for specifying driver-isolation requirements. 
+A voltage transient across the isolation capacitance generates a displacement current, $i = C_\mathrm{iso}\sfrac{\mathrm{d}v}{\mathrm{d}t}$, which can interfere with the driver's normal operation~\cite{kazanbas_high-side_2015}.
 
 \subsubsection*{Heisenberg-Gabor Inequality (HGI)}
 As discussed in Section~\ref{sec:Fundamental_Generation}, a Gaussian-smoothed switching transient has been proposed as a theoretically EM-noise-optimal waveform. 
-The Heisenberg-Gabor Inequality (HGI) uses this optimum as a reference for assessing switching transients based on their temporal and spectral dispersion~\cite{patin_power_2015,martinez-padron_definition_2022}. 
+The Heisenberg-Gabor Inequality (HGI) uses this optimum as a reference for assessing switching transients based on their temporal and spectral dispersion~\cite{patin_toward_2012, patin_power_2015,martinez-padron_definition_2022}. 
 The Gaussian smoothing function is
 \begin{equation}
-	g(t) = \frac{1}{\sigma_t \sqrt{2\pi}}\cdot e^{-\dfrac{t^2}{2\sigma_t^2}},
+	g(t) = \frac{1}{\mi{\sigma}{g} \sqrt{2\pi}}\cdot e^{-\dfrac{t^2}{2\mi{\sigma}{g}^2}},
 \end{equation}
-where the resulting semiconductor voltage follows from the convolution
+where $\mi{\sigma}{g}$ is the standard deviation of the smoothing kernel, and the resulting semiconductor voltage follows from the convolution
 \begin{equation}
-	\mi{v}{DS,opt} = \mi{V}{DC}\cdot\mathrm{rect}(\frac{t}{\mathrm{d}T_\mathrm{s}}) * g(t)
+	\mi{v}{DS,opt}(t) = \mi{V}{DC}\cdot\mathrm{rect}\left(\frac{t}{\mathrm{d}T_\mathrm{s}}\right) * g(t).
 \end{equation}
-The resulting waveform for $\sigma_t = \SI{10}{ns}$ is shown in Fig. \ref{fig:IdealVsReal}.
+The resulting waveform for $\mi{\sigma}{g} = \SI{10}{ns}$ is shown in \fref{fig:IdealVsReal}.
 
-The dispersions are calculated from the transient function $\lambda = \frac{\text{d}\mi{v}{DS}}{\text{d}t}$, the derivative of the voltage transient.
-
-\begin{equation}
-	\sigma_t = \sqrt{\frac{\int (t-\mi{t}{b})^2 \cdot |\lambda(t)|^2 \text{d}t}{\int |\lambda(t)|^2 \text{d}t}}\text{, with } \mi{t}{b} = \int t\cdot\lambda(t) \text{d}t
-\end{equation}
+The temporal and spectral dispersions, $\sigma_t$ and $\sigma_f$, are calculated from the transient function $\lambda(t) = \sfrac{\mathrm{d}\mi{v}{DS}}{\mathrm{d}t}$, i.e., the derivative of the voltage transient, and its Fourier transform $\Lambda(\omega)$~\cite{patin_toward_2012, patin_power_2015}:
 
 \begin{equation}
-\sigma_f = \sqrt{\frac{\int (\omega-\mi{\omega}{b})^2 \cdot |\Lambda(t)|^2 \text{d}\omega}{\int |\Lambda(t)|^2 \text{d}\omega}}\text{, with } \mi{\omega}{b} = \int \omega\cdot\Lambda(t) \text{d}\omega
+	\sigma_t = \sqrt{\frac{\int (t-\mi{t}{b})^2 \cdot |\lambda(t)|^2 \,\mathrm{d}t}{\int |\lambda(t)|^2 \,\mathrm{d}t}}, \quad \mi{t}{b} = \frac{\int t\cdot|\lambda(t)|^2 \,\mathrm{d}t}{\int |\lambda(t)|^2 \,\mathrm{d}t},
 \end{equation}
 
-Here, $\Lambda(\omega)$ is the Fourier Transform of $\lambda(t)$.
-Both can be used to calculate the FOM 
 \begin{equation}
-	HGI = \sigma_f \cdot \sigma_t \geq 0.5.
+	\sigma_f = \sqrt{\frac{\int (\omega-\mi{\omega}{b})^2 \cdot |\Lambda(\omega)|^2 \,\mathrm{d}\omega}{\int |\Lambda(\omega)|^2 \,\mathrm{d}\omega}}, \quad \mi{\omega}{b} = \frac{\int \omega\cdot|\Lambda(\omega)|^2 \,\mathrm{d}\omega}{\int |\Lambda(\omega)|^2 \,\mathrm{d}\omega}.
 \end{equation}
 
-The lower bound of 0.5 is attained by a Gaussian waveform. 
+Here, \mi{t}{b} and \mi{\omega}{b} are the energy centroids in time and angular frequency, respectively.
+Since $\sigma_f$ is evaluated in angular frequency, the lower bound of the product is 1/2.
+The FOM is defined as
+\begin{equation}
+	\mathrm{HGI} = \sigma_f \cdot \sigma_t \geq \frac{1}{2}.
+\end{equation}
+
+The lower bound of 1/2 is attained only if $\lambda(t)$ is Gaussian, i.e., for the Gaussian-smoothed transient~\cite{patin_toward_2012, patin_power_2015}. 
 HGI therefore indicates the time--frequency spread product of the transient relative to this theoretical limit; a larger value corresponds to a larger product, not necessarily to greater high-frequency emission in every frequency band.
 
 \subsubsection*{Band-Averaged Spectral Magnitude {\boldmath$\bar{V}_{\Delta f}$}}
-To quantify broadband emission over a selected frequency band, the frequency-bin-width-weighted mean of the spectral magnitudes is defined as:
+To quantify broadband emission over a selected frequency band $\Delta f = [\mi{f}{low}, \mi{f}{high}]$, the bin-width-weighted mean of the spectral magnitudes is defined as
 
 \begin{equation}
-	\bar{v}_{10-150 \mathrm{MHz}} = \frac{1}{\Delta f_{tot}} \sum_{n = n_{10 \mathrm{MHz}}}^{n_{150 \mathrm{MHz}}} \Delta f_n \cdot a_n
+	\bar{V}_{\Delta f} = \frac{1}{\mi{\Delta f}{tot}} \sum_{n = n(\mi{f}{low})}^{n(\mi{f}{high})} \Delta f_n \cdot a_n.
 \end{equation}
 
-Here, $a_n$ is the magnitude of the Fourier coefficient in frequency bin $n$, $\Delta f_n$ is the width of that bin, and $\Delta f_{tot}=\sum_n\Delta f_n$ is the total bandwidth. 
-The lower and upper frequency limits are selected for the region of interest, taking into account \mi{f}{sw} and \mi{f}{res}; the equation above uses the band from \SI{10}{MHz} to \SI{150}{MHz}.
+Here, $a_n$ is the magnitude of the Fourier coefficient in frequency bin $n$, $\Delta f_n$ is the width of that bin, and $\mi{\Delta f}{tot}=\sum_n\Delta f_n$ is the total bandwidth. 
+The band limits are selected for the region of interest, taking into account \mi{f}{sw} and \mi{f}{res}.
+In this thesis, the band from \SI{10}{MHz} to \SI{150}{MHz} is used, denoted as $\bar{V}_{10-150\,\mathrm{MHz}}$.
 
 \subsubsection*{Amplitude of Resonance Frequency {\boldmath$\hat{V}_\mathrm{res}$}}
 Peaks in the emission spectrum may originate from the source spectrum of \mi{v}{DS} or from resonances in the transfer function introduced by passive components and layout parasitics. 
 The resonance FOM, $\hat{V}_\mathrm{res}$, quantifies the spectral component at a selected resonance frequency.
-Most of the time, this will be the main resonance, which is created by the oscillation between the output capacitance of the turned-off device and the parasitic inductance of the commutation loop.
+Typically, this is the main resonance between the output capacitance of the turned-off device and the parasitic inductance of the commutation loop~\cite{oberdieck_influence_2017}.
 
 \subsubsection*{Summary of FOMs}
-The considered FOMs and the information they provide are summarized in Tab. \ref{tab:FOMs}; their influence on the spectrum is illustrated in Fig. \ref{fig:FOM_in_spectrum}.
+The considered FOMs and the information they provide are summarized in \tref{tab:FOMs}; their influence on the spectrum is illustrated in \fref{fig:FOM_in_spectrum}.
 
 
 \begin{table}[ht]
@@ -87,8 +92,8 @@ The considered FOMs and the information they provide are summarized in Tab. \ref
 		\hline
 		\mi{t}{10-90\%} & time & $2^\mathrm{nd}$ cut-off frequency \\
 		$\sddt{v}_\mathrm{max}$ & time & correlates with \mi{V}{DC} \& \mi{t}{10-90\%}\\
-		HGI & hybrid & difference to EMC optimum \\
-		$\bar{V}_{\Delta f}$ & frequency & total noise emission \\
+		HGI & hybrid & deviation from Gaussian optimum \\
+		$\bar{V}_{\Delta f}$ & frequency & broadband emission in $\Delta f$ \\
 		$\hat{V}_\mathrm{res}$ & frequency & resonance \\
 	\end{tabular}
 	\label{tab:FOMs}
@@ -111,7 +116,7 @@ This procedure can be applied either to the original waveform or to event-separa
 
 \begin{figure}
 	\centering\import{./figures/3_Methods/FOM/}{Moving_FD_FOM.pdf_tex}
-	\caption{Moving window for calculation of FD FOM over time with a window length of n = 1.}
+	\caption{Moving window for the time-resolved calculation of frequency-domain FOMs with a window length of $n=1$ switching period.}
 	\label{fig:Moving_FD_FOM}
 \end{figure}
 

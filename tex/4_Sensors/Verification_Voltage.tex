@@ -3,18 +3,18 @@
 
 \subsection{Verification}
 This section verifies the performance of the dual-channel differential active voltage probe and establishes the limits of its use in switching measurements.
-Because the high-pass channel targets drain-source voltage components that are difficult to resolve with conventional probes, independent reference measurements are required to assess its accuracy.
+Because the high-pass channel targets drain-source voltage components that are difficult to resolve with conventional probes~\cite{kragl_active_2025}, independent reference measurements are required to assess its accuracy.
 The tests address the relevant error mechanisms introduced in Section~\ref{sec:fundamental_measurement_errors}, including limited bandwidth, large-signal distortion, parasitic coupling, and noise.
 Together, these tests establish the conditions under which the subsequent analysis of device behavior can be interpreted.
 
 The verification proceeds from controlled source measurements to tests in the intended switching environment.
 Controlled sources separate the probe response from errors introduced by the switching environment.
 A VNA measurement first characterizes the small-signal frequency response of both channels.
-Next, a resistively loaded \SI{50}{\ohm} pulse generator tests the large-signal response.
+Next, a resistively loaded \SI{50}{\Omega} pulse generator tests the large-signal response.
 By selecting a suitable band-pass filter, the same setup provides an independent reference for small high-frequency voltage components in any frequency band of interest.
 Subsequent tests in the commutation cell used later in this work assess parasitic coupling, common-mode errors, and shielding effectiveness.
 Here, a passive probe provides the measurement reference for the low-pass signal.
-The high-pass signal does not have a reference.
+Because no such reference exists for the high-pass signal, its robustness is assessed through a common-mode test.
 Finally, noise characterization describes the probe's frequency-dependent noise behavior.
 
 
@@ -54,16 +54,16 @@ In the following plots, solid and dashed lines identify the positive and negativ
 	\caption{VNA measurement of positive (LPp) and negative (LPn) low-pass paths, crosscheck~\fref{fig:EME_VNA_SchematicOverview}.}\label{fig:VNA_LP}
 \end{figure}
 
-The measured S-parameters determine the probe voltage gain \mi{a}{probe}.
-Accounting for input reflection gives
+The measured $S$-parameters determine the probe voltage gain \mi{a}{probe}.
+Accounting for input reflection gives~\cite{pozar_microwave_2012}
 \begin{align}
 	\mi{a}{probe} 	&= \frac{\mi{v}{out}}{\mi{v}{HV+}-\mi{v}{HV-}} \\
 					&= \frac{\mi{S}{21}}{1 + \mi{S}{11}}.
-\label{eq:TF_probe}
+\label{eq:TF_DAVP}
 \end{align}
 Since \mi{S}{11} remains nearly constant at \SI{0}{dB} because of the high input impedance, \mi{S}{21} determines the frequency dependence of the gain.
 Applying this single-ended equation to differential measurements assumes equal gains in both input paths.
-A gain mismatch makes the output depend additionally on the common-mode voltage relative to oscilloscope ground.
+A gain mismatch makes the output depend additionally on the common-mode voltage relative to oscilloscope ground~\cite{stimac_analysis_2023}.
 Input-path agreement must therefore be considered when interpreting the measured gain.
 
 
@@ -76,10 +76,10 @@ These results support differential measurements up to and beyond the \SI{120}{MH
 
 The high-pass channel provides the intended rising response, but input-path agreement deteriorates near the upper frequency limit.
 As shown in \fref{fig:VNA_HP}, the magnitude slope is approximately \SI{+40}{dB/dec} from \SI{1}{MHz} to \SI{450}{MHz}.
-Above this range, the unity-gain output amplifier begins to roll off (see \fref{fig:VNA_rawUG}).
+Above this range, the response of the unity-gain stage begins to roll off (see \fref{fig:VNA_rawUG}).
 Within the rising region, the input-path gain deviation remains below \SI{0.8}{dB}.
 As the paths approach their respective roll-off frequencies, the deviation increases to \SI{2.8}{dB} at \SI{490}{MHz}.
-This growing mismatch limits common-mode rejection near the \SI{500}{MHz} target.
+This growing mismatch limits common-mode rejection near the \SI{500}{MHz} target~\cite{stimac_analysis_2023}.
 
 \begin{figure}[ht]
 	\centering
@@ -88,8 +88,8 @@ This growing mismatch limits common-mode rejection near the \SI{500}{MHz} target
 \end{figure}
 
 The remaining $S$-parameters characterize the probe interfaces and residual reverse coupling.
-Both channel measurements show a voltage-divider pole at \SI{695}{MHz}.
-At the output, the reflection coefficient \mi{S}{22} is consistent with the specified \SI{10}{\Omega} putput resistance.
+Both channel measurements show a voltage-divider resonance at \SI{695}{MHz}, close to the \SI{670}{MHz} self-resonance of the sense-capacitor bank identified in the design.
+At the output, the reflection coefficient \mi{S}{22} is consistent with the specified \SI{10}{\Omega} output resistance.
 The input reflection coefficient \mi{S}{11} is approximately \SI{0}{dB}, consistent with the high input impedance of the divider.
 Reverse transmission \mi{S}{12} reveals residual passive coupling from output to input.
 Together, the VNA measurements characterize the probe's small-signal behavior.
@@ -109,52 +109,53 @@ The following pulse-generator tests assess whether this response is preserved at
 
 \subsubsection*{Large-Signal Verification}
 Large-signal verification assesses the probe's accuracy at switching-voltage amplitudes.
-At these amplitudes, amplifier distortion can alter both the switching waveform and its small high-frequency components.
+At these amplitudes, slew-rate limitation and amplifier nonlinearity can alter both the switching waveform and its small high-frequency components~\cite{carter_op_2009}.
 Such distortion is not characterized by the small-signal VNA measurements.
-A \SI{400}{V}, \SI{50}{\ohm} pulse generator was therefore developed to test the probe under large-signal excitation.
+A \SI{400}{V}, \SI{50}{\Omega} pulse generator was therefore developed to test the probe under large-signal excitation~\cite{kragl_active_2025}.
 Its resistive load permits a reference measurement independent of the probe under test, as shown in \fref{fig:MS_PulsGen_ESB}.
 
 \begin{figure}[ht]
 	\centering
 	\import{./figures/4_VoltageProbe/}{Diss_PulseGenerator_ESB.pdf_tex}
-	\caption{Large-signal verification of the low-pass and high-pass channels using a \SI{50}{\ohm} pulse generator~\cite{kragl_active_2025}. The reference is acquired both via a conventional direct measurement and through a commercial \SI{180}{MHz}--\SI{340}{MHz} passive band-pass filter.}\label{fig:MS_PulsGen_ESB}
+	\caption{Large-signal verification of the low-pass and high-pass channels using a \SI{50}{\Omega} pulse generator~\cite{kragl_active_2025}. The reference is acquired both via a conventional direct measurement and through a commercial \SIrange{180}{340}{MHz} passive band-pass filter.}\label{fig:MS_PulsGen_ESB}
 \end{figure}
 
 In the pulse-generator setup, a broadband attenuator enables reference acquisition without an additional high-voltage probe.
 A \SI{40}{dB} attenuator with a bandwidth of \SI{6}{GHz} serves as the \SI{50}{\Omega} load.
 Its attenuated output is measured directly with a \SI{2}{GHz} oscilloscope.
 Switching the resistive load with a \SI{750}{V} GaN-HEMT produces rise times below \SI{10}{ns}.
-\fref{fig:MS_PulsGen_Pic} shows the a photograph of the arrangement.
+\fref{fig:MS_PulsGen_Pic} shows a photograph of the arrangement.
 
 \begin{figure}[ht]
 	\centering
 	\import{./figures/4_VoltageProbe/}{Diss_PulseGenerator_Pic.pdf_tex}
-	\caption{Large-signal verification of the low-pass and high-pass channels using a \SI{50}{\ohm} pulse generator~\cite{kragl_active_2025}. The reference is acquired both via a conventional direct measurement and through a commercial \SI{180}{MHz}--\SI{340}{MHz} passive band-pass filter.}\label{fig:MS_PulsGen_Pic}
+	\caption{Photograph of the \SI{400}{V}, \SI{50}{\Omega} pulse-generator setup used for large-signal verification~\cite{kragl_active_2025}.}\label{fig:MS_PulsGen_Pic}
 \end{figure}
 
 The attenuated pulse-generator output provides the reference for assessing the low-pass channel's large-signal transient response.
 \fref{fig:MS_PulsGen_TD} compares the DAVP low-pass measurement with this reference and a commercial passive high-voltage probe.
 During the initial rising edge, the low-pass output agrees with the reference.
-The transient tail, however, exhibits second-order (PT2) behavior.
+The transient tail, however, exhibits underdamped second-order (PT2) behavior.
 Settling to the final value takes approximately \SI{20}{ns}.
 This settling behavior shows that the small-signal bandwidth of \SI{315}{MHz} alone does not establish the low-pass channel's large-signal transient accuracy.
 
 The settling distortion is attributed to the amplitude-dependent response of the low-pass subtractor amplifier.
-According to its datasheet, the bandwidth decreases from \SI{800}{MHz} at \SI{100}{mVpp} to \SI{250}{MHz} at \SI{2}{Vpp} and \SI{140}{MHz} at \SI{4}{Vpp}.
-By contrast, the shared unity-gain buffer retains measured bandwidths of \SI{3.1}{GHz} at \SI{100}{mVpp} and \SI{1.6}{GHz} at \SI{2}{Vpp}.
+According to its datasheet~\cite{texas_instrument_opa817_2022}, the bandwidth decreases from \SI{800}{MHz} at \SI{100}{mVpp} to \SI{250}{MHz} at \SI{2}{Vpp} and \SI{140}{MHz} at \SI{4}{Vpp}.
+By contrast, the buffer of the shared unity-gain stage is specified with bandwidths of \SI{3.1}{GHz} at \SI{100}{mVpp} and \SI{1.6}{GHz} at \SI{2}{Vpp}~\cite{texas_instrument_buf802_2021}.
 The observed distortion is thus associated with the low-pass subtractor rather than the shared buffer.
+Because this settling time is comparable to the rise times of the SiC MOSFETs investigated in this work, the transient tail of the low-pass signal must be interpreted with caution.
 
 
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/MS_PulsGen_TD.pdf}
-	\caption{Large-signal verification time-domain of the low-pass using a \SI{50}{\ohm} pulse generator~\cite{kragl_active_2025}. The reference is acquired both via a conventional direct measurement and through a commercial \SI{180}{MHz}--\SI{340}{MHz} passive band-pass filter.}\label{fig:MS_PulsGen_TD}
+	\caption{Time-domain large-signal verification of the low-pass channel using the \SI{50}{\Omega} pulse generator~\cite{kragl_active_2025}, compared with the attenuated reference and a commercial passive high-voltage probe.}\label{fig:MS_PulsGen_TD}
 \end{figure}
 
 The high-pass channel is verified against a band-pass-filtered reference that isolates the small high-frequency voltage components.
 A commercial passive BNC filter with a passband of \SIrange{180}{340}{MHz} connects to the \SI{50}{\Omega} interface.
-By attenuating the dominant DC and low-frequency content, the filter reduces the effect of quantization noise on the reference measurement.
-The filter and the high-pass channel have different time-domain responses, which makes a direct time-domain comparison pointless.
+By attenuating the dominant DC and low-frequency content, the filter allows a finer vertical resolution and thus reduces the effect of quantization noise on the reference measurement (see Section~\ref{sec:method_highpass}.
+Because the filter and the high-pass channel have different transfer functions, their time-domain waveforms are not directly comparable.
 Calibrated frequency-domain results are used instead for the comparison.
 A pulse chain is used to obtain comparable quantization-noise floors in the reference and measurement channels.
 \fref{fig:MS_PulsGen_Meas} compares the unfiltered reference, the filtered reference, and both DAVP channels.
@@ -163,10 +164,10 @@ These spectra allow the high-pass amplitude accuracy to be assessed within the r
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/MS_PulsGen.pdf}
-	\caption{Large-signal verification of the low-pass and high-pass channels using a \SI{50}{\ohm} pulse generator~\cite{kragl_active_2025}. The reference is acquired both via a conventional direct measurement and through a commercial \SI{180}{MHz}--\SI{340}{MHz} passive band-pass filter.}\label{fig:MS_PulsGen_Meas}
+	\caption{Calibrated spectra of the low-pass and high-pass channels for the \SI{50}{\Omega} pulse generator~\cite{kragl_active_2025}, compared with the unfiltered reference and the reference acquired through a commercial \SIrange{180}{340}{MHz} passive band-pass filter.}\label{fig:MS_PulsGen_Meas}
 \end{figure}
 
-The high-pass channel agrees with both the unfiltered reference in the low frequency region below \SI{150}{MHz} and the band-pass filtered reference within the band-pass filter's passband of \SIrange{180}{340}{MHz}.
+The high-pass channel agrees with the unfiltered reference below \SI{150}{MHz} and with the band-pass-filtered reference within the filter passband of \SIrange{180}{340}{MHz}.
 Across \SIrange{180}{340}{MHz}, the maximum deviation is \SI{1.3}{dB} at \SI{200}{MHz}.
 The deviation remains below \SI{1}{dB} across most of that band.
 Below \SI{10}{MHz}, the high-pass deviation increases as the signal is increasingly attenuated.
@@ -179,12 +180,11 @@ No suitable commercial band-pass filter extending the reference measurement thro
 Above \SI{340}{MHz}, the measured spectrum forms a plateau rather than the expected continuous roll-off.
 This feature indicates a possible measurement artifact.
 The \SI{1.3}{dB} maximum deviation therefore cannot be assumed above the independently verified band.
-For the rest of this work, results are presented up to \SI{500}{MHz}.
-However, values above \SI{340}{MHz} must therefore be interpreted as comparative rather than independently verified absolute values.
+Although results are presented up to \SI{500}{MHz} in the remainder of this work, values above \SI{340}{MHz} must be interpreted as comparative rather than independently verified absolute values.
 
-The pulse-generator measurements show overall sufficiently good large-signal behavior in the two channels.
-For the low-pass channel, the initial edge is resolved, but settling takes approximately \SI{20}{ns}, therefore transients faster than this timescale may not be accurately captured.
-The high-pass channel resolves high-frequency components in the up to \SI{340}{MHz} with a maximum deviation of \SI{1.3}{dB}.
+The pulse-generator measurements thus confirm adequate large-signal behavior of both channels within defined limits.
+For the low-pass channel, the initial edge is resolved, but settling takes approximately \SI{20}{ns}; transients on shorter timescales may therefore not be captured accurately.
+The high-pass channel resolves high-frequency components within \SIrange{180}{340}{MHz} with a maximum deviation of \SI{1.3}{dB}.
 
 These controlled tests establish the probe's measurement accuracy within the verified limits.
 Accurate measurements in a commutation cell additionally require robustness against parasitic coupling and common-mode excitation.
@@ -214,7 +214,7 @@ Such agreement does not, however, establish the absence of residual error.
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/Voltage_DPT_LPvsPP_weCM_TD.pdf}
-	\caption{Time-domain measurement results of PMTX05, at 800V, 30A room temperature, cross validation of passive probe and low-pass measurement to crosscheck inductive and capacitive coupling effects.}\label{fig:Voltage_DPT_LPvsPP_weCM_TD}
+	\caption{Time-domain cross-validation of the low-pass channel against a passive probe and residual output under common-mode excitation (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Voltage_DPT_LPvsPP_weCM_TD}
 \end{figure}
 
 A second test measures the residual output under common-mode excitation with zero differential input voltage.
@@ -238,7 +238,7 @@ These values correspond to less than \SI{1.8}{\percent} of the measured voltage 
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/Voltage_DPT_HPvsPP_weCM_TD.pdf}
-	\caption{Time-domain measurement results of PMTX05, at 800V, 30A room temperature, cross validation of passive probe and high-pass measurement to crosscheck inductive and capacitive coupling effects.}\label{fig:Voltage_DPT_HPvsPP_weCM_TD}
+	\caption{Time-domain comparison of the high-pass channel under differential and common-mode excitation (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Voltage_DPT_HPvsPP_weCM_TD}
 \end{figure}
 
 The high-pass channel cannot be checked against a passive probe reference because quantization noise limits the reference at high frequencies.
@@ -250,7 +250,7 @@ This peak corresponds to \SI{25}{\percent} of the observed high-pass signal ampl
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/Voltage_DPT_HPvsPP_weCM_FD.pdf}
-	\caption{Frequency-domain measurement results of common-mode error.}\label{fig:Voltage_DPT_HPvsPP_weCM_FD}
+	\caption{Spectrum of the high-pass signal compared with the common-mode error and the noise floor (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Voltage_DPT_HPvsPP_weCM_FD}
 \end{figure}
 
 Frequency-domain analysis assesses whether common-mode feedthrough limits the interpretation of the measured high-pass spectrum.
@@ -260,23 +260,23 @@ At higher frequencies, the signal decreases and comes closer to the common-mode 
 In no frequency range does the common-mode error dominate the signal.
 Therefore, common-mode feedthrough is not a limitation of the measured high-pass spectrum under the tested conditions.
 
-The aluminium enclosure contributes to the low sensitivity to parasitic coupling observed in the preceding tests.
+The aluminum enclosure contributes to the low sensitivity to parasitic coupling observed in the preceding tests.
 Its shielding effect for parasitic coupling is demonstrated by comparing measurements with and without the enclosure.
 Without shielding, the waveform exhibits greater overshoot and ringing, as shown in \fref{fig:Influence_Shield_TD}.
 The corresponding spectrum in \fref{fig:Influence_Shield_FD} also shows higher amplitudes at high frequencies.
 Small oscillations and an offset remain while the MOSFET is on, even with shielding.
-These results demonstrate that the aluminium enclosure effectively reduces parasitic coupling from the switching environment, although some waveform deviations remain.
+These results demonstrate that the aluminum enclosure effectively reduces parasitic coupling from the switching environment, although some waveform deviations remain.
 
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/Influence_Shield_TD.pdf}
-	\caption{Time-domain measurement results of PMTX05, at 800V, 30A room temperature, influence of the shield on the measurement.}\label{fig:Influence_Shield_TD}
+	\caption{Influence of the shielding enclosure on the time-domain measurement (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Influence_Shield_TD}
 \end{figure}
 
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/Influence_Shield_FD.pdf}
-	\caption{Frequency-domain measurement results of PMTX05, at 800V, 30A room temperature, influence of the shield on the measurement.}\label{fig:Influence_Shield_FD}
+	\caption{Influence of the shielding enclosure on the measured spectrum (PMTX05, \SI{800}{V}, \SI{30}{A}, room temperature).}\label{fig:Influence_Shield_FD}
 \end{figure}
 
 Together, the switching tests support the use of the shielded DAVP in the commutation cell.
@@ -287,6 +287,7 @@ The following characterization examines the noise contributions and their implic
 \FloatBarrier
 
 \subsubsection*{Noise Performance Characterization}
+\label{sec:verification_noise_voltage}
 Noise characterization assesses how the DAVP and the oscilloscope affect the measurement of small high-frequency voltage components.
 Measurements first distinguish the probe's noise contribution from the oscilloscope noise.
 An analytical model then explains the frequency dependence of intrinsic probe noise.
@@ -295,14 +296,14 @@ These results show which noise sources dominate and how their contributions can 
 
 Four measurement configurations separate the probe noise contribution from the oscilloscope's noise at two vertical resolution settings.
 Each configuration uses an acquisition length of \SI{5}{ms}, matching the pulse-chain duration used later.
-At the oscilloscope's vertical resolution range needed for the switching signals, \fref{fig:Diss_Voltage_NoiseContribution} compares measurements with the probe connected (Probe +{HV Resolution}) and disconnected (HV Resolution).
+At the oscilloscope's vertical resolution range needed for the switching signals, \fref{fig:Diss_Voltage_NoiseContribution} compares measurements with the probe connected (\mbox{Probe + HV Resolution}) and disconnected (HV Resolution).
 The same comparison is repeated using the full ADC range (\mbox{Probe + Full Resolution} and \mbox{Full Resolution}).
-Together, these configurations reveal when the quantization noise and when the thermal noise of the probe dominate the measured noise floor.
+Together, these configurations reveal in which frequency ranges the quantization noise and the intrinsic probe noise dominate the measured noise floor.
 
 \begin{figure}[hbt]
 	\centering
 	\includegraphics[scale=1]{figures/4_VoltageProbe/Diss_Voltage_NoiseContribution.pdf}
-	\caption{Frequency domain measurement of the noise limiting effects of the EME voltage probe.}\label{fig:Diss_Voltage_NoiseContribution}
+	\caption{Measured noise spectra separating the intrinsic DAVP noise from the oscilloscope quantization noise at HV and full vertical resolution.}\label{fig:Diss_Voltage_NoiseContribution}
 \end{figure}
 
 The broadband measurements show that better ADC utilization reduces quantization noise but leaves intrinsic probe noise unchanged.
@@ -312,9 +313,9 @@ With increasing frequency, the probe contribution rises and exceeds the quantiza
 Above this frequency, intrinsic probe noise rather than ADC utilization determines the dominant broadband noise.
 
 In addition to the broadband background, the oscilloscope introduces discrete spectral peaks through ADC interleaving.
-ADC interleaving combines time-offset samples from several parallel ADCs to increase the effective sampling rate.
-Mismatch between the ADCs can introduce periodic errors and corresponding spectral components.
-The observed peaks at \SI{196}{MHz} and its harmonics correspond to the oscilloscope's ADC interleaving frequency.
+ADC interleaving combines time-offset samples from several parallel ADCs to increase the effective sampling rate~\cite{black_time_1980}.
+Offset, gain, and timing mismatch between the ADCs introduce periodic errors and corresponding spurious spectral components~\cite{black_time_1980}.
+The observed peaks at \SI{196}{MHz} and its harmonics correspond to the oscilloscope's ADC interleaving frequency~\cite{tektronix_mso_2026}.
 These instrument-generated peaks must therefore be distinguished from device-related spectral features rather than treated as broadband probe noise.
 
 An analytical noise model explains the rise in broadband probe noise by examining the second high-pass amplification stage of \mti{OP}{HP2} (see \fref{fig:EME_ESB_HP}).
@@ -332,12 +333,12 @@ Capacitors are treated as ideal, so noise associated with their equivalent serie
 	\caption{Equivalent circuit diagram of the noise sources for the second high-pass amplification stage.}\label{fig:ESB_OP_noiseSources}
 \end{figure}
 
-The output-noise calculation weights each source by its transfer function and combines the uncorrelated contributions in quadrature.
-For a resistor, the RMS thermal noise over the bandwidth $\Delta f$ is
+The output-noise calculation weights each source by its transfer function and combines the uncorrelated contributions in quadrature~\cite{carter_op_2009}.
+For a resistor, the RMS thermal noise over the bandwidth $\Delta f$ is~\cite{johnson_thermal_1928,nyquist_thermal_1928}
 \begin{equation}
 	\mi{V}{n,th} = \sqrt{4\mi{k}{B}TR\Delta f}.
 \end{equation}
-The frequency-dependent noise gain (NG) of the high-pass stage is
+The frequency-dependent noise gain (NG) of the high-pass stage is~\cite{carter_op_2009}
 \begin{equation}
 	 NG = 1 + \frac{\mi{R}{f}}{\mi{Z}{g}}.
 \end{equation}

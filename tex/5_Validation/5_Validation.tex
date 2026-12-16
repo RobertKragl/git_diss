@@ -4,10 +4,13 @@
 \chapter{Methodological Validation and Quantification of Electromagnetic Emissions}
 \label{ch:Validation}
 
-Having realized the methodology of Chapter~\ref{ch:Methods} through the instrumentation and platform of the preceding chapter, this chapter validates the resulting measurement environment on real switching events before it is applied to the parameter studies of the next chapter.
-First, the impact of the individual noise-reduction steps, oversampling and averaging, high-pass compensation, and the TDF, is demonstrated on a measured spectrum.
-The intrinsic emission measurements are then cross-referenced against a classical system-level LISN measurement to confirm their consistency with established EMC practice.
-Finally, the switching-event-resolved frequency-domain analysis is demonstrated, isolating the spectral contribution of the active-on, active-off, passive-on, and passive-off switching events.
+The methodology developed in Chapter~\ref{ch:Methods} is implemented through the instrumentation and measurement platform presented in Chapter~\ref{ch:Sensors}.
+This chapter first validates the resulting measurement environment under real switching conditions and then uses it to investigate the influence of external and device parameters on the intrinsic EM emissions of SiC MOSFETs.
+
+The validation first examines how oversampling and pulse-chain acquisition, high-pass compensation, and the TDF each affect a measured spectrum.
+Intrinsic emission measurements are then compared with a conventional system-level LISN measurement to assess their consistency with established EMC practice.
+Switching-event-resolved frequency-domain analysis separates the spectral contributions of the active-on, active-off, passive-on, and passive-off switching events.
+As the final step of this thesis, the validated methodology is applied to investigate how external and MOSFET parameters affect intrinsic EM emissions under defined measurement conditions.
 
 \input{5_Validation/Demonstration_Methodology.tex}
 \input{5_Validation/Measurement_Bench.tex}
@@ -16,16 +19,20 @@ Finally, the switching-event-resolved frequency-domain analysis is demonstrated,
 \section{Characterization of the Intrinsic SiC MOSFET Emissions}
 \label{sec:Results}
 
-As the final step of this thesis, this chapter presents measurement results obtained with the measurement methodology introduced in Chapter~\ref{ch:Methods} and the experimental setup described in Sections~\ref{ch:voltage} and~\ref{ch:AShunt}.
-Since a wide range of parameters can be investigated with the proposed setup, this chapter focuses on the subset that is most instructive for the reader and most relevant to circuit design practice.
-These parameters are separated into external parameters, which are set by the application engineer, and MOSFET parameters, which are set by the device engineer.
-To draw a fair conclusion about the influence of each parameter, the comparison must be performed under a well-defined measurement constraint, because the emissions otherwise depend on multiple, correlated quantities simultaneously.
-Depending on the use case, the influence of a parameter under constant gate resistance, constant maximum overvoltage, or constant switching losses is of interest.
-While the complete set of measurements is documented in Appendix~\ref{app:additional_measurements}, only the comparisons obtained under constant switching losses are discussed in the main text for the sake of conciseness, as this constraint reflects the most common design target in practice.
+The methodology of Chapter~\ref{ch:Methods}, the probes described in Sections~\ref{ch:voltage} and~\ref{ch:AShunt}, and the measurement environment of Section~\ref{sec:Environment} are used here to characterize the intrinsic emissions of SiC MOSFETs.
+The selected studies cover two groups of parameters: external settings controlled by the application engineer and MOSFET properties determined by the device engineer.
 
-The remainder of this chapter is structured as follows: Section~\ref{sec:MR_External} discusses the influence of external parameters, Section~\ref{sec:MR_MOSFET} discusses the influence of MOSFET parameters, and, lastly, Section~\ref{sec:MR_Summary} condenses the results under a given spectral FOM into a summary table that allows for a direct comparison of the influence of each parameter on the EM emissions.
+Interpreting a parameter sweep requires a defined comparison constraint, because a change in one parameter typically alters switching losses, overvoltage, and emissions simultaneously.
+The apparent emission sensitivity to a parameter therefore depends on which quantity is held constant.
+For example, holding the gate resistance or the maximum overvoltage constant can yield larger sensitivities for some parameters.
+Such comparisons, however, do not reveal whether a parameter genuinely improves the emission behavior, because emissions can always be reduced at the expense of higher switching losses, as the gate-resistance sweep in Section~\ref{sec:Rg_sweep} demonstrates.
+A meaningful comparison therefore requires the switching losses to be held constant, so that any change in emissions reflects the influence of the parameter itself rather than a shift along the loss--emission trade-off.
+Most comparisons in this section are accordingly performed at constant turn-on and turn-off switching losses.
+The gate-resistance sweep is the exception, as it characterizes this trade-off itself.
+For completeness, the comparisons under constant gate resistance and constant maximum overvoltage are documented in Appendix~\ref{app:additional_measurements}.
 
-Except otherwise stated, the measurement conditions are stated in \tref{tab:MR_conditions}.
+Section~\ref{sec:MR_External} examines external parameters, Section~\ref{sec:MR_MOSFET} compares MOSFET properties, and Section~\ref{sec:MR_Summary} summarizes their effects using the average spectral FOM introduced in Chapter~\ref{ch:Methods}.
+Unless stated otherwise, the measurement conditions are those listed in \tref{tab:MR_conditions}.
 
 \begin{table}[ht]
 	\caption{Default electrical measurement conditions. Unless a parameter is the subject of the sweep in a given subsection, it is set to the value stated here.}

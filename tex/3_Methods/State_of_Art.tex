@@ -1,18 +1,20 @@
 %!TeX root = main.tex
 %!encoding = UTF-8 Unicode
 \section{State of the Art and Research Gap in Semiconductor-Focused Emission Characterization}
+\label{sec:soa}
 
-As established in Chapter~\ref{ch:Fundamentals}, semiconductor switching generates the voltage and current transients that excite EM emissions, while the surrounding circuit determines their propagation to system-level measurement ports.
-This distinction is also reflected in the literature on semiconductor-focused EMC analysis~\cite{hillenbrand_frequency_2016,takahashi_noise-source_2021,marlier_modeling_2012}.
+As established in Chapter~\ref{ch:Fundamentals}, semiconductor switching generates the voltage and current transients that excite EM emissions~\cite{qin_spectral_2025,oswald_analysis_2011}, while the surrounding circuit determines their propagation to system-level measurement ports.
+This distinction is also reflected in the literature on semiconductor-focused EMC analysis~\cite{hillenbrand_frequency_2016,takahashi_noise-source_2021,marlier_modeling_2012,domurat-linde_analysis_2012,huber_ultra-low_2017}.
 Characterizing a device therefore requires distinguishing its switching-source spectra from the effects of the propagation path.
 Here, intrinsic emission behavior denotes the terminal-level switching behavior under defined operating and circuit conditions, rather than a device property independent of its environment.
 
 The present review focuses on approaches that relate EM emissions to semiconductor switching behavior, particularly the high-frequency switching behavior not captured by idealized pulse models~\cite{kragl_impact_2024}.
-Three approaches are considered: system-level measurements, simulation-based analysis, and direct measurements at the device terminals.
+Three approaches are considered: system-level measurements, simulation-based analysis, and direct measurements at the device terminals; \tref{tab:frequency_comparison} summarizes their capabilities and limitations.
 They are assessed in terms of their ability to distinguish individual source contributions, resolve switching events, and characterize small high-frequency signal components.
 
 \subsubsection*{System-Level Measurements}
-In experimental system-level setups, various semiconductor technologies are tested within a commutation cell, and their emissions are compared using a LISN~\cite{apelsmeier_model_2020, takahashi_noise-source_2021, zhang_two-port_2020, tlig_conducted_2025, lemmon_methodology_2018, huber_ultra-low_2017} or antenna~\cite{radchenko_transfer_2014,domurat-linde_analysis_2012}. 
+Most EMC research in power electronics has focused on mitigating the propagation path~\cite{natarajan_state---art_2020}, for example through commutation-loop layout optimization~\cite{domurat-linde_analysis_2012}, EMC filters~\cite{hillenbrand_frequency_2016,hillenbrand_generation_2019}, additional ground capacitance~\cite{dalal_impact_2020,xie_high_2019}, and shielding~\cite{zhang_comprehensive_2023,huber_ultra-low_2017}.
+Studies comparing semiconductor technologies test them within a commutation cell and compare their emissions using a LISN~\cite{juelich_fast_2024, apelsmeier_model_2020, takahashi_noise-source_2021, zhang_two-port_2020, tlig_conducted_2025, lemmon_methodology_2018, huber_ultra-low_2017} or antenna~\cite{tadakuma_simple_2023,radchenko_transfer_2014,domurat-linde_analysis_2012}. 
 This approach enables comparisons of the system-level emissions obtained with different semiconductor technologies and provides a direct link to conventional EMC assessment.
 
 However, the measured spectrum contains the combined contributions of all active noise sources after propagation through the surrounding circuit.
@@ -22,10 +24,14 @@ If a parameter variation reduces the emissions associated with a weaker event wh
 A beneficial effect on that event may therefore remain undetected in a system-level measurement, despite a substantial reduction in its individual contribution.
 
 Furthermore, the measured emissions depend on the passive components and layout through their transfer functions~\cite{xie_high_2019,phukan_characterization_2023}.
+The results are therefore highly sensitive to the passive setup surrounding the device, which requires accurate calibration of the corresponding transfer functions~\cite{radchenko_transfer_2014,domurat-linde_analysis_2012}.
 Strong attenuation for a given frequency range along the propagation path can mask parameter-induced changes in the source spectrum.
 A weak dependence of the measured emissions on a device parameter may therefore be misinterpreted as low sensitivity of the source itself to that parameter.
-To account for the propagation-path influence, studies have reconstructed noise-source spectra from system-level measurements by deconvolving the propagation-path response.
+To account for the propagation-path influence, studies have reconstructed noise-source spectra from system-level measurements by combining multiple linear time-invariant transfer functions~\cite{xie_high_2019,zhang_comprehensive_2023,radchenko_transfer_2014} or by extracting terminal models of the converter~\cite{shen_terminal_2016-1}.
 While this approach provides satisfactory results at low frequencies, its accuracy in the higher-frequency range governed by the detailed switching transients remains insufficiently established.
+First, the semiconductor capacitances vary during switching, making the propagation network time-varying~\cite{oberdieck_influence_2017}.
+Second, characterizing the commutation-cell parasitics requires specialized methods~\cite{phukan_systematic_2024,mukunoki_modeling_2018}.
+Moreover, validating such reconstructions requires the high-frequency source spectrum, which has not yet been directly measurable.
 
 \subsubsection*{Simulation-Based Approaches}
 The limitations of system-level measurements make it difficult to determine which aspects of semiconductor switching behavior are responsible for a change in the measured emissions.
@@ -33,7 +39,7 @@ Simulation-based approaches provide both direct access to true device voltages a
 In these studies, behavioral models are parameterized to identify which device properties drive emissions in specific frequency bands~\cite{hillenbrand_sensitivity_2017, kragl_semiconductor-focused_2025, liu_modeling_2016, yuan_emi_2015}.
 Simulation permits individual device parameters and source contributions to be investigated separately, subject to the validity of the model and its representation of circuit parasitics.
 
-However, these models are calibrated using conventional double-pulse tests and static measurements~\cite{van_der_broeck_simulating_2023,kragl_semiconductor-focused_2025}.
+However, these models are calibrated using conventional double-pulse tests~\cite{zhang_characterization_2018} and static measurements~\cite{wu_analytical_2018,van_der_broeck_simulating_2023,broeck_simple_2025,kragl_semiconductor-focused_2025}.
 The resulting calibration data do not capture the small high-frequency signal components relevant to EMC when these fall below the measurement noise floor, as explained in Section~\ref{sec:MeasurementLimitation}.
 Without this information, the models cannot be assumed to predict these components accurately.
 Their behavior in this frequency range remains uncalibrated and unverified.
@@ -45,18 +51,53 @@ Direct measurements at the device terminals provide the voltage and current sign
 They allow the source spectra to be investigated without reconstructing them from system-level emissions or relying on a semiconductor model.
 
 The main difficulty is resolving small high-frequency components within a large switching transient.
-Conventional voltage measurements can become noise-limited above the device resonance frequency despite sufficient probe bandwidth~\cite{labrousse_switching_2011,kragl_impact_2024}.
+Conventional drain-source voltage measurements with passive or differential probes can become noise-limited above the device resonance frequency of approximately \SI{100}{MHz} despite sufficient probe bandwidth~\cite{labrousse_switching_2011,kragl_impact_2024}.
+In practice, however, EMC issues attributable to power semiconductor switching can occur up to \SI{500}{MHz}.
+This upper limit reflects practical EMC laboratory experience rather than an established scientific criterion; above it, observed issues are typically driven by digital clocking, e.g., of microcontrollers and FPGAs, rather than by power semiconductor switching.
 Sufficient signal-to-noise ratio (SNR), rather than nominal bandwidth alone, is therefore essential.
 
 To address this limitation,~\cite{oswald_high-bandwidth_2011} combined a passive voltage probe with a high-pass filter to measure high-frequency switching components in a discrete IGBT\@.
 However, the approach was demonstrated only for IGBTs and for frequencies up to \SI{30}{MHz}.
 The passive probe measured only the low-side drain-source voltage, providing access to just one of the three source signals in a switching cell: the high-side voltage, low-side voltage, and commutation current.
 
+This approach was extended in~\cite{kragl_active_2025} to simultaneous high- and low-side drain-source voltage measurements of SiC MOSFETs using a dual-channel differential active probe.
+However, the commutation current was not measured, and no signal processing was applied to suppress the noise remaining after the hardware measurement.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Capabilities and limitations of simulation and measurement methods for analyzing the low- and high-frequency emission spectrum.}
+	\label{tab:frequency_comparison}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Method} & \textbf{Analysis target} & \textbf{Low-frequency range} & \textbf{High-frequency range} \\
+		& & {\scriptsize Dominated by converter operation} & {\scriptsize Dominated by switching transients} \\
+		\midrule
+		\multirow{2}{=}[-2.5em]{\textbf{Simulation}}
+		& Noise source & Source modeled as an ideal trapezoid~\cite{hillenbrand_understanding_2015,costa_graphical_2005}
+		& Relative comparison of behavioral models (SPICE, state-space, \ldots); calibration and validation limited by measurement noise~\cite{hillenbrand_sensitivity_2017,kragl_semiconductor-focused_2025,liu_modeling_2016,yuan_emi_2015} \\
+		\addlinespace
+		& Propagation path & 3D EM simulation (CST, Ansys, \ldots)~\cite{hillenbrand_frequency_2016}
+		& Time-varying transfer function due to impedance changes during switching; not addressed in this thesis~\cite{radchenko_transfer_2014,xie_high_2019,oberdieck_influence_2017} \\
+		\midrule
+		\multirow{2}{=}[-2em]{\textbf{Measurement}}
+		& System level & LISN or antenna measurements~\cite{zhang_two-port_2020,tlig_conducted_2025,lemmon_methodology_2018,huber_ultra-low_2017,radchenko_transfer_2014,domurat-linde_analysis_2012}
+		& Aggregate system emissions; individual devices or switching events cannot be isolated~\cite{juelich_fast_2024,apelsmeier_model_2020,takahashi_noise-source_2021,tadakuma_simple_2023,radchenko_transfer_2014} \\
+		\addlinespace
+		& Device terminals & Conventional probes (differential probe, current coil, \ldots)~\cite{apelsmeier_model_2020}
+		& Direct measurement of terminal-level emissions; conventional probes noise-limited~\cite{labrousse_switching_2011,oswald_high-bandwidth_2011,kragl_active_2025} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
 \subsubsection*{Research Gap and Methodological Requirements}
-The remaining gap is a validated method for measuring all three source signals of a switching cell with sufficient SNR up to \SI{400}{MHz}.
+The remaining gap is a validated method for measuring all three source signals of a switching cell with sufficient SNR up to \SI{500}{MHz}.
 These signals are the high-side voltage, low-side voltage, and commutation current.
 The method must also separate the spectral contributions of individual switching events.
 Measurements under defined operating and circuit conditions can then support device comparisons and model validation.
+Building on the high-pass measurement principle of~\cite{oswald_high-bandwidth_2011,kragl_active_2025}, this requires a commutation-current sensor in addition to the high- and low-side voltage sensors, signal processing that suppresses the noise remaining after the hardware measurement, and integration of the measured signals into the switching-event-resolved framework of~\cite{kragl_impact_2024}.
+Such a method would introduce EM emissions as an additional comparison metric for semiconductor technologies, allowing them to inform device design choices such as doping profile, metallization, and trench architecture at earlier development stages~\cite{philippou_3d_2024,stephan_schwaiger_advanced_2023}.
 
 This thesis addresses this gap through measurement methods, sensors, and signal processing.
 Section~\ref{sec:MeasurementLimitation} first explains the noise limits of conventional measurements.

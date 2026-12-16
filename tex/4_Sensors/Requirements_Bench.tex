@@ -3,13 +3,16 @@
 
 \subsection{Requirements for the Integrated EMC Measurement Environment}
 
-The measurement platform must fulfill several requirements to enable reproducible and EMC-relevant characterization under realistic operating conditions.
-First, it must provide a classical ground reference that represents the inverter chassis and allows physically meaningful coupling paths for high-frequency currents.
-Second, the switching behavior of the test setup must be comparable to that of real applications, so that the measured emission spectra remain representative of practical converter operation.
-Third, the platform must support the different measurement methodologies introduced in this work, in particular the operation of pulse chains with multiple consecutive switching events at a defined operating point.
-Fourth, the setup must include a conducted-EMC reference measurement based on a LISN to allow direct comparison between intrinsic device emissions and standardized system-level quantities.
-Fifth, additional noise sources introduced by the test environment must be minimized.
-This includes filtering of the supply paths via the LISN, optical transmission of control signals, battery-powered gate-driver supplies, and a linear load implementation based on an air-core inductor.
-Finally, the platform must allow stable operation during pulse-chain measurements without requiring active thermal management; therefore, passive cooling has to be sufficient for the intended operating regime.
+The measurement platform must enable reproducible, EMC-relevant characterization under application-representative operating conditions.
+A chassis-like ground reference, as specified in standardized conducted-emission setups~\cite{commission_cispr_25_2016-10_2018}, must provide physically meaningful coupling paths for high-frequency currents, while the switching behavior must remain comparable to that of practical converters.
+Together, these conditions ensure that the measured emission spectra reflect the electrical environment in which the switching devices operate in practice.
 
-The design choices discussed in the following section are derived directly from these requirements and are presented in the same logical order.
+To implement the measurement methods introduced in this work, the platform must support pulse chains with multiple consecutive switching events at a defined operating point.
+It must also provide a conducted-EMC reference measurement via LISNs~\cite{commission_cispr_25_2016-10_2018}, so that intrinsic device emissions can be compared with system-level conducted emissions.
+
+The test environment itself must not add significant disturbances to the measured spectra.
+All auxiliary paths that could couple noise into the setup therefore require suppression: the power supply paths must be filtered, control signals and gate-driver supplies must be galvanically isolated without introducing additional common-mode paths, and the load must behave linearly without magnetic saturation.
+Suitable measures include filtering via the LISNs, optical transmission of control signals, battery-powered gate-driver supplies, and an air-core inductor as load.
+
+Finally, the platform must operate stably during pulse-chain measurements without active thermal management, since fans or pumps would introduce additional disturbances and complicate the setup.
+Because pulse chains impose only short, low-duty-cycle loading on the devices, passive cooling must suffice for the intended operating regime.

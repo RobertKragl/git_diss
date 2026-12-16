@@ -16,7 +16,7 @@ This frequency therefore serves as an empirical guideline for the scope of the p
 \subsection{Thermal Noise}
 
 Thermal noise arises from the random thermal motion of charge carriers in every resistive element of the measurement system.
-The RMS thermal noise voltage across a resistance can be expressed as
+The RMS thermal noise voltage across a resistance can be expressed as~\cite{johnson_thermal_1928,nyquist_thermal_1928}
 \begin{equation}
 	\mi{v}{n,th,RMS} = \sqrt{4 k_B T R \Delta f},
 \end{equation}
@@ -27,7 +27,7 @@ For the following analysis, the differential probe and oscilloscope are taken as
 Thermal noise from the device under test is neglected by approximating its drain-source impedance as an ideal capacitance with zero equivalent series resistance.
 
 In the oscilloscope, resistive elements in the input attenuator and amplifier stages generate thermal noise, while the active circuitry introduces additional electronic noise.
-The measured RMS noise depends on the selected vertical range, which determines the input attenuation and amplification.
+The measured RMS noise depends on the selected vertical range, which determines the input attenuation and amplification~\cite{tektronix_using_2022}.
 
 In the differential probe, the resistive voltage divider and amplifier circuitry likewise contribute noise.
 A higher probe attenuation reduces the signal reaching the oscilloscope, making the oscilloscope noise more significant when referred back to the measured voltage.
@@ -37,7 +37,7 @@ Reducing this bandwidth lowers the RMS noise, but also suppresses high-frequency
 Since the present analysis requires accurate measurement of signal components up to \SI{500}{MHz}, bandwidth reduction cannot be used to lower the noise floor at the expense of the required frequency response.
 The noise specifications must therefore be evaluated for the selected vertical range and probe attenuation, with sufficient analogue bandwidth to preserve these components.
 
-The following calculation uses the noise values specified in the instrument datasheets: \SI{1.61}{mV} for the oscilloscope at \SI{100}{mV/div} and \SI{500}{MHz} bandwidth~\cite{tektronix_mso_2026} and \SI{55}{mV} for the differential probe at an attenuation ratio of \mti{a}{probe}~=~250~\cite{pmk_gmbh_datasheet_2017}.
+The following calculation uses the noise values specified in the instrument datasheets: \SI{1.61}{mV} for the oscilloscope at \SI{100}{mV/div} and \SI{500}{MHz} bandwidth~\cite{tektronix_mso_2026} and \SI{55}{mV} for the differential probe at an attenuation ratio of \mti{a}{probe}~=~250~\cite{pmk_gmbh_bumblebee_2017}.
 These specifications include electronic noise contributions beyond purely thermal noise and are used here to estimate the analogue measurement noise floor.
 For this estimate, both values are interpreted as RMS voltages, with the probe noise referred to its output and the oscilloscope noise referred to its input.
 Assuming uncorrelated noise sources and a frequency-independent probe attenuation over the range considered, their noise powers add.
@@ -59,12 +59,19 @@ The RMS noise in an FFT bin, referred to the high-voltage side, is then
 	\label{eq:RMStoAmplitudePlot}
 \end{equation}
 
-Here, \mi{B}{n,osci} and \mi{B}{n,probe} are the equivalent noise bandwidths associated with the respective RMS specifications, including any subsequent filtering in the measurement chain.
-If filtering changes a source's bandwidth, its integrated RMS noise must also be adjusted consistently.
-These bandwidths depend on the analogue frequency responses and are not generally equal to the Nyquist frequency.
-The nominal \SI{500}{MHz} oscilloscope bandwidth is a signal-bandwidth specification and need not equal its equivalent noise bandwidth.
+Here, \mi{B}{n,osci} and \mi{B}{n,probe} denote the equivalent noise bandwidths associated with the respective RMS noise specifications.
+The equivalent noise bandwidth is the width of an ideal rectangular filter that passes the same white-noise power as the actual frequency response $H(f)$~\cite{horowitz_art_2015,pozar_microwave_2012}:
+\begin{equation}
+	\mi{B}{n} = \frac{1}{|H(0)|^2}\int_{0}^{\infty} |H(f)|^2\,\mathrm{d}f.
+\end{equation}
+It differs from the nominal $-3$\,dB bandwidth, which specifies only the frequency at which a sinusoidal signal is attenuated to approximately $0.707$ of its passband amplitude.
+Because noise above this frequency is attenuated but not eliminated, \mi{B}{n} depends on the roll-off of the frequency response.
+For example, \mi{B}{n} is approximately $\uppi/2$ times the $-3$\,dB bandwidth for a first-order low-pass response, whereas it approaches the $-3$\,dB bandwidth for steeper roll-offs, such as a Gaussian response~\cite{horowitz_art_2015,pozar_microwave_2012}.
+Consequently, the nominal \SI{500}{MHz} oscilloscope bandwidth cannot be used directly as \mi{B}{n,osci}; for a first-order response, this substitution would misestimate the noise floor by approximately 2\,dB.
+Likewise, \mi{B}{n} is not generally equal to the Nyquist frequency $\mi{f}{s}/2$, which is set by the sampling rate rather than by the analogue frequency response.
+Any subsequent filtering in the measurement chain reduces the equivalent noise bandwidth, in which case the integrated RMS noise must be adjusted consistently.
 
-The quantity \mi{B}{bin} is the equivalent noise bandwidth of the FFT window: for a rectangular window, it equals the bin spacing $\Delta \mi{f}{bin} = \mi{f}{s}/\mi{N}{FFT}$, while other windows require a window-dependent correction.
+The quantity \mi{B}{bin} is the equivalent noise bandwidth of the FFT window: for a rectangular window, it equals the bin spacing $\Delta \mi{f}{bin} = \mi{f}{s}/\mi{N}{FFT}$, while other windows require a window-dependent correction~\cite{harris_use_1978, heinzel_spectrum_2002}.
 The estimate represents RMS noise per bin; comparison with the plotted FFT requires consistent window and amplitude normalization.
 In logarithmic form, the RMS bin noise becomes
 \begin{equation}
@@ -90,8 +97,8 @@ The difference between the input voltage and the assigned level is the quantizat
 For a given ADC resolution, a wider input voltage range increases the spacing between these levels.
 The vertical range required to capture the full switching transient therefore affects the resolution available for its small high-frequency components.
 
-Quantization error is inherently signal-dependent and may produce discrete spectral components when its pattern repeats. 
-For the following noise-floor estimate, however, it is approximated as uniformly distributed between adjacent quantization levels and uncorrelated with both the input signal and errors at other sampling instants. 
+Quantization error is inherently signal-dependent and may produce discrete spectral components when its pattern repeats~\cite{bennett_spectra_1948, gray_quantization_1990}. 
+For the following noise-floor estimate, however, it is approximated as uniformly distributed between adjacent quantization levels and uncorrelated with both the input signal and errors at other sampling instants~\cite{bennett_spectra_1948, widrow_statistical_1996}. 
 Under these assumptions, it can be modeled as additive white quantization noise.
 
 The quantization process can be written as a rounding function that maps the input signal to the nearest quantization level:
@@ -113,7 +120,7 @@ Assuming a uniform distribution of the quantization error, the quantization nois
 \end{equation}
 The derivation of this expression is omitted here and can be found in~\cite{silicon_laboratories_an118_2013}.
 
-For an ideal ADC with white, uncorrelated quantization error, the quantization noise is distributed over the Nyquist bandwidth $\mi{f}{s}/2$.
+For an ideal ADC with white, uncorrelated quantization error, the quantization noise is distributed over the Nyquist bandwidth $\mi{f}{s}/2$~\cite{bennett_spectra_1948, widrow_statistical_1996}.
 Using the same RMS-per-bin normalization as in Eq.~\ref{eq:RMStoAmplitudePlot}, its spectral contribution is
 \begin{equation}
 	\mi{V}{quant,bin,RMS} = \mi{V}{quant,RMS}\sqrt{\frac{\mi{B}{bin}}{\mi{f}{s}/2}},
@@ -154,14 +161,14 @@ The following simulation illustrates the resulting limitations for a conventiona
 \end{figure}
 
 Figure~\ref{fig:QuantNoise} compares the spectrum of the quantized, noise-contaminated single-pulse (SP) signal, $Q(\mi{V}{DS,SP}+\mi{V}{n,th})$, shown in blue, with that of the noise-free pulse-chain (PC) signal, $\mi{V}{DS,PC}$, shown in green.
-The single-pulse signal represents a double-pulse test, which is commonly used to characterize power semiconductor devices.
+The single-pulse signal represents a double-pulse test, which is commonly used to characterize power semiconductor devices~\cite{gottschlich_flexible_2015}.
 The remaining spectra illustrate the effects of the measurement methods introduced in the following subsections to mitigate these noise limitations.
 
 In the simulated single-pulse measurement, the signal spectrum falls below the noise floor at approximately \SI{80}{MHz}, above the resonance at \SI{62}{MHz}.
 Beyond this frequency, the high-frequency voltage components cannot be reliably distinguished from measurement noise under the conditions considered.
 
 The resonance is governed by the MOSFET output capacitance and commutation-loop inductance.
-Typical resonance frequencies are approximately \SIrange{10}{50}{MHz} for modules and \SIrange{80}{120}{MHz} for discrete devices.
+Typical resonance frequencies are approximately \SIrange{10}{50}{MHz} for modules and \SIrange{80}{120}{MHz} for discrete devices~\cite{fritz_toward_2020}.
 
 As discussed in Chapter~\ref{ch:Fundamentals}, finite switching transition times cause the high-frequency spectral envelope to decay, reducing the signal amplitudes available for measurement.
 The noise-floor crossing therefore depends on both the signal spectrum and the measurement conditions; it is not fixed by the resonance frequency alone.

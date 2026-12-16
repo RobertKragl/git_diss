@@ -82,6 +82,18 @@
 \newcommand{\me}[2]{\ensuremath{{#1}^{\mathrm{#2}}}}     			%math mit Exp
 \newcommand{\mie}[3]{\ensuremath{{#1}_{\mathrm{#2}}^{\mathrm{#3}}}} 		%math m. I. u. Exp
 
+%% Unnumbered \subsubsection*: no TOC entry, but a PDF outline entry (level 3)
+\makeatletter
+\let\MR@origsubsubsection\subsubsection
+\newcounter{MRbookmark}
+\renewcommand{\subsubsection}{\@ifstar{\MR@subsubsectionstar}{\MR@origsubsubsection}}
+\newcommand{\MR@subsubsectionstar}[1]{%
+	\MR@origsubsubsection*{#1}%
+	\stepcounter{MRbookmark}%
+	\pdfbookmark[3]{#1}{MRbookmark.\theMRbookmark}%
+}
+\makeatother
+
 \newcommand{\bint}[4]{\ensuremath{\int_{#1}^{#2}{#3{\mathrm{\,d}}#4}}}
 \newcommand{\uint}[2]{\ensuremath{\int#1{\mathrm{\,d}}#2}}
 

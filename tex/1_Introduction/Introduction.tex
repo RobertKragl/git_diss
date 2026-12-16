@@ -9,42 +9,41 @@
 % This thesis is positioned directly at this interface, which becomes apparent already in the fundamental design trade-offs of power electronic systems.
 
 The design of power electronic systems inherently involves trade-offs among several competing objectives: efficiency, compactness, reliability, cost, and EMC~\cite{ieee_industry_applications_society_ieee_2024,rosado_design_2006}. 
-Historically, efficiency and power density are prioritized during the primary design phase, while EMC is treated as a late-stage verification issue.
+Historically, efficiency and power density are prioritized during the primary design phase, while EMC is treated as a late-stage verification issue \cite{ott_electromagnetic_2009}.
 
 However, this traditional design paradigm is becoming increasingly challenging with the adoption of wide-bandgap (WBG) semiconductors, such as silicon-carbide (SiC) MOSFETs and gallium-nitride (GaN) devices. 
-WBG devices feature low conduction and switching losses, enabling faster switching transients, but these faster transients also emit stronger EM noise. 
+WBG devices feature low conduction and switching losses, enabling faster switching transients, but these faster transients also emit stronger EM noise \cite{deshpande_analysis_2018, bogonez-franco_emi_2012}. 
 Since the applicable EMC standards and limits remain unchanged, these higher emissions directly complicate EMC compliance.
-Additionally, the efficiency gains of WBG technologies enable highly compact converter designs. This physical miniaturization reduces the spatial distances between active components, cooling structures, and mechanical housings. 
-Consequently, parasitic capacitive and inductive coupling paths are strengthened, further exacerbating the propagation of electromagnetic noise throughout the system.
+Additionally, the efficiency gains of WBG technologies enable highly compact converter designs \cite{kolar_pwm_2007,hall_projecting_2022}. 
+This physical miniaturization reduces the spatial distances between active components, cooling structures, and mechanical housings. 
+Consequently, parasitic capacitive and inductive coupling paths are strengthened, further exacerbating the propagation of electromagnetic noise throughout the system \cite{chen_modeling_2011}.
 
-Because EMC is still addressed only after the electrical and physical layout has been finalized, corrective measures become increasingly expensive as emissions worsen. 
-Redesigning a non-compliant converter includes changes to the gate-drive, commutation loop, passive components, cooling concept, mechanical construction, and input/output filtering. 
-These late-stage modifications typically require iterative prototyping and additional qualification cycles, which dramatically increase development time and costs. 
-Furthermore, they frequently compromise previously optimized electrical, thermal, and mechanical design targets.
+Because EMC is still addressed only after the electrical and physical layout has been finalized, corrective measures become increasingly expensive as emissions worsen \cite{ott_electromagnetic_2009}. 
+Redesigning a non-compliant converter includes changes to the gate-drive, commutation loop, passive components, cooling concept, mechanical construction, and input/output filtering \cite{qing_chen_electromagnetic_1998,crumley_evaluation_1992}. 
+These late-stage modifications typically require iterative prototyping and additional qualification cycles, which dramatically increase development time and costs \cite{armstrong_pcb_1999}. 
+Furthermore, they frequently compromise previously optimized electrical, thermal, and mechanical design targets \cite{phukan_characterization_2023}.
 
 Faced with tight market deadlines, engineers often resort to a common late-stage remedy: slowing down the semiconductor switching speed by increasing the gate resistance. 
-While this effectively reduces high-frequency emissions, it directly increases switching losses and degrades efficiency. 
-Thus, late-stage mitigation represents a severe design compromise rather than an optimal engineering solution.
+While this effectively reduces high-frequency emissions, it directly increases switching losses and degrades efficiency \cite{zeghoudi_electromagnetic_2025}. 
+Thus, late-stage mitigation represents a severe design compromise rather than an optimal engineering solution \cite{soomar_electromagnetic_2026}.
 
-Yet no established methodology characterizes semiconductor devices at this early stage: conventional EMC measurements evaluate only the finished system and cannot isolate the intrinsic behavior of an individual device. If the EM emissions of power semiconductor devices could be characterized early, at the component level, this would open up two key opportunities:
+Considering EM emissions already during device design allows them to be balanced against the other performance targets of a power semiconductor, such as conduction losses, switching losses, and robustness.
+Semiconductor fabrication and packaging offer numerous degrees of freedom for this purpose, including doping profiles, metallization, cell geometries \cite{she_review_2017,millan_survey_2014}, and package-related parasitic parameters \cite{lee_review_2020}.
+These parameters are traditionally optimized to minimize conduction and switching losses.
+However, every parameter that alters the switching behavior of the device also affects its EM emissions (see Chapter~\ref{ch:Fundamentals}).
+For example, the cell geometry determines the slope of the gate-drain capacitance, which in turn sets the voltage slope during switching \cite{fritz_toward_2020}.
+Device-level parameters that reduce EM emissions without increasing losses would therefore offer an alternative to the late-stage gate-resistance remedy.
 
-(1) Semiconductor Device Design: 
-From a manufacturing perspective, semiconductor fabrication and packaging offer numerous degrees of freedom, including doping profiles, metallization, cell geometries, and package-related parasitic parameters. 
-While these parameters are traditionally optimized to minimize conduction and switching losses, they also heavily influence EM emissions. 
-Identifying device-level parameters that reduce EM emissions without penalizing efficiency would allow the EMC behavior to be optimized as an additional design objective, avoiding the loss penalty of the late-stage gate-resistance remedy described above.
-
-(2) Device Selection and Second-Source Qualification: 
-Choosing among competing semiconductor devices, whether during the initial design of a converter or when qualifying an alternative supplier, introduces significant uncertainty regarding the resulting EMC performance.
-Devices with near-identical nominal switching losses can still vary considerably in their switching transients and thus in their EM emissions, yet this variation is rarely quantified at the point of selection.
-Consequently, second-source qualification and device benchmarking rely on repeating the complete system-level EMC compliance test for each candidate device, increasing both cost and development time.
-
-Both opportunities, however, share the same prerequisite: resolving the intrinsic emissions of individual switching events directly at the component level.
-Conventional system-level EMC measurements cannot provide this resolution: designed for compliance testing, they inherently blend the emissions of all noise sources within the system, making it impossible to attribute a measured spectral component to a specific device, package, or operating parameter.
+Exploiting this opportunity requires the intrinsic EM emissions of individual devices to be characterized at the component level in a simple test environment.
+Initial approaches have been proposed \cite{oswald_high-bandwidth_2011, juelich_fast_2024}, but none of them yet provides a comprehensive characterization of device-level EM emissions.
+Conventional EMC measurements are designed for compliance testing and evaluate only the finished system \cite{halimi_cispr_16-1-1_2019-05_1997, commission_cispr_25_2016-10_2018}.
+These measurements blend the emissions of all noise sources within the system \cite{keller_design_2023}.
+As a result, a measured spectral component cannot be attributed to a specific device, package, or operating parameter.
 
 This thesis directly addresses this gap by transitioning EMC characterization from a late-stage compliance constraint into an early-stage, quantitative design metric.
 
 To this end, the thesis introduces a component-level measurement methodology designed to isolate and characterize the intrinsic electromagnetic emissions directly at the semiconductor terminals, while maintaining a traceable link to system-level EMC behavior. 
-The developed methodology is generally applicable to all semiconductor technologies, including silicon IGBTs, SiC MOSFETs, GaN devices, and future device architectures. 
+The methodology is, in principle, transferable to other semiconductor technologies, such as silicon IGBTs and GaN devices.
 However, the experimental validation in this work focuses on discrete SiC MOSFETs.
 
 \subsection*{Research Objectives}
@@ -58,7 +57,7 @@ To achieve this overall objective, the thesis pursues the following research obj
 	\item To measure the three relevant, intrinsic noise sources of a switching cell separately, namely the high-side voltage, low-side voltage, and commutation current, so that their individual contributions to the overall emission behavior can be analyzed.
 	\item To develop and apply signal-processing methods that reduce the measurement noise floor, separate relevant switching events, and extend the usable analysis range.
 	\item To integrate the sensors and processing methods into a measurement platform that permits a cross-check between intrinsic-emission measurements and conventional system-level EMC measurements, such as LISN measurements.
-	\item To demonstrate how the resulting event-resolved measurements can support the comparison of semiconductor devices and the identification of device or process parameters that influence electromagnetic emissions.
+	\item To demonstrate how the resulting event-resolved measurements can support the identification of device or process parameters that influence electromagnetic emissions.
 \end{enumerate}
 
 The final objective is not to replace conventional EMC compliance testing, but to complement it with a component-level characterization method that can be applied earlier in the development process. 

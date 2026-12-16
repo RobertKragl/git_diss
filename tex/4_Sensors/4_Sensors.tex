@@ -4,7 +4,7 @@
 \chapter{Design and Verification of Instrumentation for Methodological Implementation}
 \label{ch:Sensors}
 
-The methodology introduced in Chapter~\ref{ch:Methods} requires dedicated instrumentation to resolve the EMC-relevant, high-frequency components of the drain-source voltages and the commutation current of a switching cell for the EMC-relevant frequency range.
+The methodology introduced in Chapter~\ref{ch:Methods} requires dedicated instrumentation to resolve the small high-frequency components of the drain-source voltages and the commutation current of a switching cell over the EMC-relevant frequency range.
 This chapter presents the hardware developed to realize this methodology: a dual-channel differential active voltage probe for the high-side and low-side drain-source voltages, a complementary dual-channel active current probe for the commutation current, and a measurement platform that integrates both sensors into a representative power-electronic application and provides comparison with a system-level LISN measurement.
 
 \section{Dual-Channel Differential Active Voltage Probe}
@@ -14,15 +14,14 @@ Measuring the EMC-relevant high-frequency drain-source voltage components requir
 The output interface must also provide a \SI{50}{\Omega} connection to supply both low-pass and high-pass signal paths for time-domain and EMC-oriented frequency-domain evaluation, respectively.
 
 When the probe requirements were defined, no commercially available probe was known to meet them in full. 
-However, during the development of this work, several manufacturers introduced a new generation of optically isolated voltage probes that appear promising. 
-However, their linearity in transferring the small voltage components of interest here has not yet been tested. 
-Furthermore, some optical probes transmit a digitized signal and reconstruct it with a DAC at the receiving end, reintroducing quantization noise that again limit the resolution of small high-frequency components. 
-For the measurement approach pursued here, analog signal transmission is a strict requirement.
+During the development of this work, several manufacturers introduced a new generation of optically isolated voltage probes that appear promising~\cite{pmk_gmbh_firefly_2022}. 
+However, their linearity in transferring the small voltage components of interest here has not yet been verified. 
+Furthermore, some optical probes transmit a digitized signal and reconstruct it with a DAC at the receiving end~\cite{niklaus_high-bandwidth_2022}, reintroducing quantization noise that again limits the resolution of small high-frequency components. 
+For the measurement approach pursued here, analog signal transmission is therefore a strict requirement.
 
-With previous differential probes, a challenge is the requirement for low output noise. 
-This is often not a primary design target in conventional probe architectures due to its unimportance for conventional switching metrics.
-To extend bandwidth while limiting the operational-amplifier input swing, these probes often use a large input voltage divider. 
-The resulting signal attenuation requires greater gain in subsequent stages, which can degrade the probe's overall noise performance.
+A further limitation of conventional differential probes is their output noise, which is rarely a primary design target because it is irrelevant for conventional switching metrics such as rise time or overshoot.
+To extend bandwidth while limiting the operational-amplifier input swing, these probes typically use a large input voltage divider that reduces the signal at the input of the signal-conditioning stage to approximately $\pm\SI{1}{V}$~\cite{pmk_gmbh_firefly_2022}. 
+The resulting attenuation must be compensated by higher gain in the subsequent stages, which amplifies their noise and thus degrades the overall noise performance of the probe (see Section~\ref{sec:verification_noise_voltage}).
 
 \input{4_Sensors/Requirements_Voltage.tex}
 \input{4_Sensors/Design_Voltage.tex}
@@ -33,13 +32,12 @@ The resulting signal attenuation requires greater gain in subsequent stages, whi
 \label{ch:AShunt}
 
 Characterizing high-frequency emissions requires consideration of both the drain-source voltages and the commutation current.
-Voltage transients drive capacitive coupling, whereas current transients drive inductive coupling.
-Conventional EMC analysis often gives less attention to current transients because closely spaced forward and return current paths keep the commutation loop area small.
-This small loop area limits magnetic coupling to structures outside the inverter.
+Voltage transients drive capacitive coupling, whereas current transients drive inductive coupling~\cite{hamami_identifying_2026}.
+Conventional EMC analysis often gives less attention to current transients because closely spaced forward and return current paths keep the commutation loop area small~\cite{alizadeh_review_2021}, which limits magnetic coupling to structures outside the inverter.
 Nevertheless, recent studies show that inductive coupling can contribute significantly to high-frequency emissions~\cite{hamami_identifying_2026}.
 
 Motivated by these findings, this thesis also examines the small high-frequency components of the commutation current, although the main focus remains on the capacitive coupling of voltage transitions.
-An active shunt is developed for this purpose, using the same dual-channel structure as the voltage probe.
+For this purpose, the current probe is realized as an active shunt with the same dual-channel structure as the voltage probe.
 Its low-pass signal path supports conventional switching analysis, while the high-pass path enables high-frequency emission analysis.
 
 \input{4_Sensors/Requirements_Current.tex}
@@ -49,10 +47,11 @@ Its low-pass signal path supports conventional switching analysis, while the hig
 \section{Measurement Environment}
 \label{sec:Environment}
 
-The measurement platform aims to incorporate the discussed sensors into a classical power electronic application, while enabling the realization of the different measurement methoodologies for the the intrinsic EM emissions of the switching device.
-Furthermore, a crosscheck with classical EMC measurements, namely a LISN measurement, is deployed in the measurement environment.
-
-A picture of the measurement setup is shown in \fref{fig:pic_b2b_setup}.
+The probes alone do not suffice to characterize intrinsic emissions; they must be operated in an environment that reproduces the switching conditions of practical converters without adding disturbances of its own.
+The measurement environment therefore integrates the voltage and current probes into a representative power-electronic converter, so that the methods of Chapter~\ref{ch:Methods} can be applied under realistic switching conditions.
+It provides a defined high-frequency return path and supports repeated switching events at a controlled operating point, enabling reproducible characterization of the intrinsic emissions of the switching devices.
+In addition, a LISN-based conducted-EMC measurement~\cite{commission_cispr_25_2016-10_2018} serves as a system-level reference against which the intrinsic emissions can be compared.
+The following subsections first define the requirements for this environment and then describe its implementation.
 
 \input{4_Sensors/Requirements_Bench.tex}
 \input{4_Sensors/Design_Bench.tex}

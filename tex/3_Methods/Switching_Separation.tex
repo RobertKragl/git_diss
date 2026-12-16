@@ -8,8 +8,9 @@ Whereas the time-dependent noise filter improves the SNR of the measured wavefor
 In power electronics analysis, it is standard practice to evaluate the four distinct switching transients separately: active-on (device turn-on), active-off (device turn-off), passive-on (body-diode turn-on), and passive-off (body-diode turn-off)~\cite{fritz_toward_2020}. 
 Here, the active device initiates the transient while the passive device (conducting body diode) is turned off during commutation.
 
-For EMC analysis, this separation is particularly valuable: it identifies which switching event dominates in each frequency band, enabling targeted understanding of noise generation mechanisms. 
-Direct measurement at the semiconductor ports enables this separation, a key advantage of the methodology presented in this thesis unavailable in conventional system level EMC measurements, which capture only the aggregated noise from all events.
+For EMC analysis, this separation is particularly valuable because it identifies which switching event dominates in each frequency band and thus links spectral features to the underlying noise-generation mechanisms. 
+Conventional system-level EMC measurements capture only the aggregated emission of all events (see Section~\ref{sec:soa}).
+In contrast, the direct measurement at the semiconductor ports presented in this thesis enables an event-resolved analysis.
 
  \begin{figure*}[htb]
 	\centering
@@ -35,12 +36,13 @@ Direct measurement at the semiconductor ports enables this separation, a key adv
 		\raisebox{-2mm}[0pt][0pt]{\input{"3_Methods/SnapNMirror/Snapped_FD.tex"}}
 		\caption{Frequency spectrum envelopes of all four switching events separated.}
 	\end{subfigure}
-	\caption{Methodology of the snap-and-mirror function for separated EMC analysis of all four switching events.}\label{fig:SnapNMirror}
+	\caption{Methodology of the snap-and-mirror method for separated EMC analysis of all four switching events.}\label{fig:SnapNMirror}
 \end{figure*}
 
 
 To achieve event-resolved separation in the frequency domain, the snap-and-mirror method is applied~\cite{kragl_impact_2024}, whose operating principle is shown in \fref{fig:SnapNMirror}. 
-The method identifies the midpoints of each switching cycle \mi{t}{m,n} and mirrors the measured signal around these points to produce four synthetic signals, one for each event type. This transformation is expressed as
+The method identifies the midpoints \mi{t}{m,n} between consecutive switching transients, so that each segment $(\mi{t}{m,n}, \mi{t}{m,n+1})$ contains exactly one switching event.
+Starting from a segment that contains the event of interest, the signal is mirrored alternately around these midpoints:
 
 \begin{equation}
 	s_\mathrm{new}(t) = 
@@ -54,21 +56,26 @@ The method identifies the midpoints of each switching cycle \mi{t}{m,n} and mirr
 	\label{eq:snap}
 \end{equation}
 
-This transformation is valid for amplitude-spectrum analysis because time mirroring and shifting affect only the phase of the Fourier transform, not its magnitude. Specifically:
+The resulting synthetic signal contains only the selected switching event and its time-mirrored copy.
+Repeating this procedure for each event type yields four synthetic signals, one per switching event.
+Since the mirroring points coincide with the segment boundaries, the synthetic signal remains continuous and no additional discontinuities are introduced.
+
+This transformation is valid for amplitude-spectrum analysis because time mirroring and shifting affect only the phase of the Fourier transform, not its magnitude.
+For a real-valued signal $s(t)$~\cite{oppenheim_signals_2010},
 
 \begin{equation}
-	\mathcal{F}\{s(-t)\} = S(-f) = S^\ast(f)
+	\mathcal{F}\{s(-t)\} = S(-f) = S^\ast(f),
 \end{equation}
 
 \begin{equation}
-	\mathcal{F}\{s(t-\mi{t}{0})\} = S(f)e^{-j\omega \mi{t}{0}}
+	\mathcal{F}\{s(t-\mi{t}{0})\} = S(f)\,e^{-j2\pi f \mi{t}{0}}.
 \end{equation}
 
-Therefore, the amplitude spectrum $|S(f)|$ remains unchanged. 
+Each mirrored and shifted segment therefore has the same magnitude spectrum $|S(f)|$ as the original segment, so the spectral envelope of the synthetic signal is determined solely by the selected switching event.
 
 When the four event-resolved spectra are compared with the spectrum of the original voltage waveform, a peak detector is preferred. 
 Each switching event occurs once per switching period in the original waveform but twice per switching period in the corresponding synthetic signal. 
-Consequently, a conventional FFT or an averaged spectrum can give disproportionate weight to repeated transient contributions, increasing the apparent spectral magnitude by up to a factor of two. 
+Consequently, a conventional FFT or an averaged spectrum can give disproportionate weight to the repeated transient contributions, increasing the apparent spectral magnitude by up to a factor of two (\SI{6}{dB}). 
 Peak detection retains the maximum level at each frequency rather than averaging these differently weighted contributions, making it better suited to this comparison.
 
 

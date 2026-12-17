@@ -3,7 +3,7 @@
 \subsection{Influence of External Parameters}
 \label{sec:MR_External}
 
-This subsection investigates the effects of gate resistance, negative gate-driver bias, temperature, and commutation-loop inductance on intrinsic EM emissions.
+This subsection investigates the effects of gate resistance, negative gate-driver bias, temperature, and commutation-loop inductance on intrinsic \gls{em} emissions.
 These parameters are accessible to the application engineer through the gate drive, thermal management, and power-stage layout.
 Gate resistance and negative bias can be adjusted through the gate drive, while the device temperature depends on operating and cooling conditions.
 Commutation-loop inductance is set by the power-stage layout and is generally minimized rather than tuned.
@@ -15,7 +15,7 @@ Unless the parameter under study requires otherwise, the remaining measurement c
 
 \subsubsection*{Gate Resistance}
 \label{sec:Rg_sweep}
-Gate resistance is the most commonly adjusted parameter for reducing switching-related EM emissions~\cite{apelsmeier_model_2020,wu_experimental_2020,tadakuma_impact_2021,sakurai_electromagnetic_2025}.
+Gate resistance is the most commonly adjusted parameter for reducing switching-related \gls{em} emissions~\cite{apelsmeier_model_2020,wu_experimental_2020,tadakuma_impact_2021,sakurai_electromagnetic_2025}.
 Increasing the external resistance lengthens the gate-circuit time constant formed with the gate-source and gate-drain capacitances~\cite{fritz_toward_2020}.
 The resulting slower voltage and current transients reduce emissions, but the associated switching-loss penalty limits how far the resistance can be increased.
 
@@ -57,36 +57,36 @@ The spectra in \fref{fig:MR_Rg_Sweep_FD} show the active and passive switch volt
 As the gate resistance increases, slower transients shift the broadband spectral content toward lower frequencies.
 The commutation-loop resonance is excited less strongly and is no longer clearly visible at \SI{50}{\Omega}.
 
-The band-averaged spectral FOM covers \SIrange{30}{200}{\mega\hertz}, but its interpretation depends on the measured spectrum remaining above the noise floor.
+The band-averaged spectral \gls{fom} covers \SIrange{30}{200}{\mega\hertz}, but its interpretation depends on the measured spectrum remaining above the noise floor.
 At \SI{50}{\Omega}, the active-switch spectrum falls below the noise floor at approximately \SI{100}{MHz} (\fref{fig:MR_Rg_Sweep_FD}).
 From that frequency to \SI{200}{MHz}, the average includes noise-dominated values rather than the device's emission.
-The resulting FOM is biased upward and understates the emission reduction relative to lower gate resistances.
-For this measurement, the full-band FOM cannot reliably quantify the active-switch emission; the underlying noise-floor limitation is discussed in Section~\ref{sec:MeasurementLimitation}.
+The resulting \gls{fom} is biased upward and understates the emission reduction relative to lower gate resistances.
+For this measurement, the full-band \gls{fom} cannot reliably quantify the active-switch emission; the underlying noise-floor limitation is discussed in Section~\ref{sec:MeasurementLimitation}.
 
 \begin{figure}[ht]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
 		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Rg/MR_Rg_Losses.pdf}
-		\subcaption{Influence of gate resistance and switching losses on the EM emissions.}
+		\subcaption{Influence of gate resistance and switching losses on the \acrshort{em} emissions.}
 		\label{fig:MR_Rg_EmissionOverLosses}
 	\end{subfigure} 
     \begin{subfigure}[t]{\textwidth}
 		\centering
 		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Rg/MR_Rg_Emission.pdf}
-		\subcaption{EM emissions separated for turn-on and turn-off.}
+		\subcaption{\acrshort{em} emissions separated for turn-on and turn-off.}
 		\label{fig:MR_Rg_Emission}
 	\end{subfigure}
 	\caption{Gate-resistance-dependent emission and loss analysis.}
 \end{figure}
 
-\fref{fig:MR_Rg_EmissionOverLosses} compares the band-averaged FOM with switching losses as gate resistance changes.
+\fref{fig:MR_Rg_EmissionOverLosses} compares the band-averaged \gls{fom} with switching losses as gate resistance changes.
 The snap-and-mirror method separates the four event contributions in \fref{fig:MR_Rg_Emission}, as described in Section~\ref{subsec:SpectralSeparation}.
 The resonance peak is also evaluated alongside the spectral average.
 All four events show a similar dependence on gate resistance, although their emission levels differ.
 
-An approximately linear fit gives a sensitivity of \SI{-0.5}{dB/\Omega} for the average FOM over the measured range.
-Because the active-switch FOM at \SI{50}{\Omega} is biased upward by the noise floor, this value represents a lower bound for the magnitude of the actual sensitivity.
+An approximately linear fit gives a sensitivity of \SI{-0.5}{dB/\Omega} for the average \gls{fom} over the measured range.
+Because the active-switch \gls{fom} at \SI{50}{\Omega} is biased upward by the noise floor, this value represents a lower bound for the magnitude of the actual sensitivity.
 As the summary in Section~\ref{sec:MR_Summary} confirms, gate resistance is the most effective of the four external parameters for reducing emissions, but the improvement comes at the cost of higher switching losses.
 The following sweeps examine how negative bias, temperature, and loop inductance affect the spectrum at fixed switching losses.
 
@@ -139,12 +139,12 @@ No discernible influence of the negative gate-driver bias is observed in the vol
 \begin{figure}[hb]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Vee_constE/MR_Vee_constE_Emission.pdf}
-	\caption{Influence of the negative gate-driver bias on the EM emission.}\label{fig:MR_Vee_constE_Emission}
+	\caption{Influence of the negative gate-driver bias on the \acrshort{em} emission.}\label{fig:MR_Vee_constE_Emission}
 \end{figure}
 
-The event-resolved FOM in \fref{fig:MR_Vee_constE_Emission} quantifies the influence of negative gate-driver bias.
+The event-resolved \gls{fom} in \fref{fig:MR_Vee_constE_Emission} quantifies the influence of negative gate-driver bias.
 Active-off and passive-on show little change across the sweep.
-In contrast, the average FOM for active-on and passive-off decreases by \SI{5}{dB} as the bias changes from \SI{-4}{V} to \SI{-0.5}{V}.
+In contrast, the average \gls{fom} for active-on and passive-off decreases by \SI{5}{dB} as the bias changes from \SI{-4}{V} to \SI{-0.5}{V}.
 Over the same interval, the passive-off resonance peak decreases by \SI{10.5}{dB}.
 Negative bias thus has a substantial effect on turn-on-related emissions even when switching losses are held constant.
 In practice, however, the bias cannot be made arbitrarily close to zero: a less negative bias reduces the margin against parasitic turn-on induced by \sddt{v} through the gate-drain capacitance~\cite{pham_12_2023,sobe_characterization_2019}.
@@ -185,7 +185,7 @@ Contributions from the other temperature-dependent device properties cannot be r
 
 For this measurement, the device is heated externally from the top of the D2PAK package rather than by its switching losses.
 Because the junction temperature \mi{T}{j} cannot be measured directly, the emission changes are reported against the case temperature \mi{T}{case}.
-Since the chip sits at the bottom of the package and is thermally connected to the PCB copper acting as a heat sink, its temperature may be lower than the measured case temperature.
+Since the chip sits at the bottom of the package and is thermally connected to the \gls{pcb} copper acting as a heat sink, its temperature may be lower than the measured case temperature.
 The maximum case temperature is limited by the power rating of the meander structure used for heating, although the semiconductor chip itself can operate at temperatures of at least \SI{175}{\celsius}~\cite{robert_bosch_gmbh_datasheet_2023-1}.
 
 The time-domain results in \fref{fig:MR_T_constE_Sweep_TD} cover case temperatures from \SI{27}{\celsius} to \SI{110}{\celsius}.
@@ -212,13 +212,13 @@ Together with the larger reverse-recovery current peak, these changes indicate s
 \begin{figure}[hbt]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constE/MR_T_constE_Emission.pdf}
-	\caption{Influence of the temperature on the EM emissions.}
+	\caption{Influence of the temperature on the \acrshort{em} emissions.}
 	\label{fig:MR_T_constE_Emission}
 \end{figure}
 
-The event-resolved FOM in \fref{fig:MR_T_constE_Emission} quantifies the changes in the spectral average and resonance peak over the case-temperature sweep.
-Active-off and passive-on show little change in the average FOM, consistent with their nearly overlapping time-domain waveforms.
-Passive-off shows the strongest response of the four events: between \SI{27}{\celsius} and \SI{110}{\celsius}, its average FOM increases by approximately \SI{6}{dB} and its resonance peak by approximately \SI{5}{dB}.
+The event-resolved \gls{fom} in \fref{fig:MR_T_constE_Emission} quantifies the changes in the spectral average and resonance peak over the case-temperature sweep.
+Active-off and passive-on show little change in the average \gls{fom}, consistent with their nearly overlapping time-domain waveforms.
+Passive-off shows the strongest response of the four events: between \SI{27}{\celsius} and \SI{110}{\celsius}, its average \gls{fom} increases by approximately \SI{6}{dB} and its resonance peak by approximately \SI{5}{dB}.
 Active-on follows the same trend, consistent with the influence of the complementary device's reverse-recovery current on the turn-on transient.
 The active-off resonance peak, by contrast, decreases slightly with increasing temperature.
 
@@ -228,15 +228,15 @@ The emission budget should therefore account for the increase observed at elevat
 
 \emph{Practical Relevance:} In automotive applications, high device temperatures arise mainly during short high-load intervals.
 During a \SI{10}{s} acceleration phase, for example, the device may heat up while the load remains high, potentially increasing emissions at that operating point.
-Conventional swept-frequency EMI receiver measurements, however, require sufficiently stable conditions during the dwell time at each measurement frequency~\cite{halimi_cispr_16-1-1_2019-05_1997}, so such short thermal transients may not be captured by steady-state tests.
-Standardized EMC tests may therefore underestimate the worst-case emissions of the inverter.
-Time-domain EMI measurement systems, which capture the spectrum within a short acquisition window, could resolve such transient operating points~\cite{keller_fast_2007}.
+Conventional swept-frequency \gls{emi} receiver measurements, however, require sufficiently stable conditions during the dwell time at each measurement frequency~\cite{halimi_cispr_16-1-1_2019-05_1997}, so such short thermal transients may not be captured by steady-state tests.
+Standardized \gls{emc} tests may therefore underestimate the worst-case emissions of the inverter.
+Time-domain \gls{emi} measurement systems, which capture the spectrum within a short acquisition window, could resolve such transient operating points~\cite{keller_fast_2007}.
 
 \FloatBarrier
 
 \subsubsection*{Commutation-Loop Inductance}
 
-The commutation-loop inductance \mi{L}{\sigma} includes contributions from the DC-link capacitors, the busbar or PCB traces, and the device packages.
+The commutation-loop inductance \mi{L}{\sigma} includes contributions from the DC-link capacitors, the busbar or \gls{pcb} traces, and the device packages.
 Together with the output capacitance \mi{C}{oss} of the turned-off device, it forms the resonant tank that is excited by every switching transient.
 Increasing \mi{L}{\sigma} raises the tank's characteristic impedance \mi{Z}{0} = \(\sqrt{\mi{L}{\sigma}/\mi{C}{oss}}\).
 Since the ringing amplitude for a given current step $\Delta i$ scales approximately with $\mi{Z}{0}\,\Delta i$, a higher inductance tends to increase the voltage overshoot and ringing amplitude~\cite{fritz_toward_2020}.
@@ -292,8 +292,8 @@ Because of the slow switching in this sweep, however, the active-off transient e
 	\caption{Commutation-loop-inductance-dependent emission and loss analysis.}\label{fig:MR_L_constE_Emission}
 \end{figure}
 
-The event-resolved results in \fref{fig:MR_L_constE_Emission} compare the band-averaged FOM with the resonance peak across the inductance sweep.
-The passive-off average FOM changes only slightly, from \SI{78}{dB\micro\volt} to \SI{75.5}{dB\micro\volt}, and remains the highest of the four events.
+The event-resolved results in \fref{fig:MR_L_constE_Emission} compare the band-averaged \gls{fom} with the resonance peak across the inductance sweep.
+The passive-off average \gls{fom} changes only slightly, from \SI{78}{dB\micro\volt} to \SI{75.5}{dB\micro\volt}, and remains the highest of the four events.
 The active-on average decreases from \SI{64}{dB\micro\volt} to \SI{57}{dB\micro\volt}; active-off and passive-on remain within \SIrange{55}{61}{dB\micro\volt}.
 The resonance peaks show the opposite trend: the active-off peak increases by approximately \SI{15}{dB}, and the passive-off peak by approximately \SI{9}{dB}.
 The passive-off average therefore conceals the stronger localized peak: spectral levels are redistributed within the fixed \SIrange{30}{200}{\mega\hertz} band rather than uniformly reduced.

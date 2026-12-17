@@ -25,15 +25,15 @@ The active-shunt concept is adapted from~\cite{shillaber_gigahertz_2020,shillabe
 \end{figure}
 
 The active shunt is integrated into the power board, which also carries the half-bridge.
-The PCB photograph in \fref{fig:ESBActiveShuntPhoto} shows the physical arrangement of the signal chain: the passive shunt sits beside the low-side DUT \mi{Q}{LS}, followed by the compensation circuit and the separate low-pass and high-pass paths.
-The DAVP connector, gate driver, and active shunt power supply are also shown.
+The \gls{pcb} photograph in \fref{fig:ESBActiveShuntPhoto} shows the physical arrangement of the signal chain: the passive shunt sits beside the low-side \gls{dut} \mi{Q}{LS}, followed by the compensation circuit and the separate low-pass and high-pass paths.
+The \gls{davp} connector, gate driver, and active shunt power supply are also shown.
 The three probe stages are described in detail below.
 
 
 \begin{figure}[ht]
 	\centering
 	\import{./figures/5_CurrentProbe/}{"Diss_Pic_AShunt.pdf_tex"}
-	\caption{PCB implementation of the active current shunt and associated circuitry.}\label{fig:ESBActiveShuntPhoto}
+	\caption{\acrshort{pcb} implementation of the active current shunt and associated circuitry.}\label{fig:ESBActiveShuntPhoto}
 \end{figure}
 
 \subsubsection*{Passive Shunt Element}
@@ -48,7 +48,7 @@ For a shunt resistance \mi{R}{shunt} and parasitic inductance \mi{L}{shunt}, thi
 The relation therefore creates a trade-off between low insertion resistance and passive sensing bandwidth~\cite{shillaber_gigahertz_2020}.
 
 Increasing the shunt resistance raises its passive bandwidth but also increases damping in the commutation loop.
-Conventional passive shunts targeting high bandwidth consequently use comparatively high resistances~\cite{xin_review_2022}, which are unsuitable for low-intrusion EMC analysis.
+Conventional passive shunts targeting high bandwidth consequently use comparatively high resistances~\cite{xin_review_2022}, which are unsuitable for low-intrusion \gls{emc} analysis.
 For a parasitic inductance of \SI{250}{pH}, representative of a 0612 shunt package~\cite{cain_parasitic_2026}, \fref{fig:Diss_Current_PassiveShuntCalc} illustrates the trade-off.
 At \SI{1}{m\Omega}, the bandwidth is approximately \SI{636}{kHz}; reaching \SI{500}{MHz} would require approximately \SI{0.79}{\Omega}.
 Increasing resistance alone therefore cannot meet the bandwidth target without sacrificing low insertion resistance.
@@ -68,13 +68,13 @@ Ten parallel-connected metal-foil resistors~\cite{ohmite_fcsl_2018} provide the 
 Each resistor has a resistance of \SI{20}{m\Omega} in a 0508 package, giving a total sense resistance of \SI{2}{m\Omega}.
 The parallel connection also divides the parasitic inductance of the individual packages, provided that the current paths are kept short and symmetric.
 The resulting resistance satisfies the insertion-resistance limit in Section~\ref{sec:CurrentRequirements}.
-\fref{fig:ESBPassiveShunt} shows the layout and implemented PCB, while \tref{tab:ShuntParameters} summarizes the shunt parameters.
+\fref{fig:ESBPassiveShunt} shows the layout and implemented \gls{pcb}, while \tref{tab:ShuntParameters} summarizes the shunt parameters.
 
 \begin{figure}[ht]
 	\centering
 	\tikzsetnextfilename{Diss_PassiveShuntPCB_3D_wSchematic}
 	\import{./figures/5_CurrentProbe/}{"Diss_PassiveShuntPCB_3D_wSchematic.pdf_tex"}
-	\caption{Layout and PCB implementation of the passive shunt element.}\label{fig:ESBPassiveShunt}
+	\caption{Layout and \acrshort{pcb} implementation of the passive shunt element.}\label{fig:ESBPassiveShunt}
 \end{figure}
 
 \begin{table}[ht]
@@ -93,20 +93,20 @@ The resulting resistance satisfies the insertion-resistance limit in Section~\re
 \end{table}
 
 The resistor arrangement reduces parasitic inductance by keeping the forward and return current paths close together.
-Current flows along the bottom of the chosen metal-foil resistor packages~\cite{klever_high-bandwidth_2023}, allowing a nearby return path in the PCB.
+Current flows along the bottom of the chosen metal-foil resistor packages~\cite{klever_high-bandwidth_2023}, allowing a nearby return path in the \gls{pcb}.
 A semicircular arrangement places the vias along the outer edge of the resistor group.
 Return current flows directly beneath the resistors and then vertically toward the DC-link capacitors.
 Following the approach in~\cite{shillaber_gigahertz_2020}, this geometry reduces loop area and increases mutual coupling between the forward and return paths.
 
 Unlike shunt designs that impose a limit on the inductance added to the commutation loop~\cite{klever_high-bandwidth_2023}, this design does not require a specific value for that contribution.
-The DUT is characterized for the assembled board's effective commutation-loop inductance \mi{L}{\sigma}, including the shunt's contribution.
+The \gls{dut} is characterized for the assembled board's effective commutation-loop inductance \mi{L}{\sigma}, including the shunt's contribution.
 The shunt's parasitic inductance still affects its transfer function and must be accounted for in the compensation circuit.
-A surface-mount MMCX connector enables measurement of the passive shunt's transfer function.
+A surface-mount \gls{mmcx} connector enables measurement of the passive shunt's transfer function.
 The measured response is used to select the component values of the subsequent compensation stage.
 
 Coupling into the shunt-to-amplifier connection was observed in an earlier design.
 The small shunt signal is therefore routed in buried, via-fenced traces, as described in the shielding concept at the end of this section.
-The signal is referenced to the negative DC-link potential rather than the DUT's Kelvin-source terminal.
+The signal is referenced to the negative DC-link potential rather than the \gls{dut}'s Kelvin-source terminal.
 
 
 
@@ -174,9 +174,9 @@ When \mi{R}{comp} is small compared with the loading resistance, the matching co
 	\mi{L}{comp} \approx \mi{L}{shunt}\cdot\frac{\mi{R}{comp}}{\mi{R}{shunt}}.
 \end{equation}
 
-VNA measurements guide the adjustment of the compensation network.
-Transmission is measured from the MMCX input \mi{v}{shunt} to the compensation-stage output \mi{v}{comp}.
-For single-ended acquisition, \mi{v}{comp+} connects to the VNA input.
+\Gls{vna} measurements guide the adjustment of the compensation network.
+Transmission is measured from the \gls{mmcx} input \mi{v}{shunt} to the compensation-stage output \mi{v}{comp}.
+For single-ended acquisition, \mi{v}{comp+} connects to the \gls{vna} input.
 The other output, \mi{v}{comp-}, is terminated to ground through \SI{50}{\Omega}, so both amplifier outputs see the same load.
 \fref{fig:VNA_AShunt_comp} compares the responses with and without the discrete compensation inductor.
 
@@ -413,12 +413,12 @@ The usable equalization range must therefore be established by the small-signal 
 \subsubsection*{Shielding Concept and Implementation}
 The active shunt requires shielding along its sense connection and around its amplifier circuitry because both are close to the switching node.
 The shunt-to-amplifier connection is particularly sensitive because it carries a small voltage.
-Buried differential traces in the two middle layers of the four-layer PCB carry \mi{v}{shunt} between the outer ground planes.
+Buried differential traces in the two middle layers of the four-layer \gls{pcb} carry \mi{v}{shunt} between the outer ground planes.
 A surrounding via fence connects the planes, forming a coaxial-style connection~\cite{morrison_grounding_2007}.
 This routing helps limit pickup before the signal reaches the compensation amplifier.
 
-A custom-made nickel-silver-alloy EMC shield limits coupling from the switching node into the active circuitry.
-Its PCB mounting connections reference the shield to analog ground.
+A custom-made nickel-silver-alloy \gls{emc} shield limits coupling from the switching node into the active circuitry.
+Its \gls{pcb} mounting connections reference the shield to analog ground.
 These connections are visible in \fref{fig:ESBActiveShuntPhoto}, which shows the board before the shield is installed.
 The buried routing and grounded shield thus address coupling along the sense connection and into the active circuitry, respectively.
 Switching tests in Section~\ref{sec:CurrentVerification} assess the external shield's influence on the measured waveform.

@@ -3,8 +3,8 @@
 
 \section{Digital Processing for EMC-Relevant Signal Analysis}
 In addition to the measurement methods described above, digital processing can further improve the analysis of switching transients. 
-This section presents a time-dependent noise filter, which suppresses noise outside the transient interval, and an event-resolved spectral separation method, which isolates the spectral contributions of individual switching events. 
-Together, these methods enable a more detailed analysis of the intrinsic EM emission behavior of power semiconductor devices.
+This section presents a \gls{tdf}, which suppresses noise outside the transient interval, and an event-resolved spectral separation method, which isolates the spectral contributions of individual switching events. 
+Together, these methods enable a more detailed analysis of the intrinsic \gls{em} emission behavior of power semiconductor devices.
 
 
 
@@ -13,8 +13,8 @@ Together, these methods enable a more detailed analysis of the intrinsic EM emis
 \subsection{Time-Dependent Noise Filter}
 
 Up to this point, the noise-mitigation steps are generally applicable to arbitrary signals.
-Further noise reduction is possible because the EMC-relevant voltage components are concentrated within a limited time interval around each switching event~\cite{oyarzun_timefrequency_2022}.
-Based on this observation, a time-dependent noise filter (TDF) is introduced that suppresses noise outside the transient intervals.
+Further noise reduction is possible because the \acrshort{emc}-relevant voltage components are concentrated within a limited time interval around each switching event~\cite{oyarzun_timefrequency_2022}.
+Based on this observation, a \gls{tdf} is introduced that suppresses noise outside the transient intervals.
 For clarity, \fref{fig:TDF} illustrates the filter using the low-pass waveform.
 In the measurement procedure, the low-pass waveform is used to locate the switching transients, while the filter is applied to the high-pass waveform before spectral evaluation.
 
@@ -50,11 +50,11 @@ At the interval boundaries, discontinuities between the filtered and unfiltered 
 Under this condition, stronger low-pass filtering or setting the signal to zero outside the transient intervals are possible alternatives.
 
 For approximately white, uncorrelated noise, and neglecting the residual filtered noise outside the transient intervals, the noise power per bin in the frequency range well above the filter cutoff scales with the retained fraction of the switching period.
-The RMS spectral noise per bin can therefore be approximated as
+The \gls{rms} spectral noise per bin can therefore be approximated as
 
 \begin{equation}
 	\mi{V}{n,th,TDF} = \sqrt{\frac{2\mi{T}{TDF}}{\mi{T}{sw}}} \cdot \mi{V}{n,th},
 \end{equation}
 
 where the factor of 2 accounts for the two switching transients per switching period (turn-on and turn-off).
-Since the signal components within \mi{I}{TDF} remain unchanged, the SNR in this frequency range improves by a factor of $\sqrt{\mi{T}{sw}/(2\mi{T}{TDF})}$.
+Since the signal components within \mi{I}{TDF} remain unchanged, the \gls{snr} in this frequency range improves by a factor of $\sqrt{\mi{T}{sw}/(2\mi{T}{TDF})}$.

@@ -3,16 +3,16 @@
 
 \subsection{Requirements for the Integrated EMC Measurement Environment}
 
-The measurement platform must enable reproducible, EMC-relevant characterization under application-representative operating conditions.
+The measurement platform must enable reproducible, \acrshort{emc}-relevant characterization under application-representative operating conditions.
 A chassis-like ground reference, as specified in standardized conducted-emission setups~\cite{commission_cispr_25_2016-10_2018}, must provide physically meaningful coupling paths for high-frequency currents, while the switching behavior must remain comparable to that of practical converters.
 Together, these conditions ensure that the measured emission spectra reflect the electrical environment in which the switching devices operate in practice.
 
-To implement the measurement methods introduced in this work, the platform must support pulse chains with multiple consecutive switching events at a defined operating point.
-It must also provide a conducted-EMC reference measurement via LISNs~\cite{commission_cispr_25_2016-10_2018}, so that intrinsic device emissions can be compared with system-level conducted emissions.
+To implement the measurement methods introduced in this work, the platform must support \glspl{pc} with multiple consecutive switching events at a defined operating point.
+It must also provide a conducted-\acrshort{emc} reference measurement via \glspl{lisn}~\cite{commission_cispr_25_2016-10_2018}, so that intrinsic device emissions can be compared with system-level conducted emissions.
 
 The test environment itself must not add significant disturbances to the measured spectra.
-All auxiliary paths that could couple noise into the setup therefore require suppression: the power supply paths must be filtered, control signals and gate-driver supplies must be galvanically isolated without introducing additional common-mode paths, and the load must behave linearly without magnetic saturation.
-Suitable measures include filtering via the LISNs, optical transmission of control signals, battery-powered gate-driver supplies, and an air-core inductor as load.
+All auxiliary paths that could couple noise into the setup therefore require suppression: the power supply paths must be filtered, control signals and gate-driver supplies must be galvanically isolated without introducing additional \gls{cm} paths, and the load must behave linearly without magnetic saturation.
+Suitable measures include filtering via the \glspl{lisn}, optical transmission of control signals, battery-powered gate-driver supplies, and an air-core inductor as load.
 
 Finally, the platform must operate stably during pulse-chain measurements without active thermal management, since fans or pumps would introduce additional disturbances and complicate the setup.
-Because pulse chains impose only short, low-duty-cycle loading on the devices, passive cooling must suffice for the intended operating regime.
+Because \glspl{pc} impose only short, low-duty-cycle loading on the devices, passive cooling must suffice for the intended operating regime.

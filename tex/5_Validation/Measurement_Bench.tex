@@ -3,15 +3,15 @@
 
 \section{LISN Measurement for System-Level Cross Reference}
 
-The intrinsic drain-source-voltage measurements are complemented by a measurement at the terminals of a line impedance stabilization network (LISN).
-The LISN voltages provide a conventional system-level reference for the behavior observed at the noise sources.
-By comparing both voltages for two gate resistances, this section shows how the general relationship between the component-level MOSFET measurements and the observed changes in the system-level LISN measurement.
+The intrinsic drain-source-voltage measurements are complemented by a measurement at the terminals of a \gls{lisn}.
+The \gls{lisn} voltages provide a conventional system-level reference for the behavior observed at the noise sources.
+By comparing both voltages for two gate resistances, this section shows how the general relationship between the component-level \gls{mosfet} measurements and the observed changes in the system-level \gls{lisn} measurement.
 
 A gate-resistance variation provides the basis for this comparison by changing the switching transient without changing the measurement setup.
-The test uses a \SI{1200}{V} SiC MOSFET in a D2PAK package at $\mi{V}{DC} = \SI{800}{V}$ and $\mi{I}{L} = \SI{60}{A}$.
+The test uses a \SI{1200}{V} \gls{sic} \gls{mosfet} in a D2PAK package at $\mi{V}{DC} = \SI{800}{V}$ and $\mi{I}{L} = \SI{60}{A}$.
 The gate resistances are \SI{5.1}{\ohm} and \SI{12}{\ohm}.
 Because the oscilloscope ground is fixed to the aluminum base plate, no current measurement is performed in this configuration.
-The comparison is therefore limited to the drain-source and LISN voltage waveforms and their spectra.
+The comparison is therefore limited to the drain-source and \gls{lisn} voltage waveforms and their spectra.
 
 \begin{figure}[ht]
 	\centering
@@ -24,17 +24,17 @@ The comparison is therefore limited to the drain-source and LISN voltage wavefor
 	\centering
 	\tikzsetnextfilename{MR_LISN_LISN_TD}
 	\includegraphics[scale=1]{figures/6_Environment/MR_LISN/MR_LISN_LISN_TD.pdf}
-	\caption{Time-domain measurement of LISN voltages for two gate resistances at \SI{800}{V} and \SI{60}{A} for PMTX03.}\label{fig:MR_LISN_LISN_TD}
+	\caption{Time-domain measurement of \acrshort{lisn} voltages for two gate resistances at \SI{800}{V} and \SI{60}{A} for PMTX03.}\label{fig:MR_LISN_LISN_TD}
 \end{figure}
 
-The time-domain measurements show that increasing the gate resistance reduces the drain-source-voltage transient speed and the disturbance at the LISN terminals.
+The time-domain measurements show that increasing the gate resistance reduces the drain-source-voltage transient speed and the disturbance at the \gls{lisn} terminals.
 In \fref{fig:MR_LISN_Voltage_TD}, the higher resistance produces a slower voltage transition with less overshoot and subsequent oscillation.
 The slower transition acts as a weaker noise source and generates smaller ground currents.
-Accordingly, \fref{fig:MR_LISN_LISN_TD} shows lower LISN voltages at the higher gate resistance.
-The corresponding frequency-domain spectra are compared next to examine which features of the drain-source voltage are visible at the LISN terminals.
+Accordingly, \fref{fig:MR_LISN_LISN_TD} shows lower \gls{lisn} voltages at the higher gate resistance.
+The corresponding frequency-domain spectra are compared next to examine which features of the drain-source voltage are visible at the \gls{lisn} terminals.
 
-\fref{fig:MR_LISN_FD} shows the high-pass drain-source-voltage spectra measured with the DAVP (upper panel) and the LISN terminal voltages (middle panel).
-The lower panel shows the common-mode and differential-mode components of the LISN voltages, calculated as
+\fref{fig:MR_LISN_FD} shows the high-pass drain-source-voltage spectra measured with the \gls{davp} (upper panel) and the \gls{lisn} terminal voltages (middle panel).
+The lower panel shows the \gls{cm} and \gls{dm} components of the \gls{lisn} voltages, calculated as
 \begin{equation}
     \mi{v}{CM} = \frac{1}{2}\cdot(\mi{v}{LISNp} + \mi{v}{LISNn})
 \end{equation}
@@ -43,42 +43,42 @@ The lower panel shows the common-mode and differential-mode components of the LI
     \mi{v}{DM} = \frac{1}{2}\cdot(\mi{v}{LISNp} - \mi{v}{LISNn})
 \end{equation}
 
-The drain-source-voltage spectra show higher emissions at the lower gate resistance and for the high-side (passive) MOSFET than for the low-side (active) MOSFET.
+The drain-source-voltage spectra show higher emissions at the lower gate resistance and for the high-side (passive) \gls{mosfet} than for the low-side (active) \gls{mosfet}.
 The high- and low-side resonance peaks also differ slightly in frequency.
 This offset is associated with coupling into the gate during passive turn-off, as discussed in~\cite{paper}; during active turn-off, the driver controls the gate.
-These features provide the reference for comparing the LISN spectra with the intrinsic emissions.
+These features provide the reference for comparing the \gls{lisn} spectra with the intrinsic emissions.
 
 \begin{figure}[ht]
 	\centering
 	\tikzsetnextfilename{MR_LISN_FD}
 	\includegraphics[scale=1]{figures/6_Environment/MR_LISN/MR_LISN_FD.pdf}
-	\caption{Frequency-domain measurement of drain-source and LISN voltages for two gate resistances at \SI{800}{V} and \SI{60}{A} for PMTX03.}\label{fig:MR_LISN_FD}
+	\caption{Frequency-domain measurement of drain-source and \acrshort{lisn} voltages for two gate resistances at \SI{800}{V} and \SI{60}{A} for PMTX03.}\label{fig:MR_LISN_FD}
 \end{figure}
 
-Capacitive coupling through the cooler dominates the voltages measured at the LISN terminals.
-Near the main resonance, the common-mode component is higher than the differential-mode component.
+Capacitive coupling through the cooler dominates the voltages measured at the \gls{lisn} terminals.
+Near the main resonance, the \gls{cm} component is higher than the \gls{dm} component.
 The coupling has a first-order frequency dependence, whereas the switching spectrum decreases above the second cut-off frequency (see \eref{eq:fc2_rise_time}) with second- or higher-order behavior.
-The LISN spectra therefore reflect both the drain-source-voltage spectrum and the coupling path through the passive network.
+The \gls{lisn} spectra therefore reflect both the drain-source-voltage spectrum and the coupling path through the passive network.
 
-The LISN resonance peaks reflect the frequency difference between the two noise sources.
+The \gls{lisn} resonance peaks reflect the frequency difference between the two noise sources.
 The \mi{v}{LISNp} peak at \SI{76}{MHz} matches the resonance of \mi{v}{DS,HS}, while the \mi{v}{LISNn} peak at \SI{74}{MHz} matches that of \mi{v}{DS,LS}.
-In \fref{fig:pic_b2b_setup}, the high-side MOSFET \mi{Q}{HS} is closer to the LISNp port, and the low-side MOSFET \mi{Q}{LS} is closer to the LISNn port.
-This correspondence is consistent with emissions from each switch preferentially following the shorter, lower-impedance return path to its respective LISN terminal.
-The overall shape of the drain-source-voltage spectra is also reflected in the LISN spectra.
+In \fref{fig:pic_b2b_setup}, the high-side \gls{mosfet} \mi{Q}{HS} is closer to the LISNp port, and the low-side \gls{mosfet} \mi{Q}{LS} is closer to the LISNn port.
+This correspondence is consistent with emissions from each switch preferentially following the shorter, lower-impedance return path to its respective \gls{lisn} terminal.
+The overall shape of the drain-source-voltage spectra is also reflected in the \gls{lisn} spectra.
 Together, these observations support the comparison of intrinsic and system-level emissions.
 
-The oscilloscope-based LISN measurement resolves emissions over a smaller frequency range than the high-pass drain-source-voltage measurement.
-Slightly above the resonance at \SI{75}{MHz}, the LISN spectra approach a noise floor only marginally higher than that of a direct drain-source-voltage measurement (see Section~\ref{sec:MeasurementLimitation}).
-The high-pass drain-source-voltage spectra span \SI{40}{dB\micro\volt} to \SI{140}{dB\micro\volt}, whereas the LISN voltages span only about \SI{30}{dB}.
-As a result, the LISN measurement resolves emissions up to approximately \SI{150}{MHz}, compared with \SI{400}{MHz} for the differential active voltage probe.
+The oscilloscope-based \gls{lisn} measurement resolves emissions over a smaller frequency range than the high-pass drain-source-voltage measurement.
+Slightly above the resonance at \SI{75}{MHz}, the \gls{lisn} spectra approach a noise floor only marginally higher than that of a direct drain-source-voltage measurement (see Section~\ref{sec:MeasurementLimitation}).
+The high-pass drain-source-voltage spectra span \SI{40}{dB\micro\volt} to \SI{140}{dB\micro\volt}, whereas the \gls{lisn} voltages span only about \SI{30}{dB}.
+As a result, the \gls{lisn} measurement resolves emissions up to approximately \SI{150}{MHz}, compared with \SI{400}{MHz} for the differential active voltage probe.
 
-This is the reason EMC compliance measurements are not executed with an oscilloscope.
-Instead, a swept-frequency EMI receiver extends the usable LISN frequency range by lowering the noise floor through a narrower resolution bandwidth.
-The sweep, however, requires continuous, repeatable switching of the DUT and does not preserve the time-resolved waveforms needed to distinguish individual switching events.
-Both are needed for the early estimation of the EM emissions in semiconductor technology development.
+This is the reason \gls{emc} compliance measurements are not executed with an oscilloscope.
+Instead, a swept-frequency \gls{emi} receiver extends the usable \gls{lisn} frequency range by lowering the noise floor through a narrower resolution bandwidth.
+The sweep, however, requires continuous, repeatable switching of the \gls{dut} and does not preserve the time-resolved waveforms needed to distinguish individual switching events.
+Both are needed for the early estimation of the \gls{em} emissions in semiconductor technology development.
 The frequency limits above therefore apply to the oscilloscope-based measurement, which retains this event information.
 
-Estimating system-level emissions from intrinsic noise source measurements requires a characterization of the transfer from the drain-source voltage to the LISN terminals.
+Estimating system-level emissions from intrinsic noise source measurements requires a characterization of the transfer from the drain-source voltage to the \gls{lisn} terminals.
 In a three-phase inverter, the states of the other switches change the coupling and return paths during operation.
 The transfer is therefore time-varying, and a single fixed transfer function cannot describe all switching events.
 Future work should characterize the relevant switching states separately to develop a state-dependent model for estimating system-level emissions over a wider frequency range.

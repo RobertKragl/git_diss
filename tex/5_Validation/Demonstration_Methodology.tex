@@ -2,11 +2,11 @@
 %!encoding = UTF-8 Unicode
 
 \section{Demonstration of Noise-Reduction Steps}
-The influence of the noise-reduction steps is evaluated using a drain-source-voltage measurement at the active low-side switch of an SiC MOSFET with an active area of \SI{5}{mm^2}.
+The influence of the noise-reduction steps is evaluated using a drain-source-voltage measurement at the active low-side switch of an \gls{sic} \gls{mosfet} with an active area of \SI{5}{mm^2}.
 
-For each of the low-pass, high-pass, and TDF signals, a background measurement is recorded with the high-voltage supply, gate driver, and measurement setup powered, but without switching.
+For each of the low-pass, high-pass, and \gls{tdf} signals, a background measurement is recorded with the high-voltage supply, gate driver, and measurement setup powered, but without switching.
 It establishes the noise floor under otherwise unchanged measurement conditions.
-For the TDF background noise signal, the filter uses the same window size and location as for the corresponding switching measurement.
+For the \gls{tdf} background noise signal, the filter uses the same window size and location as for the corresponding switching measurement.
 
 Plotting the background spectrum together with the corresponding switching spectrum shows where the measured signal approaches or reaches the noise floor and can no longer be distinguished reliably from it.
 The spectra are compensated using the voltage-probe transfer function in \eref{eq:TF_DAVP}, with a compensation performed according to \eref{eq:TF_HP_comp_dB}.
@@ -27,7 +27,7 @@ The intrinsic probe noise begins to rise at higher frequencies (see \fref{fig:Di
 Above this frequency, the compensated noise floor levels off because the intrinsic probe noise and high-pass gain increase at approximately the same rate.
 However, the signal still decreases faster over frequency than the noise floor, so the signal drops below the noise floor at higher frequencies.
 
-In a final step, the TDF filter is applied in post-processing, reducing the noise floor by about \SI{15}{dB} relative to the high-pass measurement across the frequency range shown.
+In a final step, the \gls{tdf} filter is applied in post-processing, reducing the noise floor by about \SI{15}{dB} relative to the high-pass measurement across the frequency range shown.
 The switching spectrum remains above the noise floor up to \SI{500}{MHz}, although its shape at higher frequencies no longer follows the expected smooth decrease.
 This deviation is assumed to result from residual noise superimposed on the switching signal.
 As the spectrum remains above the background, relative comparisons of emission levels between measurements are still possible in this frequency range, although the detailed spectral shape should be interpreted with caution.

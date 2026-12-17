@@ -4,18 +4,18 @@
 \subsection{High-Pass Measurement}
 \label{sec:method_highpass}
 To mitigate the remaining quantization-noise limitations, a high-pass filter is applied before digitization.
-By attenuating the dominant low-frequency components, the filter allows a smaller ADC input range to be selected.
+By attenuating the dominant low-frequency components, the filter allows a smaller \gls{adc} input range to be selected.
 The principle is to counteract the \SI{-40}{dB/dec} decay of the high-frequency switching spectrum (see \fref{fig:Diss_SpectrumCreation_firstOrder}) using a high-pass transfer function with a \SI{+40}{dB/dec} slope~\cite{costa_graphical_2005}.
-The resulting spectral envelope at the ADC input is approximately flat in the frequency range where both slopes apply, enabling more uniform use of the available ADC dynamic range and improving the SNR of the high-frequency components relative to the quantization-noise floor.
+The resulting spectral envelope at the \gls{adc} input is approximately flat in the frequency range where both slopes apply, enabling more uniform use of the available \gls{adc} dynamic range and improving the \gls{snr} of the high-frequency components relative to the quantization-noise floor.
 The filtered spectrum is then compensated in post-processing to recover the original voltage spectrum within the usable measurement bandwidth, as illustrated in \fref{fig:QuantNoise_wHP}.
 
 \begin{figure}[!htb]
 	\centering
 	\includegraphics[scale = 1]{figures/3_Methods/Highpass/Method_Highpass_comb.pdf}
-	\caption{High-pass measurement principle for EMC-relevant components of a switching transient. Left: Transfer functions of a conventional low-pass measurement and a second-order high-pass measurement. Right: Corresponding voltage spectra at the oscilloscope input and their respective quantization-noise floors.}\label{fig:QuantNoise_wHP}
+	\caption{High-pass measurement principle for \acrshort{emc}-relevant components of a switching transient. Left: Transfer functions of a conventional low-pass measurement and a second-order high-pass measurement. Right: Corresponding voltage spectra at the oscilloscope input and their respective quantization-noise floors.}\label{fig:QuantNoise_wHP}
 \end{figure}
 
-For this compensation, the probe including the high-pass filter, hereafter referred to as the high-pass probe, is modeled as a linear time-invariant (LTI) system with impulse response $\mi{a}{HP}(t)$ and frequency-domain transfer function $\mi{A}{HP}(f)$.
+For this compensation, the probe including the high-pass filter, hereafter referred to as the high-pass probe, is modeled as an \gls{lti} system with impulse response $\mi{a}{HP}(t)$ and frequency-domain transfer function $\mi{A}{HP}(f)$.
 At the oscilloscope input, the measured signal is the convolution of the drain-source voltage with the probe response:
 \begin{equation}
 	\mi{v}{DS,HP,raw}(t) = \mi{a}{HP}(t) \ast \mi{v}{DS}(t),
@@ -39,5 +39,5 @@ For the spectral magnitude in logarithmic representation, this division correspo
 \end{equation}
 
 Since the compensation amplifies the measured spectrum, including its noise floor, by the inverse probe gain, it is meaningful only in the frequency range where the high-pass-filtered signal remains above the noise floor of the measurement chain.
-By combining the flattened spectrum at the ADC input with this compensation, high-pass measurement can extend the usable frequency range beyond the noise-floor crossing of the conventional measurement.
+By combining the flattened spectrum at the \gls{adc} input with this compensation, high-pass measurement can extend the usable frequency range beyond the noise-floor crossing of the conventional measurement.
 Within the probe bandwidth, the achievable improvement remains limited primarily by the noise of the measurement chain, including any additional noise introduced by the high-pass circuitry.

@@ -3,13 +3,13 @@
 
 \subsection{Event-Resolved Spectral Separation of Switching Transients}
 \label{subsec:SpectralSeparation}
-Whereas the time-dependent noise filter improves the SNR of the measured waveform, event-resolved spectral separation distinguishes the contributions of individual switching transients.
+Whereas the \gls{tdf} improves the \gls{snr} of the measured waveform, event-resolved spectral separation distinguishes the contributions of individual switching transients.
 
 In power electronics analysis, it is standard practice to evaluate the four distinct switching transients separately: active-on (device turn-on), active-off (device turn-off), passive-on (body-diode turn-on), and passive-off (body-diode turn-off)~\cite{fritz_toward_2020}. 
 Here, the active device initiates the transient while the passive device (conducting body diode) is turned off during commutation.
 
-For EMC analysis, this separation is particularly valuable because it identifies which switching event dominates in each frequency band and thus links spectral features to the underlying noise-generation mechanisms. 
-Conventional system-level EMC measurements capture only the aggregated emission of all events (see Section~\ref{sec:soa}).
+For \gls{emc} analysis, this separation is particularly valuable because it identifies which switching event dominates in each frequency band and thus links spectral features to the underlying noise-generation mechanisms. 
+Conventional system-level \gls{emc} measurements capture only the aggregated emission of all events (see Section~\ref{sec:soa}).
 In contrast, the direct measurement at the semiconductor ports presented in this thesis enables an event-resolved analysis.
 
  \begin{figure*}[htb]
@@ -36,7 +36,7 @@ In contrast, the direct measurement at the semiconductor ports presented in this
 		\raisebox{-2mm}[0pt][0pt]{\input{"3_Methods/SnapNMirror/Snapped_FD.tex"}}
 		\caption{Frequency spectrum envelopes of all four switching events separated.}
 	\end{subfigure}
-	\caption{Methodology of the snap-and-mirror method for separated EMC analysis of all four switching events.}\label{fig:SnapNMirror}
+	\caption{Methodology of the snap-and-mirror method for separated \acrshort{emc} analysis of all four switching events.}\label{fig:SnapNMirror}
 \end{figure*}
 
 
@@ -75,7 +75,7 @@ Each mirrored and shifted segment therefore has the same magnitude spectrum $|S(
 
 When the four event-resolved spectra are compared with the spectrum of the original voltage waveform, a peak detector is preferred. 
 Each switching event occurs once per switching period in the original waveform but twice per switching period in the corresponding synthetic signal. 
-Consequently, a conventional FFT or an averaged spectrum can give disproportionate weight to the repeated transient contributions, increasing the apparent spectral magnitude by up to a factor of two (\SI{6}{dB}). 
+Consequently, a conventional \gls{fft} or an averaged spectrum can give disproportionate weight to the repeated transient contributions, increasing the apparent spectral magnitude by up to a factor of two (\SI{6}{dB}). 
 Peak detection retains the maximum level at each frequency rather than averaging these differently weighted contributions, making it better suited to this comparison.
 
 

@@ -6,16 +6,15 @@
 
 %% Hinweis: folgende Zeilen einkommentieren, wenn ein Abkürzungsverzeichnis erwünscht ist.
 
+\glsaddall[types={\acronymtype}]
 \ifthenelse{\equal{\varLanguage}{german}}
 {\printglossary[type=\acronymtype,style=long,title={Abkürzungsverzeichnis},toctitle={Abkürzungsverzeichnis}]}
-{\printglossary[type=\acronymtype,style=long,title={Glossary},toctitle={Glossary}]}
+{\printglossary[type=\acronymtype,style=long,title={List of Abbreviations},toctitle={List of Abbreviations}]}
 
 
-%% Hinweis: folgende Zeilen einkommentieren, wenn ein Symbolverzeichnis verwendet wird.
-%\clearpage
-%\ifthenelse{\equal{\varLanguage}{german}}
-%{\printglossary[type=symbolslist,style=long,title={Symbolverzeichnis},toctitle={Symbolverzeichnis}]}
-%{\printglossary[type=symbolslist,style=long,title={List of Symbols},toctitle={List of Symbols}]}
+%% Symbolverzeichnis (hard-coded)
+\clearpage
+\input{Symbols}
 
 %% Hinweis: folgende Zeilen einkommentieren, wenn ein Fremdwortverzeichnis verwendet wird.
 %\clearpage

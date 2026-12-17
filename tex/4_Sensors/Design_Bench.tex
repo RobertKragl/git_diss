@@ -3,7 +3,7 @@
 
 \subsection{Design of the Measurement Environment}
 The measurement environment combines the voltage and current probes with a back-to-back converter to measure the high-side and low-side drain-source voltages and the commutation-loop current under application-representative conditions.
-LISNs provide a conducted-EMC reference measurement.
+\Glspl{lisn} provide a conducted-\acrshort{emc} reference measurement.
 The photograph in \fref{fig:pic_b2b_setup} and the equivalent circuit in \fref{fig:ESB_b2b} illustrate the setup; its design is discussed below in the order of the requirements.
 
 \begin{figure}[ht]
@@ -12,15 +12,15 @@ The photograph in \fref{fig:pic_b2b_setup} and the equivalent circuit in \fref{f
 	\caption{Photograph of the measurement environment.}\label{fig:pic_b2b_setup}
 \end{figure}
 
-The primary half-bridge, containing the devices under test (DUTs) \mti{Q}{LS} and \mti{Q}{HS}, is mechanically coupled to an aluminum plate.
-The plate provides a defined, low-impedance return path for high-frequency currents toward the LISNs and thus serves as a chassis-like ground reference, analogous to the ground plane in standardized conducted-emission setups~\cite{commission_cispr_25_2016-10_2018}.
-Displacement currents driven by the switching-node voltage transients flow through the parasitic capacitances between the devices and the plate, so that the dominant common-mode coupling path of a practical converter is reproduced~\cite{ott_electromagnetic_2009}.
+The primary half-bridge, containing the \glspl{dut} \mti{Q}{LS} and \mti{Q}{HS}, is mechanically coupled to an aluminum plate.
+The plate provides a defined, low-impedance return path for high-frequency currents toward the \glspl{lisn} and thus serves as a chassis-like ground reference, analogous to the ground plane in standardized conducted-emission setups~\cite{commission_cispr_25_2016-10_2018}.
+Displacement currents driven by the switching-node voltage transients flow through the parasitic capacitances between the devices and the plate, so that the dominant \gls{cm} coupling path of a practical converter is reproduced~\cite{ott_electromagnetic_2009}.
 
 Application-representative switching behavior is obtained with a conventional layout derived from an on-board charger.
 Its commutation-loop inductance of \mi{L}{\sigma} = \SI{24}{nH} is high compared with state-of-the-art coplanar designs~\cite{alizadeh_review_2021}.
 This choice is deliberate: the aim is to characterize intrinsic device emissions under the parasitic conditions of practical converters, not to optimize the commutation loop.
 
-Pulse-chain operation is enabled by a back-to-back converter topology~\cite{ortiz_design_2017} in which the DC-links of the two half-bridges are separated by the main filters of the LISNs.
+Pulse-chain operation is enabled by a back-to-back converter topology~\cite{ortiz_design_2017} in which the DC-links of the two half-bridges are separated by the main filters of the \glspl{lisn}.
 Repeated switching events can thus be generated at a nearly constant load current and therefore at a defined operating point.
 This satisfies the precondition for pulse-chain acquisition stated in Chapter~\ref{ch:Methods}: the switching conditions remain unchanged throughout the record, so that recording $M$ consecutive pulses lowers the thermal-noise floor per spectral bin by a factor of $\sqrt{M}$.
 
@@ -30,27 +30,27 @@ This satisfies the precondition for pulse-chain acquisition stated in Chapter~\r
 	\caption{Equivalent circuit diagram of the back-to-back converter measurement setup.}\label{fig:ESB_b2b}
 \end{figure}
 
-Both converter sides are connected via LISNs to provide a conducted-EMC reference in accordance with standardized conducted-emission setups~\cite{commission_cispr_25_2016-10_2018}.
+Both converter sides are connected via \glspl{lisn} to provide a conducted-\acrshort{emc} reference in accordance with standardized conducted-emission setups~\cite{commission_cispr_25_2016-10_2018}.
 This allows intrinsic terminal quantities to be compared with system-level conducted-noise measurements.
-In principle, the setup also enables identification of the transfer function from the drain-source voltage of the DUT to the LISN disturbance voltage.
-This transfer function is not determined here; instead, the next chapter uses the measured LISN spectra as a system-level cross-reference.
+In principle, the setup also enables identification of the transfer function from the drain-source voltage of the \gls{dut} to the \gls{lisn} disturbance voltage.
+This transfer function is not determined here; instead, the next chapter uses the measured \gls{lisn} spectra as a system-level cross-reference.
 A more detailed analysis of the interaction between the two measurements is provided in~\cite{kragl_impact_2024}.
 
 % For this paper only the raw emissions are considered and hence, no LISNs measurements are shown.
 % For an analysis of the correlation between raw emissions and system-level LISN measurement, please refer to~\cite{kragl_impact_2024}.
 
 The secondary half-bridge is designed as a low-disturbance auxiliary stage to limit noise introduced by the environment.
-Its devices, \mti{Q}{LS,aux} and \mti{Q}{HS,aux}, are operated with five times the gate resistance of the DUTs.
+Its devices, \mti{Q}{LS,aux} and \mti{Q}{HS,aux}, are operated with five times the gate resistance of the \glspl{dut}.
 The higher gate resistance reduces \sddt{v} and \sddt{i} and thus shifts the spectral envelope of the auxiliary switching events toward lower frequencies, reducing their high-frequency contribution~\cite{kragl_impact_2024}.
-To accommodate the resulting higher switching losses, these devices are rated at twice the current of the DUTs.
+To accommodate the resulting higher switching losses, these devices are rated at twice the current of the \glspl{dut}.
 Placing them adjacent to, but not directly on, the aluminum plate also avoids a direct capacitive coupling path into the measurement ground.
 
 Further measures limit the noise introduced by auxiliary paths.
-The LISN main filters provide high-frequency isolation between the two half-bridges.
-Optical transmission of the digital control signals and battery-powered gate-driver supplies avoid common-mode coupling paths via signal cables and via the interwinding capacitance of isolated DC/DC converters~\cite{niklaus_high-bandwidth_2022}.
+The \gls{lisn} main filters provide high-frequency isolation between the two half-bridges.
+Optical transmission of the digital control signals and battery-powered gate-driver supplies avoid \gls{cm} coupling paths via signal cables and via the interwinding capacitance of isolated DC/DC converters~\cite{niklaus_high-bandwidth_2022}.
 Finally, an air-core inductor in the load path avoids saturation and nonlinear magnetic behavior that could distort the measured spectra.
 
 Thermal management is realized passively.
-Since each pulse chain consists of only a limited number of switching events followed by a long pause, the average power dissipation and the resulting junction-temperature rise remain low.
+Since each \gls{pc} consists of only a limited number of switching events followed by a long pause, the average power dissipation and the resulting junction-temperature rise remain low.
 Pulse-chain operation is therefore restricted to conditions under which passive cooling remains sufficient, which keeps the setup free of fans or pumps that would otherwise act as additional disturbance sources.
 

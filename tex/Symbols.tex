@@ -1,0 +1,257 @@
+%!TeX root = main.tex
+%!encoding = UTF-8 Unicode
+
+\addchap{List of Symbols}
+\label{ch:Symbols}
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
+	\toprule
+	\textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+
+	%% ================================================================
+	\multicolumn{3}{@{}l}{\textbf{Latin Symbols}} \\
+	\midrule
+	$A$ & Overlapping electrode area; active chip area & \si{m^2} \\
+	$A(f)$ & Two-sided Fourier-series coefficient magnitude & \si{V} \\
+	$A_\text{dB}(f)$ & Logarithmic coefficient envelope relative to \mi{V}{ref} & \si{dB\micro\volt} \\
+	\mi{A}{cm} & Common-mode transfer function & -- \\
+	\mi{A}{diff} & Differential-mode transfer function & -- \\
+	\mi{A}{HP}(f) & Transfer function of the high-pass probe & -- \\
+	\mi{a}{CR} & Attenuation ratio of the frequency-compensated voltage divider & -- \\
+	\mi{a}{HP}(t) & Impulse response of the high-pass probe & \si{s^{-1}} \\
+	$a_n$ & Magnitude of the Fourier coefficient in frequency bin $n$ & \si{V} \\
+	\mi{a}{probe} & Attenuation ratio or voltage gain of the probe & -- \\
+	\mi{a}{shunt} & Transfer impedance of the active current shunt & \si{\Omega} \\
+	\mi{B}{bin} & Equivalent noise bandwidth of an \acrshort{fft} bin & \si{Hz} \\
+	\mi{B}{n} & Equivalent noise bandwidth & \si{Hz} \\
+	\mi{B}{n,osci}, \mi{B}{n,probe} & Equivalent noise bandwidth of the oscilloscope and the probe & \si{Hz} \\
+	$C'$ & Capacitance per unit length & \si{F/m} \\
+	\mi{C}{1}\,\ldots\,\mi{C}{14} & Capacitors of the voltage- and current-probe schematics & \si{F} \\
+	\mi{C}{\sigma} & Parasitic coupling capacitance & \si{F} \\
+	\mi{C}{\sigma 1,HV} & Parallel parasitic capacitance of the high-voltage resistor & \si{F} \\
+	\mi{C}{\sigma 2,HV} & Parasitic capacitance between high-voltage resistor and sense polygon & \si{F} \\
+	\mi{C}{\sigma 2,sens} & Parasitic capacitance between the two sense paths & \si{F} \\
+	\mi{C}{DC+}, \mi{C}{DC-} & Parasitic capacitance of the positive and negative DC rail to ground & \si{F} \\
+	\mi{C}{gs} & Gate-source capacitance & \si{F} \\
+	\mi{C}{HV} & High-voltage capacitor of the voltage divider & \si{F} \\
+	\mi{C}{HV,tot} & Total high-voltage capacitance including parasitics & \si{F} \\
+	$C_\mathrm{iso}$ & Isolation capacitance of the gate driver & \si{F} \\
+	\mi{C}{iss} & Input capacitance & \si{F} \\
+	\mi{C}{oss} & Output capacitance & \si{F} \\
+	\mi{C}{probe} & Input capacitance of the probe & \si{F} \\
+	\mi{C}{rss} & Reverse transfer capacitance & \si{F} \\
+	\mi{C}{sens} & Sense capacitor of the voltage divider & \si{F} \\
+	\mi{C}{SP} & Parasitic capacitance of the machine star point to ground & \si{F} \\
+	\mi{C}{SwN} & Parasitic capacitance of the switching node to ground & \si{F} \\
+	$c_0$ & Speed of light in vacuum & \si{m/s} \\
+	\mi{c}{W} & Propagation velocity on a transmission line & \si{m/s} \\
+	CMRR & Common-mode rejection ratio & -- \\
+	$\mathrm{d}$ & Duty cycle & -- \\
+	$d$ & Dielectric thickness & \si{m} \\
+	$\sddt{v}_\mathrm{max}$ & Maximum voltage slew rate & \si{V/s} \\
+	\mi{E}{cm} & Common-mode error & \si{V} \\
+	\mi{E}{sw}, \mi{E}{sw,tot} & Switching-loss energy; total switching-loss energy & \si{J} \\
+	$e_{\max}$ & Maximum permissible input-referred error & \si{V} \\
+	\mi{F}{1}, \mi{F}{2}, \mi{F}{3} & Noise factor of the respective amplifier stage & -- \\
+	\mi{F}{total} & Total noise factor of the amplifier chain & -- \\
+	$\mathcal{F}\{\cdot\}$ & Fourier transform & -- \\
+	$f$ & Frequency & \si{Hz} \\
+	\mi{f}{3dB} & \SI{-3}{dB} bandwidth & \si{Hz} \\
+	\mi{f}{bw,shunt}, \mi{f}{L}, \mi{f}{shunt} & Corner frequency of the shunt due to its parasitic inductance & \si{Hz} \\
+	\mi{f}{c} & Corner frequency of the high-voltage RC element & \si{Hz} \\
+	\mi{f}{c1}, \mi{f}{c2} & First and second corner frequency of the trapezoidal spectrum & \si{Hz} \\
+	\mi{f}{comp} & Corner frequency of the compensation network & \si{Hz} \\
+	\mi{f}{HP,1} & Pole frequency of the first high-pass stage & \si{Hz} \\
+	\mi{f}{low}, \mi{f}{high} & Lower and upper limit of a frequency band & \si{Hz} \\
+	\mi{f}{interest,max}, \mi{f}{max} & Highest frequency of interest & \si{Hz} \\
+	\mi{f}{on}, \mi{f}{off} & Oscillation frequency during turn-on and turn-off & \si{Hz} \\
+	\mi{f}{probe} & Bandwidth of the probe & \si{Hz} \\
+	\mi{f}{res} & Resonance frequency & \si{Hz} \\
+	\mi{f}{s} & Sampling frequency & \si{Hz} \\
+	\mi{f}{sw} & Switching frequency & \si{Hz} \\
+	$f_\mathrm{W}$ & Characteristic frequency spacing of transmission-line resonances & \si{Hz} \\
+	$G$ & Low-frequency gain of the precision-amplifier path & -- \\
+	$G'$ & Conductance per unit length & \si{S/m} \\
+	\mti{G}{comp} & Gain of the compensation amplifier & -- \\
+	\mti{G}{HP1}, \mti{G}{HP2}, \mti{G}{HP3} & Gain of the first, second, and third high-pass stage & -- \\
+	\mti{G}{HP,osci} & Transfer function of the high-pass channel to the oscilloscope & -- \\
+	\mti{G}{LP} & Gain of the low-pass channel & -- \\
+	\mti{G}{out} & Gain of the output voltage divider & -- \\
+	\mi{G}{P,1}, \mi{G}{P,2} & Available power gain of the respective amplifier stage & -- \\
+	\mti{G}{shunt} & Sensitivity of the current shunt & \si{V/A} \\
+	$g(t)$ & Gaussian smoothing function & \si{s^{-1}} \\
+	\mi{g}{m} & Transconductance & \si{S} \\
+	$H(f)$ & Frequency response & -- \\
+	\mi{h}{LP,TDF}(t) & Impulse response of the low-pass filter of the \acrshort{tdf} & \si{s^{-1}} \\
+	HGI & Heisenberg--Gabor inequality & -- \\
+	\mi{I}{CM}, \mi{I}{DM} & Common-mode and differential-mode noise current & \si{A} \\
+	\mi{I}{D} & Device current rating & \si{A} \\
+	\mi{I}{L}, \mi{I}{load} & Load current & \si{A} \\
+	\mi{I}{LISNp}, \mi{I}{LISNn} & Noise current in the positive and negative supply conductor at the \acrshort{lisn} & \si{A} \\
+	$I_\mathrm{max}$ & Maximum current rating of the current probe & \si{A} \\
+	\mi{I}{N}, \mi{I}{N,MOSFET} & Nominal current rating of the \acrshort{mosfet} & \si{A} \\
+	\mi{I}{TDF} & Time interval of the \acrshort{tdf} & \si{s} \\
+	$i$ & Current & \si{A} \\
+	$i_C$ & Capacitor current & \si{A} \\
+	\mi{i}{n}, \mi{i}{n,OP} & Input current noise of the operational amplifier & \si{A} \\
+	\mi{i}{S} & Source current & \si{A} \\
+	\mi{i}{shunt} & Current through the shunt & \si{A} \\
+	$j$ & Imaginary unit & -- \\
+	$k$ & Index of a transmission-line termination & -- \\
+	\mi{k}{B} & Boltzmann constant & \si{J/K} \\
+	$L'$ & Inductance per unit length & \si{H/m} \\
+	\mi{L}{\sigma} & Commutation-loop inductance & \si{H} \\
+	\mi{L}{\sigma,sens} & Parasitic inductance of the sense path & \si{H} \\
+	\mi{L}{comp}, \mi{L}{comp,p}, \mi{L}{comp,n} & Compensation inductance & \si{H} \\
+	\mi{L}{comp,eff} & Effective compensation inductance & \si{H} \\
+	\mi{L}{\mathrm{m,i}}, \mi{L}{\mathrm{m,v}} & Mutual inductance coupling into the current and voltage measurement & \si{H} \\
+	\mi{L}{shunt} & Parasitic inductance of the shunt & \si{H} \\
+	\mi{L}{shunt,calc} & Calculated parasitic inductance of the shunt & \si{H} \\
+	$l$ & Cable or connection length & \si{m} \\
+	\mi{l}{max} & Maximum connection length & \si{m} \\
+	$M$ & Number of pulses in a pulse chain & -- \\
+	\mti{N}{ADC} & Nominal \acrshort{adc} resolution & \si{bit} \\
+	\mti{N}{ENOB} & Effective number of bits & \si{bit} \\
+	\mi{N}{FFT} & Number of \acrshort{fft} points & -- \\
+	$NG$ & Noise gain & -- \\
+	$n$ & Harmonic order; frequency-bin index; number of switching periods & -- \\
+	\mti{OP}{1}, \mti{OP}{2} & Operational amplifiers of the unity-gain stage & -- \\
+	\mti{OP}{comp} & Compensation amplifier of the current shunt & -- \\
+	\mti{OP}{HP1}, \mti{OP}{HP2}, \mti{OP}{HP3} & Operational amplifiers of the high-pass channel & -- \\
+	\mti{OP}{LP} & Operational amplifier of the low-pass channel & -- \\
+	$Q(\cdot)$ & Quantization function & \si{V} \\
+	\mi{Q}{GD}, \mi{Q}{GS} & Gate-drain and gate-source charge & \si{C} \\
+	\mti{Q}{HS}, \mti{Q}{LS} & High-side and low-side device under test & -- \\
+	\mti{Q}{HS,aux}, \mti{Q}{LS,aux} & High-side and low-side device of the auxiliary half-bridge & -- \\
+	\mi{Q}{rr} & Reverse-recovery charge & \si{C} \\
+	$q$ & Quantization step of the \acrshort{adc} & \si{V} \\
+	\mi{q}{ADC,eff} & Effective quantization step referred to the \acrshort{adc} input & \si{V} \\
+	$R$ & Resistance & \si{\Omega} \\
+	$R'$ & Resistance per unit length & \si{\Omega/m} \\
+	\mi{R}{1}\,\ldots\,\mi{R}{29} & Resistors of the voltage- and current-probe schematics & \si{\Omega} \\
+	\mi{R}{comp}, \mi{R}{comp,p}, \mi{R}{comp,n} & Compensation resistance & \si{\Omega} \\
+	\mi{R}{comp,eff} & Effective compensation resistance & \si{\Omega} \\
+	\mi{R}{f}, \mi{R}{fb} & Feedback resistor & \si{\Omega} \\
+	\mi{R}{G}, \mi{R}{G,ext} & External gate resistance & \si{\Omega} \\
+	\mi{R}{g} & Gain resistor & \si{\Omega} \\
+	\mi{R}{g,int} & Internal gate resistance & \si{\Omega} \\
+	\mi{R}{HV}, \mi{R}{HV1}, \mi{R}{HV2} & High-voltage resistor of the voltage divider & \si{\Omega} \\
+	\mi{R}{osci} & Input resistance of the oscilloscope & \si{\Omega} \\
+	\mi{R}{out} & Output resistance of the amplifier & \si{\Omega} \\
+	\mi{R}{sens} & Sense resistor of the voltage divider & \si{\Omega} \\
+	\mi{R}{shunt} & Shunt resistance & \si{\Omega} \\
+	$S(f)$ & Fourier transform of the switching signal & \si{V.s} \\
+	\mi{S}{11}, \mi{S}{22} & Input and output reflection coefficient & -- \\
+	\mi{S}{21}, \mi{S}{12} & Forward and reverse transmission coefficient & -- \\
+	$s(t)$ & Switching signal in the time domain & \si{V} \\
+	\mi{s}{PC}(t) & Periodic pulse-chain signal & \si{V} \\
+	$s_\mathrm{new}(t)$ & Synthetic signal of the snap-and-mirror method & \si{V} \\
+	\mi{s}{sw,r}, \mi{s}{sw,f} & Transition-shaping terms of the rising and falling edge & -- \\
+	$T$ & Absolute temperature & \si{K} \\
+	\mi{T}{amb} & Ambient temperature & \si{\celsius} \\
+	\mi{T}{case} & Case temperature & \si{\celsius} \\
+	\mi{T}{j} & Junction temperature & \si{\celsius} \\
+	\mi{T}{s}, \mi{T}{sw} & Switching period & \si{s} \\
+	\mi{T}{TDF} & Window length of the \acrshort{tdf} & \si{s} \\
+	$t$ & Time & \si{s} \\
+	\mi{t}{0} & Time shift & \si{s} \\
+	\mi{t}{10-90\%} & Rise time between \SI{10}{\percent} and \SI{90}{\percent} & \si{s} \\
+	\mi{t}{b} & Energy centroid in time & \si{s} \\
+	\mi{t}{m,n} & Midpoint between consecutive switching transients & \si{s} \\
+	\mi{t}{r}, \mi{t}{f} & Rise and fall time & \si{s} \\
+	\mi{t}{r1}, \mi{t}{r2} & Transition times of a two-stage transient & \si{s} \\
+	\mi{t}{r,meas,min} & Minimum measurable rise time & \si{s} \\
+	\mi{t}{tr} & Transient midpoint & \si{s} \\
+	\mi{V}{(BR)DSS} & Drain-source breakdown voltage rating & \si{V} \\
+	\mi{V}{DC} & DC-link voltage & \si{V} \\
+	\mi{V}{DD} & Positive gate-driver bias & \si{V} \\
+	\mi{V}{DS,env}(f) & High-frequency spectral envelope of the drain-source voltage & \si{V} \\
+	\mi{V}{DS,HP,comp}(f) & Compensated high-pass drain-source voltage spectrum & \si{V} \\
+	\mi{V}{DS,HP,raw}(f) & Uncompensated high-pass drain-source voltage spectrum & \si{V} \\
+	\mi{V}{DS,PC}, \mi{V}{DS,SP} & Drain-source voltage of a pulse chain and a single pulse & \si{V} \\
+	\mi{V}{EE}, \mi{V}{ee,driver} & Negative gate-driver bias & \si{V} \\
+	\mi{V}{LISN} & Total \acrshort{lisn} voltage & \si{V} \\
+	\mi{V}{max}, \mi{V}{min} & Upper and lower limit of the \acrshort{adc} input range & \si{V} \\
+	\mi{V}{n,th} & Thermal noise voltage & \si{V} \\
+	\mi{V}{n,th,RMS} & Combined \acrshort{rms} analog noise voltage & \si{V} \\
+	\mi{V}{n,th,TDF} & \acrshort{rms} thermal noise per bin after the \acrshort{tdf} & \si{V} \\
+	\mi{V}{noise,bin,RMS} & Total \acrshort{rms} noise per \acrshort{fft} bin & \si{V} \\
+	\mi{V}{quant,RMS} & \acrshort{rms} quantization noise & \si{V} \\
+	\mi{V}{quant,bin,RMS} & \acrshort{rms} quantization noise per \acrshort{fft} bin & \si{V} \\
+	\mi{V}{ref} & Reference voltage of the logarithmic scale & \si{V} \\
+	\mi{V}{th} & Threshold voltage & \si{V} \\
+	\mi{V}{th,bin,RMS} & \acrshort{rms} thermal noise per \acrshort{fft} bin & \si{V} \\
+	\mi{V}{th,PC}, \mi{V}{th,SP} & \acrshort{rms} thermal noise per bin for a pulse chain and a single pulse & \si{V} \\
+	$\hat{V}$, \mi{\hat{V}}{meas,max} & Peak voltage; maximum measurable peak voltage & \si{V} \\
+	$\hat{V}_\mathrm{res}$ & Spectral amplitude at the resonance frequency & \si{dB\micro\volt} \\
+	$\bar{V}_{\Delta f}$ & Band-averaged spectral magnitude & \si{dB\micro\volt} \\
+	$v$ & Voltage & \si{V} \\
+	\mi{v}{ADC,in} & Signal amplitude at the \acrshort{adc} input & \si{V} \\
+	\mi{v}{cm}, \mi{V}{cm}(f) & Common-mode voltage at the probe input & \si{V} \\
+	\mi{v}{CM}, \mi{v}{DM} & Common-mode and differential-mode \acrshort{lisn} voltage & \si{V} \\
+	\mi{v}{comp}, \mi{v}{comp+}, \mi{v}{comp-} & Output voltage of the compensation stage & \si{V} \\
+	\mi{v}{DS} & Drain-source voltage & \si{V} \\
+	\mi{v}{DS,HS}, \mi{v}{DS,LS} & Drain-source voltage of the high-side and low-side device & \si{V} \\
+	\mi{v}{DS,HP,raw}(t) & Uncompensated high-pass drain-source voltage & \si{V} \\
+	\mi{v}{DS,opt}(t) & Gaussian-smoothed, theoretically optimal drain-source voltage & \si{V} \\
+	\mi{v}{HP,osci}, \mi{v}{LP,osci} & Output voltage of the high-pass and low-pass channel at the oscilloscope & \si{V} \\
+	\mi{v}{HV+}, \mi{v}{HV-} & Potentials at the positive and negative probe input & \si{V} \\
+	\mi{v}{LISNp}, \mi{v}{LISNn} & Voltage at the positive and negative \acrshort{lisn} & \si{V} \\
+	\mi{v}{LP} & Output voltage of the low-pass subtractor & \si{V} \\
+	\mi{v}{n}, \mi{v}{n,OP} & Input voltage noise of the operational amplifier & \si{V} \\
+	\mi{v}{n,in} & Noise voltage from the preceding stage & \si{V} \\
+	\mi{v}{n,out} & Output noise voltage & \si{V} \\
+	\mi{V}{n,out,Rg+Rf} & Output noise voltage of \mi{R}{g} and \mi{R}{f} & \si{V} \\
+	\mi{v}{n,Rx} & Thermal noise voltage of resistor $x$ & \si{V} \\
+	\mi{v}{n,th,osci}, \mi{v}{n,th,probe} & Specified \acrshort{rms} noise of the oscilloscope and the probe & \si{V} \\
+	\mi{v}{out} & Output voltage & \si{V} \\
+	\mi{v}{sense} & Measured sense voltage & \si{V} \\
+	\mi{v}{shunt} & Shunt voltage & \si{V} \\
+	\mi{v}{UG}, \mi{v}{UG+}, \mi{v}{UG-} & Output voltage of the unity-gain stage & \si{V} \\
+	\mi{Z}{0} & Characteristic impedance of the commutation loop; reference impedance & \si{\Omega} \\
+	\mi{Z}{g} & Impedance of the series RC gain network & \si{\Omega} \\
+	$Z_\mathrm{in}$, $Z_\mathrm{source}$ & Input impedance of the probe and source impedance & \si{\Omega} \\
+	\mi{Z}{k} & Impedance of termination $k$ & \si{\Omega} \\
+	\mi{Z}{L} & Load impedance & \si{\Omega} \\
+	\mi{Z}{Q} & Effective \acrshort{mosfet} impedance & \si{\Omega} \\
+	\mi{Z}{W} & Characteristic impedance of a transmission line & \si{\Omega} \\
+	\midrule
+
+	%% ================================================================
+	\multicolumn{3}{@{}l}{\textbf{Greek Symbols}} \\
+	\midrule
+	$\alpha$ & Input attenuation factor of the precision-amplifier path & -- \\
+	$\beta$ & Feedback factor of the precision amplifier & -- \\
+	\mi{\Gamma}{k} & Voltage reflection coefficient at termination $k$ & -- \\
+	$\delta(t)$ & Dirac delta function & \si{s^{-1}} \\
+	$\Delta f$ & Measurement bandwidth; frequency band & \si{Hz} \\
+	$\Delta \mi{f}{bin}$ & Frequency-bin spacing & \si{Hz} \\
+	$\Delta f_n$ & Width of frequency bin $n$ & \si{Hz} \\
+	\mi{\Delta f}{tot} & Total bandwidth & \si{Hz} \\
+	$\Delta i$ & Current step & \si{A} \\
+	$\varepsilon_0$ & Vacuum permittivity & \si{F/m} \\
+	$\varepsilon_r$ & Relative permittivity & -- \\
+	$\lambda$ & Wavelength & \si{m} \\
+	$\lambda_{\min}$ & Minimum wavelength & \si{m} \\
+	$\lambda(t)$ & Transient function, derivative of the voltage transient & \si{V/s} \\
+	$\Lambda(\omega)$ & Fourier transform of $\lambda(t)$ & \si{V} \\
+	\mi{\sigma}{g} & Standard deviation of the Gaussian smoothing kernel & \si{s} \\
+	$\sigma_t$ & Temporal dispersion & \si{s} \\
+	$\sigma_f$ & Spectral dispersion & \si{rad/s} \\
+	$\tau$ & Propagation delay & \si{s} \\
+	$\tau_\text{shunt}$ & Time constant of the shunt & \si{s} \\
+	\mi{\tau}{r}, \mi{\tau}{f} & Rise and fall time & \si{s} \\
+	$\omega$ & Angular frequency & \si{rad/s} \\
+	\mi{\omega}{b} & Energy centroid in angular frequency & \si{rad/s} \\
+\end{longtable}
+}

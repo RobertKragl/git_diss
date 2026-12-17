@@ -2,7 +2,7 @@
 %!encoding = UTF-8 Unicode
 
 \section{Demonstration of Switching Event Resolved Frequency Domain Analysis}
-This section demonstrates the event-resolved spectral separation introduced in Section~\ref{subsec:SpectralSeparation} using a first-generation SiC MOSFET from Robert Bosch.
+This section demonstrates the event-resolved spectral separation introduced in Section~\ref{subsec:SpectralSeparation} using a first-generation \gls{sic} \gls{mosfet} from Robert Bosch.
 Measurements use $\mi{V}{DC} = \SI{800}{V}$, $\mi{I}{load} = \mi{I}{N,MOSFET} = \SI{60}{A}$, and $\mi{R}{G} = \SI{5.6}{\Omega}$, with a commutation-loop inductance of $\mbox{\mi{L}{\sigma} = \SI{24}{nH}}$ and an ambient temperature of $T = \SI{30}{\celsius}$.
 
 \fref{fig:MR_Demo_SpekSep_TD} shows the measured voltages of the active and passive switches separated into four event-specific signals: active-on, active-off, passive-on, and passive-off.
@@ -51,7 +51,7 @@ Gate-driver-controlled voltage commutation then produces a second stage with a d
 Depending on frequency, the faster or larger stage can dominate the spectrum, as illustrated by the two-slope approximation in \fref{fig:Diss_SpectrumCreation_twoTr}.
 Passive-on, by contrast, follows the controlled active-off transient with a smooth voltage response shaped by the impedance of the passive $LC$ tank.
 
-To compare the spectral contributions of these transients, the high-pass measurements are processed using TDF filtering and the snap-and-mirror method.
+To compare the spectral contributions of these transients, the high-pass measurements are processed using \gls{tdf} filtering and the snap-and-mirror method.
 A peak detector evaluates the event-resolved spectra, as described in Section~\ref{subsec:SpectralSeparation}.
 In \fref{fig:MR_Demo_SpekSep_FD}, the resulting spectra show which event dominates at each frequency for both switches.
 
@@ -62,7 +62,7 @@ In \fref{fig:MR_Demo_SpekSep_FD}, the resulting spectra show which event dominat
 \end{figure}
 
 Across the frequency range shown, passive-switch emission, particularly from passive-off, exceeds that of the active switch.
-Its larger overvoltage, faster transient, and stronger ringing are consistent with this difference and with laboratory EMC observations.
+Its larger overvoltage, faster transient, and stronger ringing are consistent with this difference and with laboratory \gls{emc} observations.
 
 For the active switch, the off-event dominates at lower frequencies and around the resonance.
 Above approximately \SI{100}{MHz}, the on-event becomes dominant and exceeds the off-event by up to \SI{8}{dB}; the crossover frequency depends on switching speed.

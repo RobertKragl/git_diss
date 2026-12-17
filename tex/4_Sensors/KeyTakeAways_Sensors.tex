@@ -1,0 +1,13 @@
+%!TeX root = main.tex
+%!encoding = UTF-8 Unicode
+
+\section{Key Insights}
+\label{ch:KeyInsights_Sensors}
+
+The instrumentation developed in this chapter leads to the following key insights, which form the basis for the validation and measurements in the subsequent chapters:
+\begin{itemize}
+\item Resolving the small high-frequency components of a switching transient requires low noise as a primary design target. Conventional differential probes amplify their noise through large input dividers, and digitizing optical probes reintroduce quantization noise; dedicated analog probes connected directly to the \gls{dut} terminals are therefore required.
+\item A dual-channel architecture allows both analyses to be performed with a single probe: the low-pass channel supports conventional switching analysis, while the high-pass channel implements the high-pass measurement method for \acrshort{emc}-relevant components. The same architecture is applied to the \gls{davp} and the active current shunt.
+\item A current probe must not alter the switching behavior it measures. Limiting the sense resistance to \SI{2}{m\Omega} preserves the damping of the commutation loop, but requires active compensation of the shunt's parasitic inductance to achieve sufficient bandwidth.
+\item Since no commercial equipment can resolve the small high-frequency components targeted here, the developed probes cannot simply be calibrated against an existing reference. Their verification therefore requires dedicated procedures that combine small-signal characterization, large-signal comparison with independent references, and noise characterization. These procedures establish the frequency range of verified absolute accuracy and define how the remaining spectra are interpreted.
+\end{itemize}

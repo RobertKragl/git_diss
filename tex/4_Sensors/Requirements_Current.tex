@@ -4,41 +4,41 @@
 \subsection{Design Constraints and Measurement Requirements}
 \label{sec:CurrentRequirements}
 
-The following requirements guide the design of the dual-channel active current probe for commutation-current measurements on discrete SiC MOSFETs.
+The following requirements guide the design of the dual-channel active current probe for commutation-current measurements on discrete \gls{sic} \glspl{mosfet}.
 The measurement criteria discussed for the voltage probe in Section~\ref{sec:VoltageRequirements} also apply to the current probe.
 The general error mechanisms described in Section~\ref{sec:fundamental_measurement_errors} must likewise be considered.
 Current sensing introduces an additional constraint: the insertion resistance must be low enough to preserve the commutation-loop damping.
 The discussion below therefore briefly addresses both measurement accuracy and the probe's influence on the switching transient.
 
 \subsubsection*{Small-Signal Response}
-The current probe must support both conventional switching-current measurements and the analysis of the EMC-relevant high-frequency range.
+The current probe must support both conventional switching-current measurements and the analysis of the \acrshort{emc}-relevant high-frequency range.
 In the measurements considered here, the switching-current spectrum approaches the noise floor at approximately \SI{120}{MHz}.
-The low-pass channel must therefore have a \SI{-3}{dB} bandwidth above this frequency, while the high-pass channel must retain a rising magnitude response up to \SI{500}{MHz}, the upper limit for EMC-relevant components considered here (Section~\ref{sec:VoltageRequirements}).
+The low-pass channel must therefore have a \SI{-3}{dB} bandwidth above this frequency, while the high-pass channel must retain a rising magnitude response up to \SI{500}{MHz}, the upper limit for \acrshort{emc}-relevant components considered here (Section~\ref{sec:VoltageRequirements}).
 
 Conventional current sensors generally fall short of the high-pass target: typical usable bandwidths are approximately \SIrange{20}{50}{MHz} for commercial Rogowski coils, \SI{10}{MHz} to \SI{100}{MHz} for magnetoresistive sensors, and \SIrange{1}{10}{MHz} for Hall-effect sensors~\cite{xin_review_2022}.
 Custom Rogowski coils with very few turns can reach higher frequencies, but their response is sensitive to position and orientation, requiring careful calibration and controlled placement~\cite{wang_transmission_2023}.
 Current transformers achieve bandwidths of a few hundred megahertz but cannot measure DC, are prone to core saturation, and add insertion inductance to the commutation loop~\cite{xin_review_2022}.
 Coaxial shunts provide bandwidths in the gigahertz range but are bulky and likewise increase the commutation-loop inductance~\cite{klever_high-bandwidth_2023}.
-A shunt integrated into the commutation-cell PCB is therefore selected to combine high bandwidth with low insertion impedance and robust integration.
+A shunt integrated into the commutation-cell \gls{pcb} is therefore selected to combine high bandwidth with low insertion impedance and robust integration.
 
 \subsubsection*{Large-Signal Response}
 The current probe must capture switching-current peaks, which can substantially exceed the device's nominal current rating, particularly at high temperatures~\cite{fritz_toward_2020}.
 Unlike the rated blocking voltage used to specify the voltage-probe range, the nominal current does not provide an upper bound for the current-probe range.
 The required range is therefore based on the largest observed peak.
 
-For the investigated \SI{60}{A} SiC MOSFET in a D2PAK package, measurements under worst-case high-temperature conditions showed peak currents up to \SI{140}{A} (Section~\ref{sec:Results}).
+For the investigated \SI{60}{A} \gls{sic} \gls{mosfet} in a D2PAK package, measurements under worst-case high-temperature conditions showed peak currents up to \SI{140}{A} (Section~\ref{sec:Results}).
 Accordingly, the probe's maximum current rating was set to \SI{150}{A}, providing margin above the observed peak.
 
 Because current and voltage transients are governed by the same commutation-loop LC resonance, the current probe must resolve rise times comparable to the lower-bound estimate for the voltage probe (Section~\ref{sec:VoltageRequirements}).
 
 \subsubsection*{Loading and Measurement Intrusion}
 The shunt must not materially change the behavior of the switching transient.
-The dominant resonance involves the commutation-loop inductance and the DUT's parasitic capacitances.
-Its quality factor determines the amplitude and decay of the resulting oscillation and is therefore an EMC-relevant characteristic~\cite{kragl_impact_2024}; additional damping from the measurement would alter the behavior under investigation.
+The dominant resonance involves the commutation-loop inductance and the \gls{dut}'s parasitic capacitances.
+Its quality factor determines the amplitude and decay of the resulting oscillation and is therefore an \acrshort{emc}-relevant characteristic~\cite{kragl_impact_2024}; additional damping from the measurement would alter the behavior under investigation.
 As a design rule, the inserted resistance is limited to one tenth of the intrinsic damping resistance of the commutation cell~\cite{horowitz_art_2015}.
 
 Although recent research points to additional damping mechanisms \cite{gholizadeh_voltage-dependent_2026}, conventional analyses often treat the switching device's on-state resistance as the dominant contribution to commutation-loop damping.
-Values range from \SIrange{20}{50}{m\Omega} for the considered \SI{750}{V} and \SI{1200}{V} SiC MOSFETs in D2PAK packages~\cite{robert_bosch_gmbh_datasheet_2023,robert_bosch_gmbh_datasheet_2023-1}.
+Values range from \SIrange{20}{50}{m\Omega} for the considered \SI{750}{V} and \SI{1200}{V} \gls{sic} \glspl{mosfet} in D2PAK packages~\cite{robert_bosch_gmbh_datasheet_2023,robert_bosch_gmbh_datasheet_2023-1}.
 Applying the one-tenth rule to the lower bound of \SI{20}{m\Omega}, the sense resistance must not exceed \SI{2}{m\Omega}.
 
 Low insertion resistance, however, limits the bandwidth of an uncompensated shunt.
@@ -64,8 +64,8 @@ An active stage must therefore provide both the required output level and the de
 
 \subsubsection*{Isolation for Combined Measurements}
 For standalone current measurements, the probe does not require galvanic isolation.
-Isolation becomes necessary only when commutation current and LISN disturbance voltage are acquired simultaneously.
-In this case, the LISN measurement fixes the oscilloscope ground to the aluminium base plate, which therefore cannot serve as the shunt reference.
+Isolation becomes necessary only when commutation current and \gls{lisn} disturbance voltage are acquired simultaneously.
+In this case, the \gls{lisn} measurement fixes the oscilloscope ground to the aluminium base plate, which therefore cannot serve as the shunt reference.
 An optically isolated probe can then transmit the shunt signal while providing the required galvanic separation and retaining the \SI{50}{\Omega} signal interface~\cite{pmk_gmbh_firefly_2022}.
 
 The design requirements are summarized in \tref{tab:CurrentProbeRequirements}.
@@ -85,7 +85,7 @@ The design requirements are summarized in \tref{tab:CurrentProbeRequirements}.
     Sense resistance & $R_{\mathrm{shunt}}\leq\SI{2}{m\Omega}$ \\
     Internal connections & $l_{\max}\leq\SI{2.9}{cm}$ \\
     Output interface & \SI{50}{\Omega} \\
-    Galvanic isolation & Required for combined current and LISN measurements \\
+    Galvanic isolation & Required for combined current and \acrshort{lisn} measurements \\
     \bottomrule
 \end{tabularx}
 \end{table}

@@ -2,14 +2,14 @@
 %!encoding = UTF-8 Unicode
 \section{EMC in Power Electronics}
 
-Electromagnetic compatibility (EMC) describes the ability of electrical and electronic equipment to operate in an electromagnetic environment as intended without causing or experiencing unacceptable interference~\cite{patin_power_2015}. 
-An EMC problem generally involves three elements: a noise source, a propagation path, and a noise sink~\cite{patin_power_2015}. 
-The noise source generates electromagnetic (EM) disturbances, the propagation path transfers them through conducted or radiated coupling, and the sink responds to the resulting disturbance. 
+\Gls{emc} describes the ability of electrical and electronic equipment to operate in an \gls{em} environment as intended without causing or experiencing unacceptable interference~\cite{patin_power_2015}. 
+An \gls{emc} problem generally involves three elements: a noise source, a propagation path, and a noise sink~\cite{patin_power_2015}. 
+The noise source generates \gls{em} disturbances, the propagation path transfers them through conducted or radiated coupling, and the sink responds to the resulting disturbance. 
 \fref{fig:BlockDiagram_SourceVictim} illustrates this model with a measurement port in the propagation path.
 The port can be used to measure disturbances from the source or to inject a defined disturbance for an immunity test of the sink.
 \begin{figure}
 	\centering\import{./figures/2_Fundamentals/}{BlockDiagram_SourceVictim.pdf_tex}
-	\caption{Block diagram of EM interaction between source, propagation path, and sink.}
+	\caption{Block diagram of \acrshort{em} interaction between source, propagation path, and sink.}
 	\label{fig:BlockDiagram_SourceVictim}
 \end{figure}
 
@@ -23,7 +23,7 @@ In addition, high-power inverters are located close to sensitive electronic comp
 
 \subsection{Emission Generation}
 \label{sec:Fundamental_Generation}
-The fast voltage and current transients produced by switching power semiconductor devices excite EM disturbances in the surrounding circuit.
+The fast voltage and current transients produced by switching power semiconductor devices excite \gls{em} disturbances in the surrounding circuit.
 Following the graphical approach presented by Costa~\cite{costa_graphical_2005}, the analysis starts with a periodic rectangular pulse and then introduces finite transition times, waveform asymmetry, and resonance.
 Gaussian smoothing provides a theoretical reference for spectral concentration, while a simulated waveform illustrates the combined effects and the need for experimental validation.
 The analysis concerns the switching-voltage spectrum at the source, rather than the emissions at a system port.
@@ -44,7 +44,7 @@ Because the Fourier transform integrates voltage over time, $S(f)$ has units of 
 It describes the continuous spectrum of one isolated pulse.
 Voltage-valued Fourier-series coefficients arise when the pulse is repeated periodically, as described next.
 
-\textbf{Periodic Pulse Chain:} To represent steady-state switching, the isolated pulse is repeated at the switching period by convolution with a Dirac comb, forming a periodic pulse chain (PC):
+\textbf{Periodic Pulse Chain:} To represent steady-state switching, the isolated pulse is repeated at the switching period by convolution with a Dirac comb, forming a periodic \gls{pc}:
 \begin{equation}
 	\mi{s}{PC}(t) = s(t) * \sum_{n=-\infty}^{\infty} \delta(t-\text{n}\mi{T}{s}).
 \end{equation}
@@ -60,15 +60,15 @@ A(f) = \frac{|S(f)|}{\mi{T}{s}}.
 \end{equation}
 
 
-\textbf{Spectral Envelope:} Logarithmic frequency and decibel voltage scales facilitate comparison of EMC spectra spanning several orders of magnitude.
+\textbf{Spectral Envelope:} Logarithmic frequency and decibel voltage scales facilitate comparison of \gls{emc} spectra spanning several orders of magnitude.
 Accordingly, the two-sided coefficient envelope $A(f)$ is expressed in logarithmic form relative to a voltage reference \mi{V}{ref}:
 \begin{equation}
 A_\text{dB}(f) = 20\log_{10}\left(\frac{A(f)}{\mi{V}{ref}}\right).
 \end{equation}
 The reference $\mi{V}{ref} = \SI{1}{\micro\volt}$ gives levels in \si{\decibel\micro\volt}.
-Here, $A(f)$ denotes a two-sided Fourier-series coefficient magnitude, not a single-sided peak or RMS amplitude.
-For a real waveform, the corresponding nonzero harmonic has peak amplitude $2A(n\mi{f}{s})$ and RMS amplitude $\sqrt{2}A(n\mi{f}{s})$.
-This normalization must be accounted for when comparing the analytical envelope with FFT results or receiver readings.
+Here, $A(f)$ denotes a two-sided Fourier-series coefficient magnitude, not a single-sided peak or \gls{rms} amplitude.
+For a real waveform, the corresponding nonzero harmonic has peak amplitude $2A(n\mi{f}{s})$ and \gls{rms} amplitude $\sqrt{2}A(n\mi{f}{s})$.
+This normalization must be accounted for when comparing the analytical envelope with \gls{fft} results or receiver readings.
 
 For the rectangular pulse shown in \fref{fig:Diss_SpectrumCreation_zeroOrder}, the low-frequency asymptote is the DC coefficient $\text{d}\mi{V}{DC}$, while the high-frequency envelope decreases in proportion to $1/f$, corresponding to a \SI{-20}{dB/dec} slope in a logarithmic plot.
 The intersection of these asymptotes defines the first corner frequency:
@@ -188,8 +188,8 @@ Its Fourier transform yields
 	\label{eq:gaussian_spectrum}
 \end{equation}
 The Gaussian factor causes increasingly strong attenuation as frequency rises, so its envelope curves downward on a logarithmic-frequency plot instead of following a constant dB/decade slope, as illustrated in \fref{fig:Diss_SpectrumCreation_Heisenberg}.
-For RMS measures of temporal and spectral width, the Gaussian kernel minimizes their product (the Heisenberg-Gabor limit) and thus provides a theoretical reference for minimizing spectral spread at a given temporal spread~\cite{gabor_theory_1946, cohen_time-frequency_1989}.
-Patin introduced this Gaussian waveform as the EM-noise-optimal switching waveform~\cite{patin_power_2015}.
+For \gls{rms} measures of temporal and spectral width, the Gaussian kernel minimizes their product (the Heisenberg-Gabor limit) and thus provides a theoretical reference for minimizing spectral spread at a given temporal spread~\cite{gabor_theory_1946, cohen_time-frequency_1989}.
+Patin introduced this Gaussian waveform as the \acrshort{em}-noise-optimal switching waveform~\cite{patin_power_2015}.
 In a power device, however, such a smooth, extended transition would be critical, since it prolongs the interval during which high voltage and high current are both present in the device, raising switching losses drastically.
 The Gaussian waveform is therefore a theoretical benchmark; practical designs must balance spectral attenuation against switching loss.
 
@@ -201,20 +201,20 @@ The Gaussian waveform is therefore a theoretical benchmark; practical designs mu
 \end{figure}
 
 \subsubsection*{Simulated Spectra and the Need for Measurement}
-\fref{fig:IntroFullSpec} shows the PSpice-simulated drain-source voltage of a hard-switched \SI{1200}{\volt} SiC MOSFET and its spectrum.
+\fref{fig:IntroFullSpec} shows the PSpice-simulated drain-source voltage of a hard-switched \SI{1200}{\volt} \gls{sic} \gls{mosfet} and its spectrum.
 Unlike the graphical approximations, the nonlinear device model captures switching transitions and circuit interactions, allowing comparison of the predicted envelope with the simulated spectrum.
 
 \begin{figure}[ht]
 	\begin{subfigure}{\textwidth}
 		\centering
 		\input{"figures/2_Fundamentals/DPT_TD_intro.tex"}
-		\caption{PSpice-simulated drain-source voltage of a hard-switched SiC MOSFET.}
+		\caption{PSpice-simulated drain-source voltage of a hard-switched \acrshort{sic} \acrshort{mosfet}.}
 	\end{subfigure} %
 	\par % Line break to stack subfigures
 	\vspace{0.5cm}
 	\begin{subfigure}{\textwidth}
 		\hspace{-0.5cm}\includegraphics[scale = 1]{figures/2_Fundamentals/DPT_FD_intro.png}
-		\caption{FFT of the simulated switching transient showing frequency regions dominated by different waveform phases.}
+		\caption{\acrshort{fft} of the simulated switching transient showing frequency regions dominated by different waveform phases.}
 	\end{subfigure}
 	\caption{Time-domain switching waveform and corresponding simulated voltage spectrum.}\label{fig:IntroFullSpec}
 \end{figure}
@@ -254,11 +254,11 @@ The circuit comprises an inverter half-bridge, the DC supply cables, and a machi
 In an electric vehicle, this ground reference is the chassis.
 For electrical safety, the high-voltage system is isolated from the chassis, so neither DC supply conductor serves as ground~\cite{iso_electrically_2021}.
 
-A line impedance stabilization network (LISN) is inserted between the power supply and the inverter to establish a defined impedance within the specified measurement band and to attenuate disturbances from the supply~\cite{commission_cispr_25_2016-10_2018}.
-In the equivalent circuit, the LISN is represented by a $\pi$-type filter with a series inductor and shunt capacitive branches.
+A \gls{lisn} is inserted between the power supply and the inverter to establish a defined impedance within the specified measurement band and to attenuate disturbances from the supply~\cite{commission_cispr_25_2016-10_2018}.
+In the equivalent circuit, the \gls{lisn} is represented by a $\pi$-type filter with a series inductor and shunt capacitive branches.
 Its inverter-side series $RC$ branch forms part of the low-impedance path for high-frequency disturbances. 
 The measurement port is part of this branch, and the voltage across its termination resistance is measured.
-This voltage is related to the noise current through the LISN transfer impedance.
+This voltage is related to the noise current through the \gls{lisn} transfer impedance.
 It is therefore not a direct measurement of the total chassis current.
 
 \begin{figure}[h]
@@ -268,13 +268,13 @@ It is therefore not a direct measurement of the total chassis current.
 	\label{fig:ESB_CMDM_Propagation}
 \end{figure}
 
-The conducted noise currents at the LISN ports can be decomposed into differential-mode (DM) and common-mode (CM) components~\cite{ott_electromagnetic_2009}.
-DM currents flow in opposite directions in the two supply conductors and close their loop through the power circuit.
-CM currents, by contrast, flow in the same direction in both supply conductors and therefore require a ground return path. 
+The conducted noise currents at the \gls{lisn} ports can be decomposed into \gls{dm} and \gls{cm} components~\cite{ott_electromagnetic_2009}.
+\Gls{dm} currents flow in opposite directions in the two supply conductors and close their loop through the power circuit.
+\Gls{cm} currents, by contrast, flow in the same direction in both supply conductors and therefore require a ground return path. 
 
 
-For the modal decomposition, \mi{I}{LISNp} and \mi{I}{LISNn} denote the noise currents in the positive and negative supply conductors at the LISN interface, respectively. 
-The DM and CM components are then defined as
+For the modal decomposition, \mi{I}{LISNp} and \mi{I}{LISNn} denote the noise currents in the positive and negative supply conductors at the \gls{lisn} interface, respectively. 
+The \gls{dm} and \gls{cm} components are then defined as
 \begin{equation}
 	\mi{I}{DM} = \frac{\mi{I}{LISNp} - \mi{I}{LISNn}}{2}
 \end{equation}
@@ -282,37 +282,37 @@ and
 \begin{equation}
 	\mi{I}{CM} = \frac{\mi{I}{LISNp} + \mi{I}{LISNn}}{2}.
 \end{equation}
-With this convention, \mi{I}{CM} is the common-mode component per conductor.
+With this convention, \mi{I}{CM} is the \gls{cm} component per conductor.
 Because the decomposition involves adding and subtracting the two currents, their relative timing or phase must be retained.
 The equations therefore apply to instantaneous currents or complex frequency-domain quantities, not two independently measured spectral magnitudes.
 
 
 Differential-mode currents are high-frequency components superimposed on the load current.
 As the semiconductor devices switch, they draw pulsed current from the DC link.
-The finite impedance of the DC-link capacitor allows this current to produce voltage fluctuations across the capacitor, which in turn drive the differential-mode current flowing in the supply conductors~\cite{ran_conducted_1998,ran_conducted_1998-1}.
+The finite impedance of the DC-link capacitor allows this current to produce voltage fluctuations across the capacitor, which in turn drive the \gls{dm} current flowing in the supply conductors~\cite{ran_conducted_1998,ran_conducted_1998-1}.
 
-Switching transitions also excite common-mode currents, which flow through parasitic capacitances between circuit nodes and the chassis~\cite{ran_conducted_1998,ran_conducted_1998-1}.
+Switching transitions also excite \gls{cm} currents, which flow through parasitic capacitances between circuit nodes and the chassis~\cite{ran_conducted_1998,ran_conducted_1998-1}.
 The parasitic capacitances \mi{C}{DC+} and \mi{C}{DC-} couple the positive and negative DC rails to ground, while \mi{C}{SwN} and \mi{C}{SP} represent the ground coupling of the switching node and the machine star point, respectively.
 Changes in the voltage across these capacitances drive displacement currents according to $i_C = C\,\sddt{v}$.
 These currents must return to their sources through the lowest-impedance path.
-In an unfiltered setup, the return path may run through the chassis, the LISN, and the supply cables back to the inverter.
+In an unfiltered setup, the return path may run through the chassis, the \gls{lisn}, and the supply cables back to the inverter.
 Y-capacitors, DC filters, and the design of the power cables can be used to shape this path in applications.
 
-Which common-mode coupling path dominates depends strongly on the application.
+Which \gls{cm} coupling path dominates depends strongly on the application.
 The switching node experiences the highest voltage slew rate and is directly coupled to the chassis through \mi{C}{SwN}.
 Although this capacitance is typically much smaller than the star-point capacitance, the high \sddt{v} can still produce a substantial displacement current.
 The star-point capacitance is typically larger, but the voltage slew at the star point is reduced by capacitive voltage division across the motor winding capacitances~\cite{magdun_high-frequency_2009}.
-Consequently, the larger capacitance does not necessarily produce a larger common-mode current.
+Consequently, the larger capacitance does not necessarily produce a larger \gls{cm} current.
 
-The contributions of \mi{C}{DC+} and \mi{C}{DC-} to the common-mode current also depend on the commutation-loop design \cite{brovont_utilization_2019}.
+The contributions of \mi{C}{DC+} and \mi{C}{DC-} to the \gls{cm} current also depend on the commutation-loop design \cite{brovont_utilization_2019}.
 For example, when the DC rails have equal impedances and equal parasitic capacitances, their voltages vary in opposite directions relative to ground, causing the resulting ground-current contributions to cancel.
-In coplanar designs, the parasitic capacitances of the two DC rails can be strongly asymmetric, increasing their net contribution to the common-mode current.
+In coplanar designs, the parasitic capacitances of the two DC rails can be strongly asymmetric, increasing their net contribution to the \gls{cm} current.
 However, coplanar layouts also shield the switching node, reducing its coupling to the chassis and the contribution of \mi{C}{SwN}.
-Overall, this shielding results in lower common-mode emissions in coplanar designs~\cite{yang_influence_2025}.
+Overall, this shielding results in lower \gls{cm} emissions in coplanar designs~\cite{yang_influence_2025}.
 
 In addition to conducted emissions, the commutation loop also produces radiated emissions: its fast-changing voltages and currents generate electric and magnetic fields that propagate through space.
 Because no enclosure provides perfect shielding, some of these fields can escape through apertures and connectors.
-Radiated emissions are particularly relevant above \SI{108}{\mega\hertz} and are typically measured in a shielded EMC chamber~\cite{commission_cispr_25_2016-10_2018}.
+Radiated emissions are particularly relevant above \SI{108}{\mega\hertz} and are typically measured in a shielded \gls{emc} chamber~\cite{commission_cispr_25_2016-10_2018}.
 
 Because propagation paths strongly influence both conducted and radiated emissions, considerable research has addressed their characterization and mitigation~\cite{phukan_characterization_2023,mcgrew_reduction_2024}.
 This thesis, however, focuses on noise generation rather than on propagation and mitigation strategies.
@@ -347,7 +347,7 @@ This thesis, however, focuses on noise generation rather than on propagation and
 	\begin{subfigure}[t]{0.48\textwidth}
 		\centering
 		\import{./figures/}{1_Introduction/NoiseGenerationSystem/TF_FD.tex}
-		\subcaption{Artificial transfer functions from the devices to the LISN measurement port.}
+		\subcaption{Artificial transfer functions from the devices to the \acrshort{lisn} measurement port.}
 		\label{fig:SourceToSystem_Transfer}
 	\end{subfigure}
     
@@ -355,30 +355,30 @@ This thesis, however, focuses on noise generation rather than on propagation and
     \begin{subfigure}[t]{0.98\textwidth}
 		\centering
 		\import{./figures/}{1_Introduction/NoiseGenerationSystem/System_FD.tex}
-		\subcaption{Individual contributions and total LISN voltage spectrum with an emission limit. The limit is hypothetical and does not represent a CISPR compliance assessment.}
+		\subcaption{Individual contributions and total \acrshort{lisn} voltage spectrum with an emission limit. The limit is hypothetical and does not represent a CISPR compliance assessment.}
 		\label{fig:SourceToSystem_LISN}
 	\end{subfigure}
 	\caption{Illustration of how switching noise sources and their propagation paths combine to shape the system-level emissions of a half-bridge converter, using simulated waveforms and artificial transfer functions.}
 	\label{fig:SourceToSystem}
 \end{figure}
 
-The preceding subsections considered the generation and propagation of EM disturbances separately.
-\fref{fig:SourceToSystem} combines these two aspects to illustrate how the switching waveforms of a half-bridge converter contribute to the voltage spectrum at a LISN measurement port.
+The preceding subsections considered the generation and propagation of \gls{em} disturbances separately.
+\fref{fig:SourceToSystem} combines these two aspects to illustrate how the switching waveforms of a half-bridge converter contribute to the voltage spectrum at a \gls{lisn} measurement port.
 The example uses simulated switching waveforms and artificial transfer functions to demonstrate the interaction between the noise sources and their propagation paths, rather than to predict the emissions of a specific prototype.
 
 
 
 \fref{fig:SourceToSystem_TD} shows the drain-source voltages of the actively switched device and the complementary, passively commutated device.
 Their different transition shapes and oscillations produce the source spectra shown in \fref{fig:SourceToSystem_Spectra}.
-These spectra describe the disturbances at the devices, but do not directly indicate their contributions at the LISN measurement port.
+These spectra describe the disturbances at the devices, but do not directly indicate their contributions at the \gls{lisn} measurement port.
 As illustrated by the equivalent circuit in \fref{fig:SourceToSystem_Circuit}, each source is coupled to the measurement port through a different path.
 
-The corresponding transfer functions in \fref{fig:SourceToSystem_Transfer} describe how strongly each frequency component is transmitted to the LISN measurement port.
+The corresponding transfer functions in \fref{fig:SourceToSystem_Transfer} describe how strongly each frequency component is transmitted to the \gls{lisn} measurement port.
 Multiplying each complex source spectrum by its transfer function gives its contribution to the port voltage.
 The total voltage is then obtained by adding these contributions with their relative phase retained.
 
 
-\fref{fig:SourceToSystem_LISN} shows the individual contributions and the resulting LISN voltage spectrum.
+\fref{fig:SourceToSystem_LISN} shows the individual contributions and the resulting \gls{lisn} voltage spectrum.
 The frequency dependence of the propagation paths changes the relative importance of the two sources and introduces spectral peaks and attenuation.
 Consequently, a prominent feature at the measurement port need not correspond to a prominent feature in either source spectrum alone.
 Reducing system-level emissions therefore requires considering both the switching behavior and the paths through which its disturbances propagate.
@@ -387,26 +387,26 @@ Whether the resulting emissions are acceptable is assessed using standardized me
 \FloatBarrier
 
 \subsection{Standardized EMC Measurements and Limits}
-Standardized emission measurements provide reproducible conditions for assessing the disturbances generated by a device under test (DUT).
-CISPR, the International Special Committee on Radio Interference within the International Electrotechnical Commission (IEC), develops standards for such measurements and their limits.
+Standardized emission measurements provide reproducible conditions for assessing the disturbances generated by a \gls{dut}.
+CISPR, the International Special Committee on Radio Interference within the \gls{iec}, develops standards for such measurements and their limits.
 For automotive applications, CISPR~25 specifies methods and limits for conducted and radiated disturbances~\cite{commission_cispr_25_2016-10_2018}.
 The CISPR~16 series provides basic specifications for measuring apparatus and measurement methods, which are referenced where applicable by product standards~\cite{halimi_cispr_16-1-1_2019-05_1997}.
 
 Conducted emission measurements assess disturbances coupled into the connected wiring.
-In the voltage method, a LISN establishes a defined supply impedance and couples the disturbance voltage to a measurement receiver.
-Radiated emission measurements instead use antennas to measure the EM field produced by the DUT and its wiring under specified test conditions.
-The antenna type, position, and polarization, together with the arrangement of the DUT and cables, are prescribed to obtain reproducible results.
+In the voltage method, a \gls{lisn} establishes a defined supply impedance and couples the disturbance voltage to a measurement receiver.
+Radiated emission measurements instead use antennas to measure the \gls{em} field produced by the \gls{dut} and its wiring under specified test conditions.
+The antenna type, position, and polarization, together with the arrangement of the \gls{dut} and cables, are prescribed to obtain reproducible results.
 
-In many EMC test schemes, conducted emissions are assessed up to \SI{30}{\mega\hertz}, while radiated measurements cover higher frequencies into the gigahertz range~\cite{halimi_cispr_16-1-1_2019-05_1997}.
+In many \gls{emc} test schemes, conducted emissions are assessed up to \SI{30}{\mega\hertz}, while radiated measurements cover higher frequencies into the gigahertz range~\cite{halimi_cispr_16-1-1_2019-05_1997}.
 This division is not universal: the applicable frequency ranges depend on the product standard and measurement method, and automotive conducted-emission tests can extend beyond \SI{30}{\mega\hertz}~\cite{commission_cispr_25_2016-10_2018}.
 
 Automotive inverter and converter suppliers may also be required to meet customer-specific conducted-emission limits up to \SI{100}{\mega\hertz} or higher~\cite{ford_motor_company_electromagnetic_2021}.
 Such requirements can supplement standardized tests with additional frequency ranges or stricter limits defined by the vehicle manufacturer rather than by the standard itself.
-Their purpose is to reduce interference risks during component integration and to provide margin for the final vehicle-level EMC assessment.
+Their purpose is to reduce interference risks during component integration and to provide margin for the final vehicle-level \gls{emc} assessment.
 Compliance at component level therefore supports, but does not guarantee, compliance of the complete vehicle, whose emission behavior also depends on the installed wiring and interactions between components.
 
 The measured levels are compared with frequency-dependent limits for the applicable test method and limit class.
 These limits must be used together with the specified receiver bandwidth and detector, such as peak, quasi-peak, or average, as applicable~\cite{halimi_cispr_16-1-1_2019-05_1997}.
-A simulated FFT spectrum cannot therefore be compared directly with a compliance limit unless the measurement conditions and receiver response are represented consistently.
-The hypothetical limit in \fref{fig:SourceToSystem_LISN} is a simplification and is not taken from a standard: the figure shows the total LISN voltage \mi{V}{LISN}, whereas conducted-emission limits are specified separately for DM and CM measurements.
+A simulated \gls{fft} spectrum cannot therefore be compared directly with a compliance limit unless the measurement conditions and receiver response are represented consistently.
+The hypothetical limit in \fref{fig:SourceToSystem_LISN} is a simplification and is not taken from a standard: the figure shows the total \gls{lisn} voltage \mi{V}{LISN}, whereas conducted-emission limits are specified separately for \gls{dm} and \gls{cm} measurements.
 Standardized measurements therefore assess compliance at the system ports, but do not resolve the contributions of individual switching devices.

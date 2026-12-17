@@ -2,15 +2,15 @@
 %!encoding = UTF-8 Unicode
 
 \section{Figures of Merit for Electromagnetic Emission Spectra}
-A figure of merit (FOM) is a single quantitative value used to characterize the performance of a system, device, or process with respect to a defined objective. 
+A \gls{fom} is a single quantitative value used to characterize the performance of a system, device, or process with respect to a defined objective. 
 It condenses relevant performance into a value that can be compared across designs or operating conditions. 
-In this thesis, FOMs are used to assess and compare the EMC-relevant performance of switching transients. 
+In this thesis, \glspl{fom} are used to assess and compare the \acrshort{emc}-relevant performance of switching transients. 
 They may be derived from the time-domain waveform, the frequency-domain spectrum, or both, and applied to comparisons across operating points, parameter variations, or changes over time. 
-When such a sweep includes many conditions, direct comparison of all corresponding spectra can become challenging, and FOMs provide a compact basis for comparison. 
-However, a single value cannot represent all information in a waveform or spectrum: each FOM comes at the cost of a loss of information.
+When such a sweep includes many conditions, direct comparison of all corresponding spectra can become challenging, and \glspl{fom} provide a compact basis for comparison. 
+However, a single value cannot represent all information in a waveform or spectrum: each \gls{fom} comes at the cost of a loss of information.
 
-The FOMs considered here cover time-domain, hybrid, and frequency-domain characteristics. 
-The Heisenberg-Gabor Inequality combines temporal and spectral characteristics, while the frequency-domain FOMs describe broadband behavior or focus on selected frequencies, including resonances between the semiconductor output capacitance and the parasitic inductance of the commutation cell.
+The \glspl{fom} considered here cover time-domain, hybrid, and frequency-domain characteristics. 
+The \gls{hgi} combines temporal and spectral characteristics, while the frequency-domain \glspl{fom} describe broadband behavior or focus on selected frequencies, including resonances between the semiconductor output capacitance and the parasitic inductance of the commutation cell.
 
 \subsubsection*{Rise time {\boldmath\mi{t}{10-90\%}}}
 For transients with the same overall shape, rise time provides a useful basis for comparison because the second spectral corner shifts to lower frequencies as the transition duration increases, as described by \eref{eq:fc2_rise_time} and illustrated in \fref{fig:Diss_SpectrumCreation_firstOrder}. 
@@ -27,13 +27,13 @@ For transients of the same shape, $\sddt{v}_\mathrm{max}$ therefore provides a r
 For transients of different shape, however, $\sddt{v}_\mathrm{max}$ has no meaningful relation to the spectral content.
 As a single local value, it captures only the steepest point of the transition and not the shape of the transition as a whole, which determines the spectral decay.
 Two transients with identical $\sddt{v}_\mathrm{max}$ can thus exhibit substantially different emission spectra, as illustrated by the piecewise-linear and Gaussian-smoothed transitions in \fref{fig:Diss_SpectrumCreation_Heisenberg}.
-Although slew rate is commonly used to quantify switching-related EM emissions~\cite{tlig_conducted_2025}, it should therefore not be used as a general emission metric.
+Although slew rate is commonly used to quantify switching-related \gls{em} emissions~\cite{tlig_conducted_2025}, it should therefore not be used as a general emission metric.
 Instead, it is more appropriate for specifying driver-isolation requirements. 
 A voltage transient across the isolation capacitance generates a displacement current, $i = C_\mathrm{iso}\sfrac{\mathrm{d}v}{\mathrm{d}t}$, which can interfere with the driver's normal operation~\cite{kazanbas_high-side_2015}.
 
 \subsubsection*{Heisenberg-Gabor Inequality (HGI)}
-As discussed in Section~\ref{sec:Fundamental_Generation}, a Gaussian-smoothed switching transient has been proposed as a theoretically EM-noise-optimal waveform. 
-The Heisenberg-Gabor Inequality (HGI) uses this optimum as a reference for assessing switching transients based on their temporal and spectral dispersion~\cite{patin_toward_2012, patin_power_2015,martinez-padron_definition_2022}. 
+As discussed in Section~\ref{sec:Fundamental_Generation}, a Gaussian-smoothed switching transient has been proposed as a theoretically \acrshort{em}-noise-optimal waveform. 
+The \gls{hgi} uses this optimum as a reference for assessing switching transients based on their temporal and spectral dispersion~\cite{patin_toward_2012, patin_power_2015,martinez-padron_definition_2022}. 
 The Gaussian smoothing function is
 \begin{equation}
 	g(t) = \frac{1}{\mi{\sigma}{g} \sqrt{2\pi}}\cdot e^{-\dfrac{t^2}{2\mi{\sigma}{g}^2}},
@@ -56,13 +56,13 @@ The temporal and spectral dispersions, $\sigma_t$ and $\sigma_f$, are calculated
 
 Here, \mi{t}{b} and \mi{\omega}{b} are the energy centroids in time and angular frequency, respectively.
 Since $\sigma_f$ is evaluated in angular frequency, the lower bound of the product is 1/2.
-The FOM is defined as
+The \gls{fom} is defined as
 \begin{equation}
 	\mathrm{HGI} = \sigma_f \cdot \sigma_t \geq \frac{1}{2}.
 \end{equation}
 
 The lower bound of 1/2 is attained only if $\lambda(t)$ is Gaussian, i.e., for the Gaussian-smoothed transient~\cite{patin_toward_2012, patin_power_2015}. 
-HGI therefore indicates the time--frequency spread product of the transient relative to this theoretical limit; a larger value corresponds to a larger product, not necessarily to greater high-frequency emission in every frequency band.
+\Gls{hgi} therefore indicates the time--frequency spread product of the transient relative to this theoretical limit; a larger value corresponds to a larger product, not necessarily to greater high-frequency emission in every frequency band.
 
 \subsubsection*{Band-Averaged Spectral Magnitude {\boldmath$\bar{V}_{\Delta f}$}}
 To quantify broadband emission over a selected frequency band $\Delta f = [\mi{f}{low}, \mi{f}{high}]$, the bin-width-weighted mean of the spectral magnitudes is defined as
@@ -77,22 +77,22 @@ In this thesis, the band from \SI{10}{MHz} to \SI{150}{MHz} is used, denoted as 
 
 \subsubsection*{Amplitude of Resonance Frequency {\boldmath$\hat{V}_\mathrm{res}$}}
 Peaks in the emission spectrum may originate from the source spectrum of \mi{v}{DS} or from resonances in the transfer function introduced by passive components and layout parasitics. 
-The resonance FOM, $\hat{V}_\mathrm{res}$, quantifies the spectral component at a selected resonance frequency.
+The resonance \gls{fom}, $\hat{V}_\mathrm{res}$, quantifies the spectral component at a selected resonance frequency.
 Typically, this is the main resonance between the output capacitance of the turned-off device and the parasitic inductance of the commutation loop~\cite{oberdieck_influence_2017}.
 
 \subsubsection*{Summary of FOMs}
-The considered FOMs and the information they provide are summarized in \tref{tab:FOMs}; their influence on the spectrum is illustrated in \fref{fig:FOM_in_spectrum}.
+The considered \glspl{fom} and the information they provide are summarized in \tref{tab:FOMs}; their influence on the spectrum is illustrated in \fref{fig:FOM_in_spectrum}.
 
 
 \begin{table}[ht]
 	\centering
-	\caption{Summary of all considered FOMs for the emitted-noise performance of a switching event.}
+	\caption{Summary of all considered \acrshortpl{fom} for the emitted-noise performance of a switching event.}
 	\begin{tabular}{c|c|c}		
-		FOM	& domain &  information \\
+		\acrshort{fom}	& domain &  information \\
 		\hline
 		\mi{t}{10-90\%} & time & $2^\mathrm{nd}$ cut-off frequency \\
 		$\sddt{v}_\mathrm{max}$ & time & correlates with \mi{V}{DC} \& \mi{t}{10-90\%}\\
-		HGI & hybrid & deviation from Gaussian optimum \\
+		\acrshort{hgi} & hybrid & deviation from Gaussian optimum \\
 		$\bar{V}_{\Delta f}$ & frequency & broadband emission in $\Delta f$ \\
 		$\hat{V}_\mathrm{res}$ & frequency & resonance \\
 	\end{tabular}
@@ -101,22 +101,22 @@ The considered FOMs and the information they provide are summarized in \tref{tab
 
 \begin{figure}
 	\centering\import{./figures/3_Methods/FOM/}{Diss_FOM_in_Spectrum.pdf_tex}
-	\caption{Influence of FOM in spectrum.}
+	\caption{Influence of \acrshort{fom} in spectrum.}
 	\label{fig:FOM_in_spectrum}
 \end{figure}
 \FloatBarrier
 
 
 \subsubsection*{Time-Resolved Frequency-Domain Analysis}
-When a parameter varies during a measurement, the frequency-domain FOMs can be evaluated over time to track the corresponding changes in the emission spectrum. 
+When a parameter varies during a measurement, the frequency-domain \glspl{fom} can be evaluated over time to track the corresponding changes in the emission spectrum. 
 A spectrum calculated over the entire record would combine measurements from different parameter values and obscure this evolution. 
-Because the spectrum also depends on the switching duty cycle, it is not meaningful to calculate these FOMs from an isolated transient. 
-Instead, a moving window is used to calculate the spectrum over $n$ switching periods while separating consecutive events, as illustrated in \fref{fig:Moving_FD_FOM}, and the resulting signal segment is repeated to provide sufficient length for the FFT. 
+Because the spectrum also depends on the switching duty cycle, it is not meaningful to calculate these \glspl{fom} from an isolated transient. 
+Instead, a moving window is used to calculate the spectrum over $n$ switching periods while separating consecutive events, as illustrated in \fref{fig:Moving_FD_FOM}, and the resulting signal segment is repeated to provide sufficient length for the \gls{fft}. 
 This procedure can be applied either to the original waveform or to event-separated signals generated by the snap-and-mirror method.
 
-\begin{figure}
+\begin{figure}[htb]
 	\centering\import{./figures/3_Methods/FOM/}{Moving_FD_FOM.pdf_tex}
-	\caption{Moving window for the time-resolved calculation of frequency-domain FOMs with a window length of $n=1$ switching period.}
+	\caption{Moving window for the time-resolved calculation of frequency-domain \acrshortpl{fom} with a window length of $n=1$ switching period.}
 	\label{fig:Moving_FD_FOM}
 \end{figure}
 

@@ -3,12 +3,12 @@
 
 \subsection{Probe Architecture and Implementation}
 \label{sec:design_voltage}
-This section presents the design and implementation of the dual-channel differential active voltage probe (DAVP). The probe implements the methods introduced in Chapter~\ref{ch:Methods} and meets the requirements defined in Section~\ref{sec:VoltageRequirements}.
+This section presents the design and implementation of the \gls{davp}. The probe implements the methods introduced in Chapter~\ref{ch:Methods} and meets the requirements defined in Section~\ref{sec:VoltageRequirements}.
 
 \begin{figure}[ht]
 	\centering
 	\import{./figures/4_VoltageProbe/}{Diss_SchematicOverviewEMEProbe.pdf_tex}
-	\caption{Schematic overview of DAVP functionality.}\label{fig:OverviewEMEProbe}
+	\caption{Schematic overview of \acrshort{davp} functionality.}\label{fig:OverviewEMEProbe}
 \end{figure}
 
 
@@ -30,7 +30,7 @@ The design comprises three main blocks: a frequency-compensated voltage divider,
 
 
 \subsubsection*{Frequency-Compensated Voltage Divider}
-The frequency-compensated voltage divider is the probe's input stage. It attenuates the drain-source voltage of the MOSFET to a level suitable for the subsequent amplifiers while maintaining a flat frequency response over the target bandwidth.
+The frequency-compensated voltage divider is the probe's input stage. It attenuates the drain-source voltage of the \gls{mosfet} to a level suitable for the subsequent amplifiers while maintaining a flat frequency response over the target bandwidth.
 
 The divider is particularly sensitive to parasitic effects because its high impedance makes even small parasitic capacitances produce significant time constants~\cite{kuhnke_frequency_2023}. 
 At the same time, the physical dimensions must be kept small to satisfy the transmission-line length constraint and limit parasitic inductance. 
@@ -55,7 +55,7 @@ At the same time, the physical dimensions must be kept small to satisfy the tran
 
 
 At low frequencies, the divider ratio is determined by the resistors. 
-At higher frequencies, parasitic capacitances of the resistors and PCB form a capacitive divider whose ratio generally differs from the resistive ratio, resulting in a non-flat frequency response. 
+At higher frequencies, parasitic capacitances of the resistors and \gls{pcb} form a capacitive divider whose ratio generally differs from the resistive ratio, resulting in a non-flat frequency response. 
 To form a frequency-compensated voltage divider, capacitors larger than the parasitic capacitances are connected in parallel with the resistors and adjusted so that the effective capacitive and resistive divider ratios match~\cite{kuhnke_frequency_2023}:
 
 \begin{equation}
@@ -82,7 +82,7 @@ The sense capacitor must provide the required capacitance while maintaining a se
 \begin{equation}
 	\mi{f}{res} = \frac{1}{2\pi\sqrt{\mi{C}{sens}\cdot\mi{L}{\sigma,sens}}}.
 \end{equation}
-Commercially available capacitor technologies intended for high-frequency use were evaluated using a VNA within the probe's voltage-divider and unity-gain circuit rather than as standalone components.
+Commercially available capacitor technologies intended for high-frequency use were evaluated using a \gls{vna} within the probe's voltage-divider and unity-gain circuit rather than as standalone components.
 Port 1 was connected to the high-impedance input of the voltage divider, and port 2 to the output of the unity-gain stage.
 The unity-gain stage provides a \SI{50}{\Omega} output impedance.
 Although its \SI{3}{dB} bandwidth is approximately \SI{320}{MHz}, its transmission remains measurable up to \SI{1}{GHz}, so the capacitor resonances considered here can still be identified, as shown in \fref{fig:VNA_rawUG} and discussed below.
@@ -113,9 +113,9 @@ The similar inductances therefore suggest that package size, rather than capacit
 		\midrule
 		{Illinois} {Capacitor} & Mica & \SI{10}{pF} & -- & -- \\
 		{Illinois} {Capacitor} & Mica & \SI{39}{pF} & \SI{956}{MHz} & \SI{710}{pH} \\
-		Kemet & MLCC & \SI{100}{pF} & \SI{555}{MHz} & \SI{822}{pH} \\
-		Kyocera & MLCC & \SI{120}{pF} & \SI{540}{MHz} & \SI{723}{pH} \\
-		Kyocera & MLCC & \SI{240}{pF} & \SI{393}{MHz} & \SI{683}{pH} \\
+		Kemet & \acrshort{mlcc} & \SI{100}{pF} & \SI{555}{MHz} & \SI{822}{pH} \\
+		Kyocera & \acrshort{mlcc} & \SI{120}{pF} & \SI{540}{MHz} & \SI{723}{pH} \\
+		Kyocera & \acrshort{mlcc} & \SI{240}{pF} & \SI{393}{MHz} & \SI{683}{pH} \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -133,7 +133,7 @@ The practical effectiveness of this approach was evaluated using parallel-connec
 	\caption{Behavior of parallel-connected sense mica capacitors.}\label{fig:CsenseParallel}
 \end{figure}
 
-The measured resonance frequency decreases as more capacitors are added because the PCB interconnects contribute additional inductance. 
+The measured resonance frequency decreases as more capacitors are added because the \gls{pcb} interconnects contribute additional inductance. 
 For four parallel capacitors, the calculated equivalent parasitic inductance decreases by a factor of only 1.9 relative to a single capacitor, rather than the ideal factor of four. 
 Nevertheless, up to four capacitors can be connected in parallel while keeping the resonance frequency above the target bandwidth. 
 The selected four-capacitor configuration provides a total capacitance of \SI{156}{pF} and a resonance frequency of \SI{670}{MHz}.
@@ -150,24 +150,24 @@ The additional capacitance required is therefore
 \end{equation}
 This value defines the capacitance to be implemented in each signal path.
 
-The high-voltage capacitor \mi{C}{HV} was implemented as a PCB-integrated parallel-plate capacitor because no available discrete capacitor technology meets both the high-voltage and high-frequency requirements.
+The high-voltage capacitor \mi{C}{HV} was implemented as a \acrshort{pcb}-integrated parallel-plate capacitor because no available discrete capacitor technology meets both the high-voltage and high-frequency requirements.
 Integration avoids a separate component package and its mounting connections, thereby reducing the associated parasitic inductance~\cite{peng_emi_2026}.
 The electrode geometry and connecting traces must nevertheless remain compact to limit inductive effects at high frequencies.
 
 The capacitors in the two signal paths are arranged symmetrically to help maintain matched capacitive-divider ratios.
-\fref{fig:VoltageDividerPCB} shows the electrode arrangement in a cross-section of the probe PCB.
-The positive signal path uses copper areas on the top and second PCB layers.
+\fref{fig:VoltageDividerPCB} shows the electrode arrangement in a cross-section of the probe \gls{pcb}.
+The positive signal path uses copper areas on the top and second \gls{pcb} layers.
 The negative signal path uses the corresponding bottom and fifth layers.
 A mismatch in the capacitive-divider ratios would convert part of a common-mode input into a differential signal~\cite{stimac_analysis_2023}.
-Matching the two ratios is therefore necessary to preserve the probe's CMRR at high frequencies.
+Matching the two ratios is therefore necessary to preserve the probe's \gls{cmrr} at high frequencies.
 
 \begin{figure}[ht]
 	\centering
 	\import{./figures/4_VoltageProbe/}{Diss_VoltageDividerPCB_3D.pdf_tex}
-	\caption{Cross-section of the redesigned dual-channel differential active voltage probe PCB.}\label{fig:VoltageDividerPCB}
+	\caption{Cross-section of the redesigned dual-channel differential active voltage probe \acrshort{pcb}.}\label{fig:VoltageDividerPCB}
 \end{figure}
 
-For a given PCB dielectric and layer spacing, the electrode overlap area determines the nominal capacitance.
+For a given \gls{pcb} dielectric and layer spacing, the electrode overlap area determines the nominal capacitance.
 The area required for the calculated value of \mi{C}{HV} is estimated using the parallel-plate relation
 \begin{equation}
 	\mi{C}{HV} = \frac{\varepsilon_0 \cdot \varepsilon_r \cdot A}{d},
@@ -176,15 +176,15 @@ where $A$ is the overlapping electrode area, $d$ is the dielectric thickness, an
 This calculation provides a nominal electrode area that must allow for subsequent adjustment to compensate for component and manufacturing tolerances.
 
 The electrode overlap area is adjustable to compensate for variations in the capacitance.
-Both the resistor's parasitic capacitance and the PCB prepreg thickness are subject to significant tolerances.
+Both the resistor's parasitic capacitance and the \gls{pcb} prepreg thickness are subject to significant tolerances.
 \fref{fig:VoltageDividerPCB_Polygon} shows the finger layout used to make the overlap area adjustable.
 The active overlap area is selected using \SI{0}{\Omega} resistors to adjust the divider ratio.
-The divider ratio is adjusted iteratively using VNA measurements until the target value is achieved.
+The divider ratio is adjusted iteratively using \gls{vna} measurements until the target value is achieved.
 
 \begin{figure}[ht]
 	\centering
 	\import{./figures/4_VoltageProbe/}{Diss_VoltageDividerPCB_Polygons.pdf_tex}
-	\caption{Finger layout of the trimmable PCB capacitor.}\label{fig:VoltageDividerPCB_Polygon}
+	\caption{Finger layout of the trimmable \acrshort{pcb} capacitor.}\label{fig:VoltageDividerPCB_Polygon}
 \end{figure}
 
 
@@ -203,13 +203,13 @@ The critical parasitic element is the capacitance \mi{C}{\sigma 2,HV} between th
 Together with the resistance, this capacitance introduces time constants that can affect the frequency range of interest.
 The selected resistance is therefore lower than the \SI{10}{M\Omega} commonly used in commercial high-voltage probes~\cite{pmk_gmbh_bumblebee_2017}.
 A thin-film rather than a thick-film resistor is used to further reduce the parasitic effect~\cite{ziegler_evaluation_2023}.
-\fref{fig:VoltageDividerPCB_Polygon} also shows the PCB cutout beneath the resistor, which reduces capacitive coupling to the sense polygon.
-The resistance, resistor technology, and PCB geometry are thus selected together to limit the influence of this parasitic capacitance.
+\fref{fig:VoltageDividerPCB_Polygon} also shows the \gls{pcb} cutout beneath the resistor, which reduces capacitive coupling to the sense polygon.
+The resistance, resistor technology, and \gls{pcb} geometry are thus selected together to limit the influence of this parasitic capacitance.
 
 \paragraph*{Interchannel Shielding}
 Shielding is used to reduce capacitive coupling between the positive and negative signal paths.
-In the earlier four-layer PCB~\cite{kragl_active_2025}, parasitic capacitance \mi{C}{\sigma 2,sens} coupled the two paths.
-\fref{fig:VoltageDividerPCB} shows the shielding layer introduced between the paths in the redesigned six-layer PCB.
+In the earlier four-layer \gls{pcb}~\cite{kragl_active_2025}, parasitic capacitance \mi{C}{\sigma 2,sens} coupled the two paths.
+\fref{fig:VoltageDividerPCB} shows the shielding layer introduced between the paths in the redesigned six-layer \gls{pcb}.
 This layer reduces the interchannel coupling identified in the earlier design.
 
 
@@ -294,23 +294,23 @@ Because $G$ varies between devices, the precision amplifier's feedback network m
 In addition to matching the paths within each amplifier, the positive and negative unity-gain stages must have equal overall gains.
 Device-to-device gain variations and unequal loading by the subtractor can cause an interchannel gain mismatch.
 A voltage divider formed by \mi{R}{8} and \mi{R}{9} is therefore trimmed during commissioning to balance the two channels.
-Any residual mismatch converts a common-mode input into a non-zero differential output and degrades the CMRR~\cite{stimac_analysis_2023}.
+Any residual mismatch converts a common-mode input into a non-zero differential output and degrades the \gls{cmrr}~\cite{stimac_analysis_2023}.
 
-\fref{fig:VNA_rawUG} shows the small-signal frequency response of the unity-gain stage measured using a VNA.
+\fref{fig:VNA_rawUG} shows the small-signal frequency response of the unity-gain stage measured using a \gls{vna}.
 The magnitude of $\mi{S}{21}$ is approximately \SI{-2.2}{dB} at low frequencies and exhibits a small peak of approximately \SI{-1.6}{dB} near \SI{3.6}{MHz}.
 Relative to the low-frequency transmission level, the measured \SI{3}{dB} bandwidth is approximately \SI{320}{MHz}.
 Above this frequency, the transmission decreases gradually, reaching approximately \SI{-11.7}{dB} at \SI{1}{GHz}.
 The bandwidth therefore identifies a relative attenuation level rather than a sharp upper limit of transmission.
 
 The isolated unity-gain stage was measured with its input configured for a nominal impedance of \SI{50}{\Omega}.
-The measured input reflection coefficient $\mi{S}{11}$ indicates that the input was not perfectly matched to the VNA reference impedance.
+The measured input reflection coefficient $\mi{S}{11}$ indicates that the input was not perfectly matched to the \gls{vna} reference impedance.
 Input mismatch must therefore be considered when relating the measured $\mi{S}{21}$ to the voltage gain under the loading conditions in the complete probe.
 
 
 \begin{figure}[ht]
 	\centering
 	\input{"figures/4_VoltageProbe/VNA_rawUG.tex"}
-	\caption{VNA measurement of the unity-gain amplifier.}\label{fig:VNA_rawUG}
+	\caption{\acrshort{vna} measurement of the unity-gain amplifier.}\label{fig:VNA_rawUG}
 \end{figure}
 
 
@@ -329,7 +329,7 @@ The probe uses separate low-pass and high-pass subtractor paths to support compl
 The low-pass path preserves the switching waveform for evaluating conventional metrics such as voltage overshoot and switching losses.
 For the measurements considered here, its usable frequency range extends to approximately \SI{120}{MHz}, where the measured signal approaches the noise floor.
 The high-pass path instead provides a \SI{+40}{dB/dec} magnitude slope to emphasize high-frequency components relative to the dominant low-frequency content.
-This high-pass response enables analysis of the EMC-relevant device behavior using the method introduced in Chapter~\ref{ch:Methods}.
+This high-pass response enables analysis of the \acrshort{emc}-relevant device behavior using the method introduced in Chapter~\ref{ch:Methods}.
 
 \subsubsection*{Low-Pass Subtractor}
 The low-pass subtractor uses a conventional differential-amplifier topology to subtract the two buffered divider signals.
@@ -394,10 +394,10 @@ The high-frequency roll-off is therefore primarily determined by the operational
 \begin{figure}[ht]
 	\centering
 	\input{"figures/4_VoltageProbe/VNA_rawLP.tex"}
-	\caption{VNA measurement of the low-pass subtractor.}\label{fig:VNA_rawLP}
+	\caption{\acrshort{vna} measurement of the low-pass subtractor.}\label{fig:VNA_rawLP}
 \end{figure}
 
-\fref{fig:VNA_rawLP} shows the small-signal frequency response of the low-pass subtractor measured using a VNA.
+\fref{fig:VNA_rawLP} shows the small-signal frequency response of the low-pass subtractor measured using a \gls{vna}.
 The magnitude of the measured forward transmission $\mi{S}{21}$ exhibits approximately \SI{0.1}{dB} flatness up to \SI{22}{MHz}.
 At higher frequencies, the transmission decreases gradually and reaches \SI{3}{dB} attenuation relative to its low-frequency level at approximately \SI{270}{MHz}.
 This small-signal bandwidth is distinct from the approximately \SI{120}{MHz} usable range identified above, which is limited by the signal level relative to the noise floor.
@@ -482,7 +482,7 @@ Well below both $RC$ pole frequencies, each of the first two stages contributes 
 Their product therefore yields the target \SI{+40}{dB/dec} response, while the third stage provides frequency-independent gain in this idealized representation.
 
 The pole frequencies and stage gains must be chosen to keep every stage within its linear operating range for the measured switching transient.
-The values in \tref{tab:ComponentsHighPass_Voltage} were selected for a \SI{1200}{V} SiC MOSFET in a D2Pak package with a rise time of approximately \SI{20}{ns}.
+The values in \tref{tab:ComponentsHighPass_Voltage} were selected for a \SI{1200}{V} \gls{sic} \gls{mosfet} in a D2Pak package with a rise time of approximately \SI{20}{ns}.
 The denominator of $\mi{G}{HP1}$ gives an idealized $RC$ pole frequency of approximately \SI{2.65}{GHz}.
 For $\mi{G}{HP2}$, the combined resistance $\mi{R}{out}+\mi{R}{19}+\mi{R}{21}$ gives a pole frequency of approximately \SI{880}{MHz}.
 Shorter rise times require reassessment of the pole frequencies and gain distribution to avoid overloading the stages.
@@ -503,15 +503,15 @@ This noise consideration motivates assigning a higher gain to the first high-pas
 
 The final stage uses the differential output of the second high-pass stage to produce a single-ended measurement signal.
 Taking the signal from only one of the differential outputs was also evaluated as an alternative.
-This alternative yielded a lower SNR, supporting the use of a dedicated differential-to-single-ended conversion stage.
+This alternative yielded a lower \gls{snr}, supporting the use of a dedicated differential-to-single-ended conversion stage.
 
 \begin{figure}[ht]
 	\centering
 	\input{"figures/4_VoltageProbe/VNA_rawHP.tex"}
-	\caption{VNA measurement of the high-pass subtractor.}\label{fig:VNA_rawHP}
+	\caption{\acrshort{vna} measurement of the high-pass subtractor.}\label{fig:VNA_rawHP}
 \end{figure}
 
-\fref{fig:VNA_rawHP} shows the small-signal frequency response of the high-pass subtractor measured using a VNA.
+\fref{fig:VNA_rawHP} shows the small-signal frequency response of the high-pass subtractor measured using a \gls{vna}.
 The magnitude of the measured forward transmission $\mi{S}{21}$ rises with an approximately \SI{+40}{dB/dec} slope between \SI{20}{MHz} and \SI{560}{MHz}.
 A broad maximum of approximately \SI{35}{dB} occurs between \SI{700}{MHz} and \SI{800}{MHz}.
 Two effects contribute to this leveling off.
@@ -519,7 +519,7 @@ First, the \SI{880}{MHz} pole of $\mi{G}{HP2}$ reduces the slope of the second s
 Second, the gain required by the high-pass stages increases with frequency, whereas the finite gain-bandwidth product of the LMH5401 amplifiers, specified as \SI{8}{GHz}~\cite{texas_instrument_lmh5401_2014}, limits the bandwidth available at higher gains.
 The response therefore levels off when the increasing gain requirement can no longer be maintained within the available amplifier bandwidth.
 
-Because the \SI{+40}{dB/dec} slope is maintained up to \SI{560}{MHz}, the measured response supports the use of the high-pass path for analyzing EMC-relevant signal components of SiC MOSFETs.
+Because the \SI{+40}{dB/dec} slope is maintained up to \SI{560}{MHz}, the measured response supports the use of the high-pass path for analyzing \acrshort{emc}-relevant signal components of \gls{sic} \glspl{mosfet}.
 
 \subsubsection*{Shielding Concept and Implementation}
 

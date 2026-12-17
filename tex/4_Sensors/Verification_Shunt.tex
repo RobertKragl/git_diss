@@ -10,20 +10,20 @@ The shunt combines a low-pass path for the switching waveform with a high-pass p
 Assessing its performance therefore requires measurements of both transfer functions and tests under switching conditions, where parasitic coupling and common-mode disturbances can affect the result.
 
 The verification proceeds from controlled small-signal measurements to tests in the intended switching environment.
-A vector network analyzer (VNA) characterizes the frequency response of both channels.
+A \gls{vna} characterizes the frequency response of both channels.
 A passive shunt then provides an independent reference for the low-pass waveform during switching, while common-mode and shielding tests assess sensitivity to parasitic error sources.
 Noise measurements characterize the frequency-dependent measurement floor.
 No independent large-signal reference is available for the high-pass channel, so its accuracy under switching conditions cannot be verified.
 
 
 \subsubsection*{Small-Signal Verification}
-Small-signal verification characterizes the frequency response of both channels using a VNA.
+Small-signal verification characterizes the frequency response of both channels using a \gls{vna}.
 The measurement includes the complete signal chain from the passive shunt through the compensation amplifier to the low-pass or high-pass output.
-Unlike the voltage-probe verification, which characterizes two differential input paths separately, this measurement excites the shunt through its single-ended MMCX measurement port and acquires a single-ended output.
-Consequently, only one VNA measurement is shown for each channel.
+Unlike the voltage-probe verification, which characterizes two differential input paths separately, this measurement excites the shunt through its single-ended \gls{mmcx} measurement port and acquires a single-ended output.
+Consequently, only one \gls{vna} measurement is shown for each channel.
 
-Unlike in the high-input-impedance voltage-probe measurement in \eref{eq:TF_DAVP}, the VNA port termination cannot be neglected when calculating the current-shunt transfer function.
-The conversion from shunt current to output voltage must account for the VNA port impedance, $\mi{Z}{0} = \SI{50}{\Omega}$.
+Unlike in the high-input-impedance voltage-probe measurement in \eref{eq:TF_DAVP}, the \gls{vna} port termination cannot be neglected when calculating the current-shunt transfer function.
+The conversion from shunt current to output voltage must account for the \gls{vna} port impedance, $\mi{Z}{0} = \SI{50}{\Omega}$.
 Accordingly, the shunt's transfer function is
 
 \begin{align}
@@ -33,7 +33,7 @@ Accordingly, the shunt's transfer function is
 \end{align}
 where \mi{v}{out} denotes the output voltage of the low-pass or high-pass channel.
 
-The VNA measurement of the complete low-pass path is shown in \fref{fig:VNA_Shunt_LP}.
+The \gls{vna} measurement of the complete low-pass path is shown in \fref{fig:VNA_Shunt_LP}.
 The low-pass channel exhibits a bandwidth of $\mi{f}{3dB} = \SI{475}{MHz}$ before the gain begins to rise.
 This rise occurs at a higher frequency than in the compensation-amplifier response in \fref{fig:VNA_AShunt_comp}, which leaves the \SI{3}{dB} band at \SI{369}{MHz}.
 The parasitic transmission path identified in \fref{fig:VNA_AShunt_comp_S} therefore becomes dominant only at higher frequencies in the complete low-pass channel.
@@ -42,7 +42,7 @@ The measured low-pass bandwidth therefore exceeds the \SI{120}{MHz} requirement 
 \begin{figure}[ht]
 	\centering
 	\input{"figures/5_CurrentProbe/VNA_Shunt_LP.tex"}
-	\caption{VNA measurement of the low-pass channel of the active current shunt.}\label{fig:VNA_Shunt_LP}
+	\caption{\acrshort{vna} measurement of the low-pass channel of the active current shunt.}\label{fig:VNA_Shunt_LP}
 \end{figure}
 
 The high-pass channel exhibits a rising response with a slope of approximately \SI{+40}{dB/dec} from \SI{10}{MHz} to \SI{350}{MHz}, as shown in \fref{fig:VNA_Shunt_HP}.
@@ -54,7 +54,7 @@ The usable range nevertheless covers the \SIrange{180}{340}{MHz} band in which t
 \begin{figure}[ht]
 	\centering
 	\input{"figures/5_CurrentProbe/VNA_Shunt_HP.tex"}
-	\caption{VNA measurement of the high-pass channel of the active current shunt.}\label{fig:VNA_Shunt_HP}
+	\caption{\acrshort{vna} measurement of the high-pass channel of the active current shunt.}\label{fig:VNA_Shunt_HP}
 \end{figure}
 
 
@@ -64,7 +64,7 @@ Large-signal verification compares the active current shunt with a passive refer
 Unlike for the voltage probe, the available pulse generator cannot provide an independent high-frequency current reference.
 A \SI{40}{A} pulse at \SI{400}{V} would require a load of approximately \SI{10}{\Omega} that withstands a pulse power of \SI{16}{kW} and simultaneously provides an attenuated \SI{50}{\Omega} reference output.
 No such attenuator is available for this setup.
-The passive shunt therefore permits comparison of the low-pass waveforms, while the high-pass channel remains characterized only by small-signal VNA measurements; its accuracy under switching conditions cannot be verified.
+The passive shunt therefore permits comparison of the low-pass waveforms, while the high-pass channel remains characterized only by small-signal \gls{vna} measurements; its accuracy under switching conditions cannot be verified.
 
 A \SI{250}{m\Omega} passive shunt serves as the reference.
 The active and passive shunts are placed in the commutation loop by replacing the D2PAK source connectors with SMD shunts.
@@ -80,13 +80,13 @@ Because both shunts measure the same current simultaneously, this additional dam
 	\caption{Passive \SI{250}{m\Omega} reference shunt used for verification.}\label{fig:Diss_Pic_PShunt}
 \end{figure}
 
-The reference shunt's VNA measurement is shown in \fref{fig:VNA_PShunt}.
+The reference shunt's \gls{vna} measurement is shown in \fref{fig:VNA_PShunt}.
 Its bandwidth of $\mi{f}{3dB} = \SI{385}{MHz}$ is sufficient for the low-pass comparison up to the \SI{120}{MHz} target.
 
 \begin{figure}[ht]
 	\centering
 	\input{"figures/5_CurrentProbe/VNA_PShunt.tex"}
-	\caption{VNA measurement of the \SI{250}{m\Omega} passive reference shunt.}\label{fig:VNA_PShunt}
+	\caption{\acrshort{vna} measurement of the \SI{250}{m\Omega} passive reference shunt.}\label{fig:VNA_PShunt}
 \end{figure}
 
 
@@ -132,13 +132,13 @@ This distinction is particularly important for the high-pass channel, which ampl
 As for the voltage probe, four measurement configurations separate the shunt's noise contribution from that of the oscilloscope at two vertical resolution settings.
 Each uses an acquisition length corresponding to the pulse-train duration in the subsequent measurements.
 At the vertical resolution used for switching signals, \fref{fig:MS_Current_Noise} compares the noise spectra with the active shunt connected and with the oscilloscope alone.
-The same comparison is repeated at full ADC resolution.
+The same comparison is repeated at full \gls{adc} resolution.
 Together, these measurements show where probe noise exceeds the oscilloscope quantization floor.
 
 \begin{figure}[hbt]
 	\centering
 	\includegraphics[scale=1]{figures/5_CurrentProbe/Diss_Current_NoiseContribution.pdf}
-	\caption{Frequency-domain noise spectra of the active current shunt and oscilloscope alone at switching-measurement and full-ADC resolution settings.}\label{fig:MS_Current_Noise}
+	\caption{Frequency-domain noise spectra of the active current shunt and oscilloscope alone at switching-measurement and full-\acrshort{adc} resolution settings.}\label{fig:MS_Current_Noise}
 \end{figure}
 
 At low frequencies, the measured noise is dominated by the oscilloscope quantization noise at the vertical resolution used for switching signals (HV Resolution).

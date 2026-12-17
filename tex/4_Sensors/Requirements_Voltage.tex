@@ -4,21 +4,21 @@
 \subsection{Design Constraints and Measurement Requirements}
 \label{sec:VoltageRequirements}
 
-The following requirements specify the dual-channel differential active voltage probe for measurements on discrete SiC MOSFETs. 
+The following requirements specify the \gls{davp} for measurements on discrete \gls{sic} \glspl{mosfet}. 
 They are derived from the measurement limitations introduced in Section~\ref{sec:MeasurementLimitation} and build on the general measurement-error mechanisms and verification criteria introduced in Section~\ref{sec:fundamental_measurement_errors}. 
-For SiC power modules or GaN devices, the requirements may need to be revised. 
+For \gls{sic} power modules or \gls{gan} devices, the requirements may need to be revised. 
 
 \subsubsection*{Small Signal Response}
 The probe's small-signal response must be characterized over the frequency range required by each measurement method. For low-pass measurements, the upper frequency limit is the highest voltage-component frequency that remains distinguishable above the noise floor. 
 
 For high-pass measurements, the range extends to \SI{500}{MHz}. 
-This upper limit is an empirical scope for the present analysis: above it, emissions observed in the EMC chamber are often dominated by digital clock signals rather than semiconductor switching, as discussed in Section~\ref{sec:MeasurementLimitation}. 
+This upper limit is an empirical scope for the present analysis: above it, emissions observed in the \gls{emc} chamber are often dominated by digital clock signals rather than semiconductor switching, as discussed in Section~\ref{sec:MeasurementLimitation}. 
 In accordance with the bandwidth criterion in Section~\ref{sec:fundamental_measurement_errors}, the probe's \SI{-3}{dB} bandwidth must exceed the maximum frequency of interest \mi{f}{interest,max}.
 
 \subsubsection*{Large Signal Response}
 The probe must measure drain-source voltages up to \SI{1200}{V}, corresponding to the rated voltage of the devices investigated. 
 The fastest possible transient timescale can be estimated from the commutation-loop resonance. 
-For the estimated stray inductance of \SI{25}{nH} and the \SI{74}{pF} output capacitance of the smallest investigated MOSFET (a \SI{30}{A} device), the lightly damped LC estimate $t_r \approx 1.8\sqrt{LC}$~\cite{johnson_high-speed_1993} gives approximately \SI{2.5}{ns}. 
+For the estimated stray inductance of \SI{25}{nH} and the \SI{74}{pF} output capacitance of the smallest investigated \gls{mosfet} (a \SI{30}{A} device), the lightly damped LC estimate $t_r \approx 1.8\sqrt{LC}$~\cite{johnson_high-speed_1993} gives approximately \SI{2.5}{ns}. 
 This theoretical lower bound assumes an infinitely fast switch exciting the main resonance; it is not a specified probe rise-time capability. 
 Gate-controlled transitions are typically several tens of nanoseconds~\cite{fritz_toward_2020}. 
 However, similarly fast transients may occur during uncontrolled diode snap-off~\cite{fritz_toward_2020}. 
@@ -38,7 +38,7 @@ Transmission-line reflections and the short-line criterion are discussed in Sect
     = \SI{2.9}{cm}.
 \end{align}
 
-This limit is too short for a practical cable connection; the probe must therefore connect directly to the DUT drain and source terminals.
+This limit is too short for a practical cable connection; the probe must therefore connect directly to the \gls{dut} drain and source terminals.
 
 The design requirements are summarized in \tref{tab:VoltageProbeRequirements}.
 
@@ -56,7 +56,7 @@ The design requirements are summarized in \tref{tab:VoltageProbeRequirements}.
                         f_{\mathrm{interest,max,HP}}=\SI{500}{MHz}
                     \end{gathered}$ \\
     Input voltage & $V_{\mathrm{DS,max}}\geq\SI{1200}{V}$ \\
-    DUT connection & $l_{\max}\leq\SI{2.9}{cm}$\\
+    \acrshort{dut} connection & $l_{\max}\leq\SI{2.9}{cm}$\\
     \bottomrule
 \end{tabularx}
 \end{table}

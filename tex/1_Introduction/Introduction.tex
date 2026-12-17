@@ -8,17 +8,17 @@
 % Although semiconductor device switching is the primary source of conducted and radiated emissions, EMC remains predominantly addressed as a system-level problem rather than as an intrinsic semiconductor design variable.
 % This thesis is positioned directly at this interface, which becomes apparent already in the fundamental design trade-offs of power electronic systems.
 
-The design of power electronic systems inherently involves trade-offs among several competing objectives: efficiency, compactness, reliability, cost, and EMC~\cite{ieee_industry_applications_society_ieee_2024,rosado_design_2006}. 
-Historically, efficiency and power density are prioritized during the primary design phase, while EMC is treated as a late-stage verification issue \cite{ott_electromagnetic_2009}.
+The design of power electronic systems inherently involves trade-offs among several competing objectives: efficiency, compactness, reliability, cost, and \gls{emc}~\cite{ieee_industry_applications_society_ieee_2024,rosado_design_2006}. 
+Historically, efficiency and power density are prioritized during the primary design phase, while \gls{emc} is treated as a late-stage verification issue \cite{ott_electromagnetic_2009}.
 
-However, this traditional design paradigm is becoming increasingly challenging with the adoption of wide-bandgap (WBG) semiconductors, such as silicon-carbide (SiC) MOSFETs and gallium-nitride (GaN) devices. 
-WBG devices feature low conduction and switching losses, enabling faster switching transients, but these faster transients also emit stronger EM noise \cite{deshpande_analysis_2018, bogonez-franco_emi_2012}. 
-Since the applicable EMC standards and limits remain unchanged, these higher emissions directly complicate EMC compliance.
-Additionally, the efficiency gains of WBG technologies enable highly compact converter designs \cite{kolar_pwm_2007,hall_projecting_2022}. 
+However, this traditional design paradigm is becoming increasingly challenging with the adoption of \gls{wbg} semiconductors, such as \gls{sic} \glspl{mosfet} and \gls{gan} devices. 
+\Gls{wbg} devices feature low conduction and switching losses, enabling faster switching transients, but these faster transients also emit stronger \gls{em} noise \cite{deshpande_analysis_2018, bogonez-franco_emi_2012}.
+Since the applicable \gls{emc} standards and limits remain unchanged, these higher emissions directly complicate \gls{emc} compliance.
+Additionally, the efficiency gains of \gls{wbg} technologies enable highly compact converter designs \cite{kolar_pwm_2007,hall_projecting_2022}. 
 This physical miniaturization reduces the spatial distances between active components, cooling structures, and mechanical housings. 
-Consequently, parasitic capacitive and inductive coupling paths are strengthened, further exacerbating the propagation of electromagnetic noise throughout the system \cite{chen_modeling_2011}.
+Consequently, parasitic capacitive and inductive coupling paths are strengthened, further exacerbating the propagation of \gls{em} noise throughout the system \cite{chen_modeling_2011}.
 
-Because EMC is still addressed only after the electrical and physical layout has been finalized, corrective measures become increasingly expensive as emissions worsen \cite{ott_electromagnetic_2009}. 
+Because \gls{emc} is still addressed only after the electrical and physical layout has been finalized, corrective measures become increasingly expensive as emissions worsen \cite{ott_electromagnetic_2009}. 
 Redesigning a non-compliant converter includes changes to the gate-drive, commutation loop, passive components, cooling concept, mechanical construction, and input/output filtering \cite{qing_chen_electromagnetic_1998,crumley_evaluation_1992}. 
 These late-stage modifications typically require iterative prototyping and additional qualification cycles, which dramatically increase development time and costs \cite{armstrong_pcb_1999}. 
 Furthermore, they frequently compromise previously optimized electrical, thermal, and mechanical design targets \cite{phukan_characterization_2023}.
@@ -27,66 +27,66 @@ Faced with tight market deadlines, engineers often resort to a common late-stage
 While this effectively reduces high-frequency emissions, it directly increases switching losses and degrades efficiency \cite{zeghoudi_electromagnetic_2025}. 
 Thus, late-stage mitigation represents a severe design compromise rather than an optimal engineering solution \cite{soomar_electromagnetic_2026}.
 
-Considering EM emissions already during device design allows them to be balanced against the other performance targets of a power semiconductor, such as conduction losses, switching losses, and robustness.
+Considering \gls{em} emissions already during device design allows them to be balanced against the other performance targets of a power semiconductor, such as conduction losses, switching losses, and robustness.
 Semiconductor fabrication and packaging offer numerous degrees of freedom for this purpose, including doping profiles, metallization, cell geometries \cite{she_review_2017,millan_survey_2014}, and package-related parasitic parameters \cite{lee_review_2020}.
 These parameters are traditionally optimized to minimize conduction and switching losses.
-However, every parameter that alters the switching behavior of the device also affects its EM emissions (see Chapter~\ref{ch:Fundamentals}).
+However, every parameter that alters the switching behavior of the device also affects its \gls{em} emissions (see Chapter~\ref{ch:Fundamentals}).
 For example, the cell geometry determines the slope of the gate-drain capacitance, which in turn sets the voltage slope during switching \cite{fritz_toward_2020}.
-Device-level parameters that reduce EM emissions without increasing losses would therefore offer an alternative to the late-stage gate-resistance remedy.
+Device-level parameters that reduce \gls{em} emissions without increasing losses would therefore offer an alternative to the late-stage gate-resistance remedy.
 
-Exploiting this opportunity requires the intrinsic EM emissions of individual devices to be characterized at the component level in a simple test environment.
-Initial approaches have been proposed \cite{oswald_high-bandwidth_2011, juelich_fast_2024}, but none of them yet provides a comprehensive characterization of device-level EM emissions.
-Conventional EMC measurements are designed for compliance testing and evaluate only the finished system \cite{halimi_cispr_16-1-1_2019-05_1997, commission_cispr_25_2016-10_2018}.
+Exploiting this opportunity requires the intrinsic \gls{em} emissions of individual devices to be characterized at the component level in a simple test environment.
+Initial approaches have been proposed \cite{oswald_high-bandwidth_2011, juelich_fast_2024}, but none of them yet provides a comprehensive characterization of device-level \gls{em} emissions.
+Conventional \gls{emc} measurements are designed for compliance testing and evaluate only the finished system \cite{halimi_cispr_16-1-1_2019-05_1997, commission_cispr_25_2016-10_2018}.
 These measurements blend the emissions of all noise sources within the system \cite{keller_design_2023}.
 As a result, a measured spectral component cannot be attributed to a specific device, package, or operating parameter.
 
-This thesis directly addresses this gap by transitioning EMC characterization from a late-stage compliance constraint into an early-stage, quantitative design metric.
+This thesis directly addresses this gap by transitioning \gls{emc} characterization from a late-stage compliance constraint into an early-stage, quantitative design metric.
 
-To this end, the thesis introduces a component-level measurement methodology designed to isolate and characterize the intrinsic electromagnetic emissions directly at the semiconductor terminals, while maintaining a traceable link to system-level EMC behavior. 
-The methodology is, in principle, transferable to other semiconductor technologies, such as silicon IGBTs and GaN devices.
-However, the experimental validation in this work focuses on discrete SiC MOSFETs.
+To this end, the thesis introduces a component-level measurement methodology designed to isolate and characterize the intrinsic \gls{em} emissions directly at the semiconductor terminals, while maintaining a traceable link to system-level \gls{emc} behavior. 
+The methodology is, in principle, transferable to other semiconductor technologies, such as silicon \glspl{igbt} and \gls{gan} devices.
+However, the experimental validation in this work focuses on discrete \gls{sic} \glspl{mosfet}.
 
 \subsection*{Research Objectives}
 
-The preceding considerations lead to the central objective of this thesis: to establish a measurement methodology to characterize the intrinsic high-frequency EM emissions of power semiconductor devices. 
+The preceding considerations lead to the central objective of this thesis: to establish a measurement methodology to characterize the intrinsic high-frequency \gls{em} emissions of power semiconductor devices. 
 
 To achieve this overall objective, the thesis pursues the following research objectives:
 \begin{enumerate}
-	\item To establish the relationship between semiconductor switching behavior and electromagnetic emissions, with particular consideration of the frequency range in which idealized switching-waveform models are no longer sufficient.
-	\item To develop a measurement methodology that characterizes the high-frequency signal components directly at the power terminals of the switching devices with sufficient bandwidth and signal-to-noise ratio.
+	\item To establish the relationship between semiconductor switching behavior and \gls{em} emissions, with particular consideration of the frequency range in which idealized switching-waveform models are no longer sufficient.
+	\item To develop a measurement methodology that characterizes the high-frequency signal components directly at the power terminals of the switching devices with sufficient bandwidth and \gls{snr}.
 	\item To measure the three relevant, intrinsic noise sources of a switching cell separately, namely the high-side voltage, low-side voltage, and commutation current, so that their individual contributions to the overall emission behavior can be analyzed.
 	\item To develop and apply signal-processing methods that reduce the measurement noise floor, separate relevant switching events, and extend the usable analysis range.
-	\item To integrate the sensors and processing methods into a measurement platform that permits a cross-check between intrinsic-emission measurements and conventional system-level EMC measurements, such as LISN measurements.
-	\item To demonstrate how the resulting event-resolved measurements can support the identification of device or process parameters that influence electromagnetic emissions.
+	\item To integrate the sensors and processing methods into a measurement platform that permits a cross-check between intrinsic-emission measurements and conventional system-level \gls{emc} measurements, such as \gls{lisn} measurements.
+	\item To demonstrate how the resulting event-resolved measurements can support the identification of device or process parameters that influence \gls{em} emissions.
 \end{enumerate}
 
-The final objective is not to replace conventional EMC compliance testing, but to complement it with a component-level characterization method that can be applied earlier in the development process. 
-This enables semiconductor, component, and converter engineers to assess EMC-relevant behavior before the complete system design has been finalized.
+The final objective is not to replace conventional \gls{emc} compliance testing, but to complement it with a component-level characterization method that can be applied earlier in the development process. 
+This enables semiconductor, component, and converter engineers to assess \acrshort{emc}-relevant behavior before the complete system design has been finalized.
 
 
 \subsection*{Thesis Structure}
 
-Chapter~\ref{ch:Fundamentals} introduces the fundamentals of EMC in power electronic systems and establishes the relationship between the switching behavior of power semiconductor devices and their electromagnetic emissions. 
+Chapter~\ref{ch:Fundamentals} introduces the fundamentals of \gls{emc} in power electronic systems and establishes the relationship between the switching behavior of power semiconductor devices and their \gls{em} emissions. 
 It distinguishes between noise generation at the semiconductor terminals and noise propagation through the surrounding converter. 
 The chapter also examines errors in dynamic voltage and current measurements and establishes criteria for verifying the measurement sensors.
-This chapter provides the physical and analytical basis for semiconductor and device engineers who seek to include EMC in the development of new technologies and device structures.
+This chapter provides the physical and analytical basis for semiconductor and device engineers who seek to include \gls{emc} in the development of new technologies and device structures.
 
-Chapter~\ref{ch:Methods} develops the methodology for measuring the EMC-relevant signal components of transient switching events. 
+Chapter~\ref{ch:Methods} develops the methodology for measuring the \acrshort{emc}-relevant signal components of transient switching events. 
 It first reviews existing approaches to semiconductor-focused emission characterization and identifies the methodological gap addressed in this thesis.
-It addresses the limitations of conventional measurements at high frequencies and introduces the concepts used to improve the usable signal-to-noise ratio, isolate the relevant frequency components, and separate individual switching events. 
-The chapter also defines the figures of merit and evaluation procedures used in the subsequent experimental investigations. 
+It addresses the limitations of conventional measurements at high frequencies and introduces the concepts used to improve the usable \gls{snr}, isolate the relevant frequency components, and separate individual switching events. 
+The chapter also defines the \glspl{fom} and evaluation procedures used in the subsequent experimental investigations. 
 
-Chapter~\ref{ch:Sensors} presents the hardware developed to realize the measurement methodology: a dual-channel differential active voltage probe for the high-side and low-side switching-node voltages, a complementary dual-channel active current probe for the commutation current, and the measurement platform that integrates both sensors into a representative power-electronic application, including a conventional line impedance stabilization network (LISN) for a crosscheck with classical system-level EMC measurements. 
+Chapter~\ref{ch:Sensors} presents the hardware developed to realize the measurement methodology: a dual-channel differential active voltage probe for the high-side and low-side switching-node voltages, a complementary dual-channel active current probe for the commutation current, and the measurement platform that integrates both sensors into a representative power-electronic application, including a conventional \gls{lisn} for a crosscheck with classical system-level \gls{emc} measurements. 
 For each sensor, the chapter derives the electrical requirements, describes the sensor architecture, and characterizes its measurement performance.
 
-Chapter~\ref{ch:Validation} validates the resulting measurement environment on real switching events, demonstrating the impact of the individual noise-reduction steps and cross-referencing the intrinsic-emission measurements against the LISN measurement to confirm their consistency with established EMC practice.
-This establishes the connection between the signals generated at the semiconductor terminals and the emissions observed at system level, which is relevant to converter and EMC engineers during system development and validation.
-The chapter then applies the complete measurement methodology to the characterization of intrinsic SiC MOSFET emissions. 
+Chapter~\ref{ch:Validation} validates the resulting measurement environment on real switching events, demonstrating the impact of the individual noise-reduction steps and cross-referencing the intrinsic-emission measurements against the \gls{lisn} measurement to confirm their consistency with established \gls{emc} practice.
+This establishes the connection between the signals generated at the semiconductor terminals and the emissions observed at system level, which is relevant to converter and \gls{emc} engineers during system development and validation.
+The chapter then applies the complete measurement methodology to the characterization of intrinsic \gls{sic} \gls{mosfet} emissions. 
 The investigated parameters are divided into external parameters controlled by the application engineer and semiconductor parameters controlled by the device engineer. 
-The influence of these parameters is evaluated under defined constraints, including constant switching losses, to enable a meaningful comparison of their EMC impact. 
-The chapter demonstrates how the proposed method can be used to compare device variants, identify influential design parameters, and assess EM emissions as an additional semiconductor design metric.
+The influence of these parameters is evaluated under defined constraints, including constant switching losses, to enable a meaningful comparison of their \gls{emc} impact. 
+The chapter demonstrates how the proposed method can be used to compare device variants, identify influential design parameters, and assess \gls{em} emissions as an additional semiconductor design metric.
 
-Chapter~\ref{ch:Conclusion} summarizes the findings of the thesis and discusses their implications for semiconductor-focused EMC analysis. It evaluates the extent to which the measurement gap has been closed, identifies the practical value of the developed sensors and processing methods, and outlines future work toward improved sensors, systematic technology studies, high-frequency model validation, and the extension of the approach to other semiconductor technologies.
+Chapter~\ref{ch:Conclusion} summarizes the findings of the thesis and discusses their implications for semiconductor-focused \gls{emc} analysis. It evaluates the extent to which the measurement gap has been closed, identifies the practical value of the developed sensors and processing methods, and outlines future work toward improved sensors, systematic technology studies, high-frequency model validation, and the extension of the approach to other semiconductor technologies.
 
 In this way, the thesis follows the path from the physical understanding of semiconductor emissions, through the development of a measurement methodology and its sensors, to component- and system-level demonstration and parameter studies. 
 

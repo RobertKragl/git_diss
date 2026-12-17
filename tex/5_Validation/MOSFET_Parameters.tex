@@ -3,10 +3,10 @@
 \subsection{Influence of MOSFET Parameters}
 \label{sec:MR_MOSFET}
 
-This subsection examines the influence of parameters that are determined by the device engineer during MOSFET design, rather than by the application engineer during converter design.
+This subsection examines the influence of parameters that are determined by the device engineer during \gls{mosfet} design, rather than by the application engineer during converter design.
 In principle, the presented measurement methodology could also be used to investigate more fundamental design parameters, such as the doping concentration, the cell pitch, or the gate-oxide thickness, which are typically accessible only to the device engineer.
-However, because the measurement setup is built around the D2PAK package, only packaged devices can currently be characterized, rather than dedicated engineering samples with such tailored design variations, which are usually supplied as bare dies on adapter PCBs.
-Consequently, this subsection is limited to parameters that vary among commercially available products, namely the input capacitance and the resulting Miller ratio, the active chip area, which is reflected in the current rating, the SiC technology generation within the Bosch SiC MOSFET portfolio, and the semiconductor manufacturer.
+However, because the measurement setup is built around the D2PAK package, only packaged devices can currently be characterized, rather than dedicated engineering samples with such tailored design variations, which are usually supplied as bare dies on adapter \glspl{pcb}.
+Consequently, this subsection is limited to parameters that vary among commercially available products, namely the input capacitance and the resulting Miller ratio, the active chip area, which is reflected in the current rating, the \gls{sic} technology generation within the Bosch \gls{sic} \gls{mosfet} portfolio, and the semiconductor manufacturer.
 These parameters directly affect the intrinsic switching behavior and, unlike the external parameters discussed in Section~\ref{sec:MR_External}, cannot be tuned by the application engineer once a device has been selected.
 For the first three parameters, the comparison is performed at constant switching losses, so that the differences observed in the frequency-domain spectra can be attributed to the parameter itself rather than to a shift in switching speed.
 The manufacturer comparison instead spans the entire loss-emission trade-off curve of each device.
@@ -43,7 +43,7 @@ The manufacturer comparison instead spans the entire loss-emission trade-off cur
 To investigate the influence of the Miller ratio, the gate-source capacitance of a single device is increased by an external capacitor connected in parallel to the gate-source terminals~\cite{hofstetter_mitigating_2019}.
 This emulates a device variant with a larger \mi{C}{gs} but otherwise identical characteristics, which cannot be realized by switching between commercially available products.
 The emulation is not exact, however: the external capacitor is connected outside the internal gate resistance \mi{R}{g,int} and adds a small parasitic inductance to the gate loop, whereas an on-chip increase of \mi{C}{gs} would be distributed across the active area.
-This direction of variation reflects the technological trend, since the push toward finer cell pitch and superjunction structures in new MOSFET generations reduces the Miller ratio~\cite{castro_analytical_2016,karl_oberdieck_next-generation_2026}.
+This direction of variation reflects the technological trend, since the push toward finer cell pitch and superjunction structures in new \gls{mosfet} generations reduces the Miller ratio~\cite{castro_analytical_2016,karl_oberdieck_next-generation_2026}.
 The original device has an input capacitance of \mi{C}{iss} = \SI{2.2}{nF} and a Miller ratio of \mi{Q}{GD}/\mi{Q}{GS} = 0.6.
 External capacitances of \SI{1.8}{nF} and \SI{4.7}{nF} raise the input capacitance to \SI{4.0}{nF} and \SI{6.9}{nF}, respectively.
 Because the gate-drain charge \mi{Q}{GD} remains unchanged while the gate-source charge \mi{Q}{GS} increases, the Miller ratio decreases accordingly.
@@ -57,7 +57,7 @@ The additional capacitance delays the decay of the gate-source voltage after the
 As a consequence, a residual current continues to flow in the channel after the peak of the inductive overshoot, whereas for the original device the entire current is fed into the output capacitance.
 For the added capacitance, the excitation current of the output capacitance is therefore smaller, which results in a reduced oscillation afterwards.
 This effect is best analyzed with a state-space model, which allows the current contributions of the output capacitance and the channel to be examined separately~\cite{van_der_broeck_simulating_2023,kragl_semiconductor-focused_2025}.
-In hardware, both currents flow inside the MOSFET and cannot be measured individually.
+In hardware, both currents flow inside the \gls{mosfet} and cannot be measured individually.
 Since the focus of this work is on the measurement methodology, this analysis is not pursued further.
 
 \begin{figure}[!htbp]
@@ -81,8 +81,8 @@ The spectrum of the passive switch, in contrast, remains unaffected.
 
 This is quantified in \fref{fig:MR_Cgs_constE_Emission}.
 The resonance peak value of the active-off transient decreases from approximately \SI{114}{dB\micro V} to \SI{109}{dB\micro V}, whereas that of the passive-off transient remains virtually constant at approximately \SIrange{121}{122}{dB\micro V}.
-In contrast, the average FOM of the active-on transient increases from approximately \SI{79}{dB\micro V} to \SI{85.5}{dB\micro V}, with most of the increase already occurring at \SI{4.0}{nF}.
-The average FOM of the active-off transient decreases from approximately \SI{79}{dB\micro V} to \SI{74.5}{dB\micro V}, and the two passive transients change by less than \SI{1}{dB}.
+In contrast, the average \gls{fom} of the active-on transient increases from approximately \SI{79}{dB\micro V} to \SI{85.5}{dB\micro V}, with most of the increase already occurring at \SI{4.0}{nF}.
+The average \gls{fom} of the active-off transient decreases from approximately \SI{79}{dB\micro V} to \SI{74.5}{dB\micro V}, and the two passive transients change by less than \SI{1}{dB}.
 
 A lower Miller ratio thus trades a lower resonance peak for higher broadband emissions in the spectrum of the active device, a trade-off between narrowband and broadband emissions similar to that observed for the commutation-loop inductance in Section~\ref{sec:MR_External}.
 Since the transients are otherwise unchanged, the larger gate-source capacitance reduces the excitation of the resonance rather than altering the switching speed.
@@ -93,7 +93,7 @@ For the application engineer, this shows that an external gate-source capacitanc
 
 \subsubsection*{Active Chip Area}
 
-To investigate the influence of the active chip area, three devices from the same Bosch SiC MOSFET generation with active areas of \SI{5}{mm^2}, \SI{8}{mm^2}, and \SI{11}{mm^2} are compared.
+To investigate the influence of the active chip area, three devices from the same Bosch \gls{sic} \gls{mosfet} generation with active areas of \SI{5}{mm^2}, \SI{8}{mm^2}, and \SI{11}{mm^2} are compared.
 Both the current rating and most of the underlying device parameters scale approximately with the active area, since a larger die places more of the same unit cells in parallel~\cite{lutz_semiconductor_2018,jiang_design_2024}.
 The parasitic capacitances \mi{C}{oss}, \mi{C}{iss}, and \mi{C}{rss}, the channel transconductance \mi{g}{m} at the nominal current, and the reverse-recovery charge \mi{Q}{rr} of the intrinsic body diode therefore all increase roughly linearly with the active area.
 By contrast, parameters that are set by the vertical doping profile and the gate-oxide process rather than by the lateral cell count, most notably the threshold voltage \mi{V}{th} and the blocking-voltage rating \mi{V}{(BR)DSS}, remain essentially unaffected.
@@ -143,8 +143,8 @@ At higher frequencies, by contrast, the trend reverses: the broadband emissions 
 	\label{fig:MR_A_constE_Emission}
 \end{figure}
 
-This is quantified in \fref{fig:MR_A_constE_Emission}, where the average FOM and the resonance peak value are plotted against the active area for the active and the passive device separately.
-As for the commutation-loop inductance in Section~\ref{sec:MR_External}, the average FOM does not follow the trend of the resonance peak.
+This is quantified in \fref{fig:MR_A_constE_Emission}, where the average \gls{fom} and the resonance peak value are plotted against the active area for the active and the passive device separately.
+As for the commutation-loop inductance in Section~\ref{sec:MR_External}, the average \gls{fom} does not follow the trend of the resonance peak.
 The active-on transient decreases from approximately \SI{81.5}{dB\micro V} to \SI{77.5}{dB\micro V}, the active-off and passive-on transients decrease similarly from approximately \SI{75}{dB\micro V} to \SI{71.5}{dB\micro V}, and the passive-off transient remains virtually constant at approximately \SIrange{88}{89}{dB\micro V}.
 In contrast, the resonance peak value increases markedly with the active area for both turn-off transients: the active-off resonance peak increases from approximately \SI{93}{dB\micro V} to \SI{106}{dB\micro V}, and the passive-off resonance peak, the more sensitive of the two, increases from approximately \SI{95}{dB\micro V} to \SI{115.5}{dB\micro V}, an increase of more than \SI{20}{dB} over the studied range.
 
@@ -152,20 +152,20 @@ The larger capacitances of a bigger chip thus trade lower broadband emissions fo
 During the voltage transitions, the load current must charge and discharge a larger output capacitance, which limits the achievable \sddt{v} even at constant switching losses~\cite{fritz_toward_2020}.
 The broadband spectral content away from the resonance therefore decreases with the active area.
 At the same time, the larger \mi{C}{oss} stores more energy at the end of the transition and lowers the resonance frequency into a range where the transient contains more spectral content, both of which raise the resonance peak.
-Since the average FOM weighs all frequencies within the \SIrange{30}{200}{MHz} averaging window equally, it follows the broadband decrease and does not capture the growth of the narrowband resonance peak.
+Since the average \gls{fom} weighs all frequencies within the \SIrange{30}{200}{MHz} averaging window equally, it follows the broadband decrease and does not capture the growth of the narrowband resonance peak.
 
-Since the active chip area is primarily selected by the application engineer to meet the required current rating of the converter, rather than to trade off EM emissions, this sensitivity is best understood as a design consequence rather than a free parameter.
+Since the active chip area is primarily selected by the application engineer to meet the required current rating of the converter, rather than to trade off \gls{em} emissions, this sensitivity is best understood as a design consequence rather than a free parameter.
 Oversizing a device beyond the current rating strictly required by the application therefore entails a trade-off between a higher resonance peak and lower broadband emissions at high frequencies.
 
 \FloatBarrier
 
 \subsubsection*{SiC Device Technology}
 
-To highlight the influence of the device structure on the EM emissions, two devices from the first and second generation of the Bosch SiC MOSFET portfolio are compared~\cite{karl_oberdieck_next-generation_2026}.
+To highlight the influence of the device structure on the \gls{em} emissions, two devices from the first and second generation of the Bosch \gls{sic} \gls{mosfet} portfolio are compared~\cite{karl_oberdieck_next-generation_2026}.
 The devices are matched in package, voltage rating, and current rating and, as in the previous comparison, in switching-loss energy.
 The specific design and process changes between the two generations are proprietary and are therefore not disclosed in this work.
-Rather than a root-cause analysis, the comparison thus demonstrates what the presented measurement methodology can reveal about device improvements and indicates the potential of device optimization for EM emission reduction.
-Section~\ref{sec:benchmark} extends the analysis beyond Bosch's own device history to a benchmark across different semiconductor manufacturers, spanning the wider SiC MOSFET market.
+Rather than a root-cause analysis, the comparison thus demonstrates what the presented measurement methodology can reveal about device improvements and indicates the potential of device optimization for \gls{em} emission reduction.
+Section~\ref{sec:benchmark} extends the analysis beyond Bosch's own device history to a benchmark across different semiconductor manufacturers, spanning the wider \gls{sic} \gls{mosfet} market.
 
 \begin{figure}[ht]
 	\centering
@@ -182,7 +182,7 @@ Section~\ref{sec:benchmark} extends the analysis beyond Bosch's own device histo
 		\subcaption{Time-domain current measurement results.}
 		\label{fig:MR_Gen_constE_Sweep_Current_TD}
 	\end{subfigure}
-	\caption{Time-domain results of the SiC-technology-generation sweep.}
+	\caption{Time-domain results of the \acrshort{sic}-technology-generation sweep.}
 	\label{fig:MR_Gen_constE_Sweep_TD}
 \end{figure}
 
@@ -195,7 +195,7 @@ The most visible difference therefore appears in the post-transient ringing, whe
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Gen_constE/MR_Gen_constE_FD.pdf}
-	\caption{Frequency-domain measurement results of the SiC-technology-generation sweep.}\label{fig:MR_Gen_constE_Sweep_FD}
+	\caption{Frequency-domain measurement results of the \acrshort{sic}-technology-generation sweep.}\label{fig:MR_Gen_constE_Sweep_FD}
 \end{figure}
 
 The corresponding frequency-domain spectra in \fref{fig:MR_Gen_constE_Sweep_FD} reveal a more substantial difference between the two generations than the time-domain waveforms.
@@ -209,19 +209,19 @@ Its frequency is approximately twice the main resonance frequency, which may ind
 In the commutation current, the second generation shows a similar improvement: the resonance peak decreases by roughly \SI{3}{dB}, from \SI{87}{dB\micro A} to \SI{84}{dB\micro A}, and the broadband content away from the resonance decreases by up to \SI{6}{dB}.
 This consistent improvement across both device voltages and the commutation current suggests that the underlying technology change benefits the switching transient broadly, rather than trading off one metric against another.
 
-This is quantified in \fref{fig:MR_Gen_constE_Emission}, where the average FOM and the resonance peak value of the device voltages are plotted for both generations.
-The average FOM improves slightly but consistently from the first to the second generation for all four transients, most notably for the passive-off transient, which decreases from approximately \SI{89.5}{dB\micro V} to \SI{85}{dB\micro V}, while the remaining three transients improve by roughly \SIrange{1}{2}{dB}.
+This is quantified in \fref{fig:MR_Gen_constE_Emission}, where the average \gls{fom} and the resonance peak value of the device voltages are plotted for both generations.
+The average \gls{fom} improves slightly but consistently from the first to the second generation for all four transients, most notably for the passive-off transient, which decreases from approximately \SI{89.5}{dB\micro V} to \SI{85}{dB\micro V}, while the remaining three transients improve by roughly \SIrange{1}{2}{dB}.
 The resonance peak value improves even more markedly for the active-off transient, from approximately \SI{106.5}{dB\micro V} to \SI{100}{dB\micro V}, whereas the passive-off resonance peak, the highest of all, decreases by only about \SI{1}{dB} from approximately \SI{115}{dB\micro V} to \SI{114}{dB\micro V}.
 The improvement of the passive-off transient is thus mainly a broadband effect and leaves the dominant narrowband resonance largely unchanged.
-Nevertheless, unlike for the active chip area above, the second generation improves both the average FOM and the resonance peak of the device voltages, without a trade-off between the two metrics.
+Nevertheless, unlike for the active chip area above, the second generation improves both the average \gls{fom} and the resonance peak of the device voltages, without a trade-off between the two metrics.
 
-Even without a root-cause analysis, the comparison demonstrates that a considerable improvement in EM emissions, up to approximately \SI{6.5}{dB} in the resonance peak of the active-off transient and \SI{4.5}{dB} in the average FOM of the passive-off transient, can be achieved purely through technology development, without any change to the application circuit.
-The presented measurement methodology thus provides device engineers with direct, quantitative feedback on the EM-emission impact of such technology changes, in addition to classical figures of merit such as on-resistance and switching losses.
+Even without a root-cause analysis, the comparison demonstrates that a considerable improvement in \gls{em} emissions, up to approximately \SI{6.5}{dB} in the resonance peak of the active-off transient and \SI{4.5}{dB} in the average \gls{fom} of the passive-off transient, can be achieved purely through technology development, without any change to the application circuit.
+The presented measurement methodology thus provides device engineers with direct, quantitative feedback on the \acrshort{em}-emission impact of such technology changes, in addition to classical \glspl{fom} such as on-resistance and switching losses.
 
 \begin{figure}[hbt]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Gen_constE/MR_Gen_constE_Emission.pdf}
-	\caption{SiC-technology-generation-dependent emission analysis.}
+	\caption{\acrshort{sic}-technology-generation-dependent emission analysis.}
 	\label{fig:MR_Gen_constE_Emission}
 \end{figure}
 
@@ -233,22 +233,22 @@ The presented measurement methodology thus provides device engineers with direct
 The final comparison addresses the semiconductor manufacturer as the last device-related parameter.
 Unlike the chip-area and technology-generation comparisons, which isolate the parameter of interest by matching a single switching-loss operating point, a comparison of manufacturers at one such point would conflate the parameter under study with each device's individual loss-emission trade-off.
 Instead, this comparison spans the entire trade-off curve of each device.
-For this purpose, four \SI{1200}{V} SiC MOSFETs in D2PAK packages from different manufacturers, matched in current rating to $\SI{60}{A}\pm\SI{5}{A}$, are operated at $\mi{V}{DC}~=~\SI{800}{V}$ and $\mi{I}{L}~=~\SI{60}{A}$ at room temperature.
+For this purpose, four \SI{1200}{V} \gls{sic} \glspl{mosfet} in D2PAK packages from different manufacturers, matched in current rating to $\SI{60}{A}\pm\SI{5}{A}$, are operated at $\mi{V}{DC}~=~\SI{800}{V}$ and $\mi{I}{L}~=~\SI{60}{A}$ at room temperature.
 To trace out the trade-off curve of each device, a gate-resistance sweep of $\mi{R}{G,ext} = [1, 5, 10, 20, 30, 50]~\si{\Omega}$ is performed, with an overvoltage limit of \SI{1200}{V} as the stopping criterion.
-For each operating point, the average FOM of the active and passive switch voltages is calculated together with the switching-loss energy \mi{E}{sw,tot}.
+For each operating point, the average \gls{fom} of the active and passive switch voltages is calculated together with the switching-loss energy \mi{E}{sw,tot}.
 
 \begin{figure}[ht]
 	\centering
 	\input{7_MeasurementResults/MR_MarketOverview.tex}
-	\caption{Comparative analysis of the EM emissions of SiC MOSFETs from different manufacturers.}
+	\caption{Comparative analysis of the \acrshort{em} emissions of \acrshort{sic} \acrshortpl{mosfet} from different manufacturers.}
 	\label{fig:MR_CompetitorAnalysis}
 \end{figure}
 
-The resulting comparison in \fref{fig:MR_CompetitorAnalysis} confirms the expected trend of increasing average FOM with decreasing switching-loss energy for all four devices.
-However, at a given switching-loss energy, the four devices do not trade off losses for EM emissions equally well.
+The resulting comparison in \fref{fig:MR_CompetitorAnalysis} confirms the expected trend of increasing average \gls{fom} with decreasing switching-loss energy for all four devices.
+However, at a given switching-loss energy, the four devices do not trade off losses for \gls{em} emissions equally well.
 At the lowest switching-loss energy of approximately \SI{0.7}{mJ}, the four devices emit within roughly \SI{2.5}{dB} of each other, whereas at the highest switching-loss energy of \SI{3.25}{mJ}, the spread widens to up to \SI{7}{dB}, driven primarily by one device whose loss-emission trade-off is markedly worse than that of the other three.
-This spread exceeds the change of approximately \SI{5}{dB} in the average FOM that the commutation-loop inductance can cause over its entire practical range from \SI{5}{nH} to \SI{100}{nH} at constant switching losses (Section~\ref{sec:MR_Summary}).
-The choice of semiconductor manufacturer can thus have a similar or even larger impact on EM emissions than the layout of the commutation loop.
-EM emissions should therefore be considered as an additional design dimension alongside the classical trade-off between switching and conduction losses, and the introduced measurement environment provides the means to benchmark competing semiconductor technologies on this basis.
+This spread exceeds the change of approximately \SI{5}{dB} in the average \gls{fom} that the commutation-loop inductance can cause over its entire practical range from \SI{5}{nH} to \SI{100}{nH} at constant switching losses (Section~\ref{sec:MR_Summary}).
+The choice of semiconductor manufacturer can thus have a similar or even larger impact on \gls{em} emissions than the layout of the commutation loop.
+\Gls{em} emissions should therefore be considered as an additional design dimension alongside the classical trade-off between switching and conduction losses, and the introduced measurement environment provides the means to benchmark competing semiconductor technologies on this basis.
 
 \FloatBarrier

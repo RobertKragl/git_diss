@@ -4,10 +4,15 @@
 \label{app:additional_measurements}
  
 \section{Comparison Constraint: Constant Overvoltage}
+This section presents the parameter sweeps of Section~\ref{sec:Results} at constant peak turn-off overvoltage.
+For each parameter setting, the gate resistance is adjusted to keep the overvoltage constant, so that the switching losses vary.
+The resulting changes in the average \gls{fom} are summarized in \tref{tab:SummaryMRStudies}.
+\subsection{Influence of Application Parameters}
+\subsubsection*{Negative Gate-Driver Bias}
+Figures~\ref{fig:MR_Vee_constOV_Sweep_Voltage_TD} to~\ref{fig:MR_Vee_constOV_Emission} show the results of the negative gate-driver-bias sweep from \SI{-10}{V} to \SI{-0.5}{V}.
+The average \gls{fom} changes by \SI{+0.8}{dB} for the active-off and by \SI{+2.2}{dB} for the passive-off transient.
 
-\subsection*{Negative Gate-Driver Bias}
-
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -27,14 +32,14 @@
 	\caption{Time-domain results of the negative gate-driver bias sweep.}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
-	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Vee_constOV/MR_Vee_constOV_FD.pdf}
+	\includegraphics[scale = 0.8]{figures/7_MeasurementResults/MR_Vee_constOV/MR_Vee_constOV_FD.png}
 	\caption{Frequency-domain measurement results of the negative gate-driver bias sweep.}\label{fig:MR_Vee_constOV_Sweep_FD}
 \end{figure}
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -54,11 +59,120 @@
 	\caption{Negative gate-driver-bias-dependent emission and loss analysis for constant overvoltage.}
 \end{figure}
 
+\FloatBarrier
+\subsubsection*{Temperature}
+Figures~\ref{fig:MR_T_constOV_Sweep_Voltage_TD} to~\ref{fig:MR_T_constOV_Emission} show the results of the temperature sweep from \SI{27}{\celsius} to \SI{110}{\celsius}.
+The average \gls{fom} changes by \SI{+0.2}{dB} for the active-off and by \SI{+1.1}{dB} for the passive-off transient.
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Voltage_TD.pdf}
+		\subcaption{Time-domain voltage measurement results.}
+		\label{fig:MR_T_constOV_Sweep_Voltage_TD}
+	\end{subfigure} 
+    
+	\vspace{0.5cm}	
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Current_TD.pdf}
+		\subcaption{Time-domain current measurement results.}
+		\label{fig:MR_T_constOV_Sweep_Current_TD}
+	\end{subfigure}
+	\caption{Time-domain results of the temperature sweep.}
+\end{figure}
+
+\begin{figure}[htb]
+	\centering
+	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_FD.pdf}
+	\caption{Frequency-domain measurement results of the temperature sweep.}\label{fig:MR_T_constOV_Sweep_FD}
+\end{figure}
+
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Losses.pdf}
+		\subcaption{Influence of temperature and switching losses on the EM emissions.}
+		\label{fig:MR_T_constOV_EmissionOverLosses}
+	\end{subfigure} 
+
+	\vspace{0.5cm}
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Emission.pdf}
+		\subcaption{EM emissions separated for turn-on and turn-off.}
+		\label{fig:MR_T_constOV_Emission}
+	\end{subfigure}
+	\caption{Temperature-dependent emission and loss analysis for constant overvoltage.}
+\end{figure}
+
 
 \FloatBarrier
-\subsection*{Active Chip Area}
+\subsubsection*{Commutation-Loop Inductance}
+Figures~\ref{fig:MR_L_constOV_Sweep_Voltage_TD} to~\ref{fig:MR_L_constOV_Emission} show the results of the commutation-loop-inductance sweep with \SI{24}{nH}, \SI{42}{nH}, and \SI{73}{nH}.
+The average \gls{fom} changes by \SI{-20.1}{dB} for the active-off and by \SI{-5.9}{dB} for the passive-off transient.
 
-\begin{figure}[ht]
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Voltage_TD.pdf}
+		\subcaption{Time-domain voltage measurement results.}
+		\label{fig:MR_L_constOV_Sweep_Voltage_TD}
+	\end{subfigure} 
+    
+	\vspace{0.5cm}	
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Current_TD.pdf}
+		\subcaption{Time-domain current measurement results.}
+		\label{fig:MR_L_constOV_Sweep_Current_TD}
+	\end{subfigure}
+	\caption{Time-domain results of the commutation-loop-inductance sweep.}
+\end{figure}
+
+\begin{figure}[htb]
+	\centering
+	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_FD.pdf}
+	\caption{Frequency-domain measurement results of the commutation-loop-inductance sweep.}\label{fig:MR_L_constOV_Sweep_FD}
+\end{figure}
+
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Losses.pdf}
+		\subcaption{Influence of commutation-loop inductance and switching losses on the EM emissions.}
+		\label{fig:MR_L_constOV_EmissionOverLosses}
+	\end{subfigure} 
+
+	\vspace{0.5cm}
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Emission.pdf}
+		\subcaption{EM emissions separated for turn-on and turn-off.}
+		\label{fig:MR_L_constOV_Emission}
+	\end{subfigure}
+	\caption{Commutation-loop-inductance-dependent emission and loss analysis for constant overvoltage.}
+\end{figure}
+
+
+\subsection{Influence of Device Parameters}
+\FloatBarrier
+\subsubsection*{Active Chip Area}
+Figures~\ref{fig:MR_A_constOV_Sweep_Voltage_TD} to~\ref{fig:MR_A_constOV_Emission} show the results for devices with active chip areas of \SI{5}{mm^2}, \SI{8}{mm^2}, and \SI{11}{mm^2}.
+The average \gls{fom} changes by \SI{-5.5}{dB} for the active-off and by \SI{-2.3}{dB} for the passive-off transient.
+
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -78,14 +192,14 @@
 	\caption{Time-domain results of the active-chip-area sweep.}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_A_constOV/MR_A_constOV_FD.pdf}
 	\caption{Frequency-domain measurement results of the active-chip-area sweep.}\label{fig:MR_A_constOV_Sweep_FD}
 \end{figure}
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -107,10 +221,12 @@
 
 
 \FloatBarrier
-\subsection*{SiC Technology Generation}
+\subsubsection*{SiC Technology Generation}
+Figures~\ref{fig:MR_Gen_constOV_Sweep_Voltage_TD} to~\ref{fig:MR_Gen_constOV_Emission} compare the first and second \gls{sic} technology generation.
+The average \gls{fom} changes by \SI{-3.5}{dB} for the active-off and by \SI{-2.9}{dB} for the passive-off transient.
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -130,14 +246,14 @@
 	\caption{Time-domain results of the SiC-technology-generation sweep.}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Gen_constOV/MR_Gen_constOV_FD.pdf}
 	\caption{Frequency-domain measurement results of the SiC-technology-generation sweep.}\label{fig:MR_Gen_constOV_Sweep_FD}
 \end{figure}
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -159,115 +275,22 @@
 
 
 \FloatBarrier
-\subsection*{Junction Temperature}
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Voltage_TD.pdf}
-		\subcaption{Time-domain voltage measurement results.}
-		\label{fig:MR_T_constOV_Sweep_Voltage_TD}
-	\end{subfigure} 
-    
-	\vspace{0.5cm}	
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Current_TD.pdf}
-		\subcaption{Time-domain current measurement results.}
-		\label{fig:MR_T_constOV_Sweep_Current_TD}
-	\end{subfigure}
-	\caption{Time-domain results of the case-temperature sweep.}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_FD.pdf}
-	\caption{Frequency-domain measurement results of the case-temperature sweep.}\label{fig:MR_T_constOV_Sweep_FD}
-\end{figure}
-
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Losses.pdf}
-		\subcaption{Influence of junction temperature and switching losses on the EM emissions.}
-		\label{fig:MR_T_constOV_EmissionOverLosses}
-	\end{subfigure} 
-
-	\vspace{0.5cm}
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constOV/MR_T_constOV_Emission.pdf}
-		\subcaption{EM emissions separated for turn-on and turn-off.}
-		\label{fig:MR_T_constOV_Emission}
-	\end{subfigure}
-	\caption{Temperature-dependent emission and loss analysis for constant overvoltage.}
-\end{figure}
-
-
-\FloatBarrier
-\subsection*{Commutation-Loop Inductance}
-
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Voltage_TD.pdf}
-		\subcaption{Time-domain voltage measurement results.}
-		\label{fig:MR_L_constOV_Sweep_Voltage_TD}
-	\end{subfigure} 
-    
-	\vspace{0.5cm}	
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Current_TD.pdf}
-		\subcaption{Time-domain current measurement results.}
-		\label{fig:MR_L_constOV_Sweep_Current_TD}
-	\end{subfigure}
-	\caption{Time-domain results of the commutation-loop-inductance sweep.}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_FD.pdf}
-	\caption{Frequency-domain measurement results of the commutation-loop-inductance sweep.}\label{fig:MR_L_constOV_Sweep_FD}
-\end{figure}
-
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Losses.pdf}
-		\subcaption{Influence of commutation-loop inductance and switching losses on the EM emissions.}
-		\label{fig:MR_L_constOV_EmissionOverLosses}
-	\end{subfigure} 
-
-	\vspace{0.5cm}
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constOV/MR_L_constOV_Emission.pdf}
-		\subcaption{EM emissions separated for turn-on and turn-off.}
-		\label{fig:MR_L_constOV_Emission}
-	\end{subfigure}
-	\caption{Commutation-loop-inductance-dependent emission and loss analysis for constant overvoltage.}
-\end{figure}
 
 
  
 \FloatBarrier
 \section{Comparison Constraint: Constant Gate Resistance}
+This section presents the same parameter sweeps at constant external gate resistance.
+Both the switching losses and the overvoltage therefore vary with the investigated parameter.
+The resulting changes in the average \gls{fom} are summarized in \tref{tab:SummaryMRStudies}.
 
-\subsection*{Negative Gate-Driver Bias}
+\subsection{Influence of Application Parameters}
 
-\begin{figure}[ht]
+\subsubsection*{Negative Gate-Driver Bias}
+Figures~\ref{fig:MR_Vee_constRg_Sweep_Voltage_TD} to~\ref{fig:MR_Vee_constRg_Emission} show the results of the negative gate-driver-bias sweep from \SI{-10}{V} to \SI{-0.5}{V}.
+The average \gls{fom} changes by \SI{-6.4}{dB} for the active-off and by \SI{-4.5}{dB} for the passive-off transient.
+
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -287,14 +310,14 @@
 	\caption{Time-domain results of the negative gate-driver bias sweep.}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Vee_constRg/MR_Vee_constRg_FD.pdf}
 	\caption{Frequency-domain measurement results of the negative gate-driver bias sweep.}\label{fig:MR_Vee_constR_Sweep_FD}
 \end{figure}
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -314,11 +337,121 @@
 	\caption{Negative gate-driver-bias-dependent emission and loss analysis for constant gate resistance.}
 \end{figure}
 
+\subsubsection*{Temperature}
+Figures~\ref{fig:MR_T_constR_Sweep_Voltage_TD} to~\ref{fig:MR_T_constR_Emission} show the results of the temperature sweep from \SI{27}{\celsius} to \SI{110}{\celsius}.
+The average \gls{fom} changes by \SI{+0.4}{dB} for the active-off and by \SI{+5.3}{dB} for the passive-off transient.
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Voltage_TD.pdf}
+		\subcaption{Time-domain voltage measurement results.}
+		\label{fig:MR_T_constR_Sweep_Voltage_TD}
+	\end{subfigure} 
+    
+	\vspace{0.5cm}	
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Current_TD.pdf}
+		\subcaption{Time-domain current measurement results.}
+		\label{fig:MR_T_constR_Sweep_Current_TD}
+	\end{subfigure}
+	\caption{Time-domain results of the temperature sweep.}
+\end{figure}
+
+\begin{figure}[htb]
+	\centering
+	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_FD.pdf}
+	\caption{Frequency-domain measurement results of the temperature sweep.}\label{fig:MR_T_constR_Sweep_FD}
+\end{figure}
+
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Losses.pdf}
+		\subcaption{Influence of temperature and switching losses on the EM emissions.}
+		\label{fig:MR_T_constR_EmissionOverLosses}
+	\end{subfigure} 
+
+	\vspace{0.5cm}
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Emission.pdf}
+		\subcaption{EM emissions separated for turn-on and turn-off.}
+		\label{fig:MR_T_constR_Emission}
+	\end{subfigure}
+	\caption{Temperature-dependent emission and loss analysis for constant gate resistance.}
+\end{figure}
+
 
 \FloatBarrier
-\subsection*{Active Chip Area}
+\subsubsection*{Commutation-Loop Inductance}
+Figures~\ref{fig:MR_L_constR_Sweep_Voltage_TD} to~\ref{fig:MR_L_constR_Emission} show the results of the commutation-loop-inductance sweep with \SI{24}{nH}, \SI{42}{nH}, and \SI{73}{nH}.
+The average \gls{fom} changes by \SI{+4.4}{dB} for the active-off and by \SI{+0.5}{dB} for the passive-off transient.
 
-\begin{figure}[ht]
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Voltage_TD.pdf}
+		\subcaption{Time-domain voltage measurement results.}
+		\label{fig:MR_L_constR_Sweep_Voltage_TD}
+	\end{subfigure} 
+    
+	\vspace{0.5cm}	
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Current_TD.pdf}
+		\subcaption{Time-domain current measurement results.}
+		\label{fig:MR_L_constR_Sweep_Current_TD}
+	\end{subfigure}
+	\caption{Time-domain results of the commutation-loop-inductance sweep.}
+\end{figure}
+
+\begin{figure}[htb]
+	\centering
+	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_FD.pdf}
+	\caption{Frequency-domain measurement results of the commutation-loop-inductance sweep.}\label{fig:MR_L_constR_Sweep_FD}
+\end{figure}
+
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Losses.pdf}
+		\subcaption{Influence of commutation-loop inductance and switching losses on the EM emissions.}
+		\label{fig:MR_L_constR_EmissionOverLosses}
+	\end{subfigure} 
+
+	\vspace{0.5cm}
+	
+    \begin{subfigure}[t]{\textwidth}
+		\centering
+		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Emission.pdf}
+		\subcaption{EM emissions separated for turn-on and turn-off.}
+		\label{fig:MR_L_constR_Emission}
+	\end{subfigure}
+	\caption{Commutation-loop-inductance-dependent emission and loss analysis for constant gate resistance.}
+\end{figure}
+
+
+
+\FloatBarrier
+\subsection{Influence of Device Parameters}
+
+\subsubsection*{Active Chip Area}
+Figures~\ref{fig:MR_A_constR_Sweep_Voltage_TD} to~\ref{fig:MR_A_constR_Emission} show the results for devices with active chip areas of \SI{5}{mm^2}, \SI{8}{mm^2}, and \SI{11}{mm^2}.
+The average \gls{fom} changes by \SI{-5.5}{dB} for the active-off and by \SI{-3.5}{dB} for the passive-off transient.
+
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -338,14 +471,14 @@
 	\caption{Time-domain results of the active-chip-area sweep.}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_A_constR/MR_A_constR_FD.pdf}
 	\caption{Frequency-domain measurement results of the active-chip-area sweep.}\label{fig:MR_A_constR_Sweep_FD}
 \end{figure}
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -367,10 +500,12 @@
 
 
 \FloatBarrier
-\subsection*{SiC Technology Generation}
+\subsubsection*{SiC Technology Generation}
+Figures~\ref{fig:MR_Gen_constR_Sweep_Voltage_TD} to~\ref{fig:MR_Gen_constR_Emission} compare the first and second \gls{sic} technology generation.
+The average \gls{fom} changes by \SI{+3}{dB} for the active-off and by \SI{-4.5}{dB} for the passive-off transient.
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -390,14 +525,14 @@
 	\caption{Time-domain results of the SiC-technology-generation sweep.}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_Gen_constR/MR_Gen_constR_FD.pdf}
 	\caption{Frequency-domain measurement results of the SiC-technology-generation sweep.}\label{fig:MR_Gen_constR_Sweep_FD}
 \end{figure}
 
 
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
 	\begin{subfigure}[t]{\textwidth}
 		\centering
@@ -419,104 +554,3 @@
 
 
 \FloatBarrier
-\subsection*{Junction Temperature}
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Voltage_TD.pdf}
-		\subcaption{Time-domain voltage measurement results.}
-		\label{fig:MR_T_constR_Sweep_Voltage_TD}
-	\end{subfigure} 
-    
-	\vspace{0.5cm}	
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Current_TD.pdf}
-		\subcaption{Time-domain current measurement results.}
-		\label{fig:MR_T_constR_Sweep_Current_TD}
-	\end{subfigure}
-	\caption{Time-domain results of the case-temperature sweep.}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_FD.pdf}
-	\caption{Frequency-domain measurement results of the case-temperature sweep.}\label{fig:MR_T_constR_Sweep_FD}
-\end{figure}
-
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Losses.pdf}
-		\subcaption{Influence of junction temperature and switching losses on the EM emissions.}
-		\label{fig:MR_T_constR_EmissionOverLosses}
-	\end{subfigure} 
-
-	\vspace{0.5cm}
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_T_constR/MR_T_constR_Emission.pdf}
-		\subcaption{EM emissions separated for turn-on and turn-off.}
-		\label{fig:MR_T_constR_Emission}
-	\end{subfigure}
-	\caption{Temperature-dependent emission and loss analysis for constant gate resistance.}
-\end{figure}
-
-
-\FloatBarrier
-\subsection*{Commutation-Loop Inductance}
-
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Voltage_TD.pdf}
-		\subcaption{Time-domain voltage measurement results.}
-		\label{fig:MR_L_constR_Sweep_Voltage_TD}
-	\end{subfigure} 
-    
-	\vspace{0.5cm}	
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Current_TD.pdf}
-		\subcaption{Time-domain current measurement results.}
-		\label{fig:MR_L_constR_Sweep_Current_TD}
-	\end{subfigure}
-	\caption{Time-domain results of the commutation-loop-inductance sweep.}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_FD.pdf}
-	\caption{Frequency-domain measurement results of the commutation-loop-inductance sweep.}\label{fig:MR_L_constR_Sweep_FD}
-\end{figure}
-
-
-\begin{figure}[ht]
-	\centering
-	\begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Losses.pdf}
-		\subcaption{Influence of commutation-loop inductance and switching losses on the EM emissions.}
-		\label{fig:MR_L_constR_EmissionOverLosses}
-	\end{subfigure} 
-
-	\vspace{0.5cm}
-	
-    \begin{subfigure}[t]{\textwidth}
-		\centering
-		\includegraphics[scale = 1]{figures/7_MeasurementResults/MR_L_constR/MR_L_constR_Emission.pdf}
-		\subcaption{EM emissions separated for turn-on and turn-off.}
-		\label{fig:MR_L_constR_Emission}
-	\end{subfigure}
-	\caption{Commutation-loop-inductance-dependent emission and loss analysis for constant gate resistance.}
-\end{figure}
-

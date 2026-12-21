@@ -28,7 +28,7 @@ Finally, noise characterization describes the probe's frequency-dependent noise 
 \subsubsection*{Small-Signal Verification}
 Small-signal verification checks whether both probe channels meet their frequency-response targets.
 Both channels are characterized with a \gls{vna} to assess their bandwidth and the flatness of the low-pass response.
-The target bandwidths exceed \SI{120}{MHz} for the low-pass channel and \SI{500}{MHz} for the high-pass channel.
+The target bandwidths exceed \SI{120}{MHz} for the low-pass channel and \SI{400}{MHz} for the high-pass channel.
 For the low-pass channel, the target covers the range in which conventional switching measurements of \gls{sic} \glspl{mosfet} typically remain above the noise floor.
 In a differential probe, these characteristics must be established for both input paths.
 
@@ -79,7 +79,7 @@ As shown in \fref{fig:VNA_HP}, the magnitude slope is approximately \SI{+40}{dB/
 Above this range, the response of the unity-gain stage begins to roll off (see \fref{fig:VNA_rawUG}).
 Within the rising region, the input-path gain deviation remains below \SI{0.8}{dB}.
 As the paths approach their respective roll-off frequencies, the deviation increases to \SI{2.8}{dB} at \SI{490}{MHz}.
-This growing mismatch limits common-mode rejection near the \SI{500}{MHz} target~\cite{stimac_analysis_2023}.
+This growing mismatch limits common-mode rejection near the \SI{400}{MHz} target~\cite{stimac_analysis_2023}.
 
 \begin{figure}[ht]
 	\centering
@@ -176,11 +176,11 @@ The independent reference verifies this capability within \SIrange{180}{340}{MHz
 The band-pass test therefore provides the primary experimental verification of the high-pass channel and establishes confidence in the accuracy of its measurement results within the verified frequency band.
 
 Independent large-signal verification is limited to \SI{340}{MHz} by the available reference filter.
-No suitable commercial band-pass filter extending the reference measurement through the \SIrange{340}{500}{MHz} region was available for this setup.
+No suitable commercial band-pass filter extending the reference measurement through the \SIrange{340}{400}{MHz} region was available for this setup.
 Above \SI{340}{MHz}, the measured spectrum forms a plateau rather than the expected continuous roll-off.
 This feature indicates a possible measurement artifact.
 The \SI{1.3}{dB} maximum deviation therefore cannot be assumed above the independently verified band.
-Although results are presented up to \SI{500}{MHz} in the remainder of this work, values above \SI{340}{MHz} must be interpreted as comparative rather than independently verified absolute values.
+Although results are presented up to \SI{400}{MHz} in the remainder of this work, values above \SI{340}{MHz} must be interpreted as comparative rather than independently verified absolute values.
 
 The pulse-generator measurements thus confirm adequate large-signal behavior of both channels within defined limits.
 For the low-pass channel, the initial edge is resolved, but settling takes approximately \SI{20}{ns}; transients on shorter timescales may therefore not be captured accurately.
@@ -318,69 +318,10 @@ Offset, gain, and timing mismatch between the \glspl{adc} introduce periodic err
 The observed peaks at \SI{196}{MHz} and its harmonics correspond to the oscilloscope's \gls{adc} interleaving frequency~\cite{tektronix_mso_2026}.
 These instrument-generated peaks must therefore be distinguished from device-related spectral features rather than treated as broadband probe noise.
 
-An analytical noise model explains the rise in broadband probe noise by examining the second high-pass amplification stage of \mti{OP}{HP2} (see \fref{fig:EME_ESB_HP}).
-This stage illustrates the combined effect of locally generated noise and further amplification of noise already shaped by the preceding stages' high-pass response.
-The final stage of \mti{OP}{HP3}, in contrast, provides no high-pass gain and adds only an approximately frequency-independent noise contribution.
-
-\fref{fig:ESB_OP_noiseSources} shows the equivalent circuit used to calculate the second stage's output noise.
-It includes resistor thermal noise \mi{v}{n,Rx}, operational-amplifier input voltage noise \mi{v}{n,OP} and current noise \mi{i}{n,OP}, and noise arriving from the preceding stage \mi{v}{n,in}.
-Here, \mi{Z}{G} represents series resistor-capacitor networks, with each resistor contributing Johnson-Nyquist thermal noise.
-Capacitors are treated as ideal, so noise associated with their \gls{esr} is neglected.
-
-\begin{figure}[hbt]
-	\centering
-	\import{./figures/4_VoltageProbe/}{Diss_Highpass_EME_NoiseSources_ESB.pdf_tex}
-	\caption{Equivalent circuit diagram of the noise sources for the second high-pass amplification stage.}\label{fig:ESB_OP_noiseSources}
-\end{figure}
-
-The output-noise calculation weights each source by its transfer function and combines the uncorrelated contributions in quadrature~\cite{carter_op_2009}.
-For a resistor, the \gls{rms} thermal noise over the bandwidth $\Delta f$ is~\cite{johnson_thermal_1928,nyquist_thermal_1928}
-\begin{equation}
-	\mi{V}{n,th} = \sqrt{4\mi{k}{B}TR\Delta f}.
-\end{equation}
-The frequency-dependent \gls{ng} of the high-pass stage is~\cite{carter_op_2009}
-\begin{equation}
-	 NG = 1 + \frac{\mi{R}{f}}{\mi{Z}{g}}.
-\end{equation}
-Using the corresponding transfer functions for the remaining sources gives the total output noise:
-
-\begingroup
-% \small
-\begin{equation}
-	\mi{v}{n,out} = \sqrt{
-		\vphantom{\left(\frac{\mi{R}{f}}{\mi{Z}{g}}\right)^2}
-		\smash[b]{\underbrace{(\mi{v}{n,in} \mi{G}{HP2})^2}_{\substack{\text{Input}\\\text{noise}}}}
-		+ \smash[b]{\underbrace{(\mi{v}{n} NG)^2}_{\substack{\text{OP voltage}\\\text{noise}}}}
-		+ \smash[b]{\underbrace{2(\mi{i}{n} \mi{R}{f})^2}_{\substack{\text{OP current}\\\text{noise}}}}
-		+ \smash[b]{\underbrace{8\mi{k}{B}T\mi{R}{f}\Delta f}_{\substack{\mi{R}{f}\\\text{thermal noise}}}}
-		+ \smash[b]{\underbrace{8\mi{k}{B}T\mi{R}{g}\Delta f \left(\frac{\mi{R}{f}}{\mi{Z}{g}}\right)^2}_{\substack{\mi{R}{g}\\\text{thermal noise}}}}
-	}\vphantom{\underbrace{\left(\frac{\mi{R}{f}}{\mi{Z}{g}}\right)^2}_{\substack{\mi{R}{g}\\\text{thermal noise}}}}.
-\end{equation}
-\endgroup
-
-\fref{fig:Diss_Voltage_NoiseCalc} compares the individual contributions at the stage output, calculated using datasheet values.
-Its upper panel also shows the input and output signal spectra together with the stage gain \mi{G}{HP2}.
-An idealized trapezoidal waveform is used at the voltage-divider input for the signal calculation.
-
-Operational-amplifier noise dominates the locally generated noise, as shown by the calculated contributions in the lower panel.
-Thermal noise from \mi{R}{f} and \mi{R}{g} is combined in quadrature as \mi{V}{n,out,Rg+Rf}.
-For the selected resistance values of a few hundred \si{\ohm}, the combined thermal contribution remains below both operational-amplifier noise contributions throughout the evaluated frequency range.
-Input current noise dominates the locally generated noise at low frequencies.
-Above \SI{80}{MHz}, input voltage noise becomes the larger local contribution because it is amplified by the frequency-dependent \gls{ng}.
-However, the total output noise also includes noise arriving from the preceding stage.
-
-At frequencies above \SI{55}{MHz}, amplification of noise from the preceding stage dominates the total output noise \mi{V}{n,out}.
-Noise arriving at the second stage has already been shaped by the preceding stage's high-pass response.
-Further amplification follows the signal gain \mi{G}{HP2}, rather than the \gls{ng}.
-Near \SI{80}{MHz}, the additional high-pass amplification changes its frequency dependence from first- to second-order high-pass behavior.
+The rise in broadband probe noise with frequency follows from the cascaded high-pass architecture.
+An analytical noise model of the second high-pass stage, derived in Appendix~\ref{app:DAVP_noise}, shows that operational-amplifier voltage and current noise dominate the locally generated noise, whereas the thermal noise of the gain-setting resistors remains negligible.
+Above approximately \SI{55}{MHz}, however, the total output noise is dominated by noise from the preceding stage, which has already been shaped by its high-pass response and is amplified further with the signal gain.
 Cascaded amplification therefore explains the rise in intrinsic probe noise with frequency.
-
-
-\begin{figure}[hbt]
-	\centering
-	\includegraphics[scale=1]{figures/4_VoltageProbe/Diss_Voltage_Calc_Noise.pdf}
-	\caption{Calculation of the noise sources for the second high-pass amplification stage.}\label{fig:Diss_Voltage_NoiseCalc}
-\end{figure}
 
 Despite rising probe noise, the high-pass channel still improves \gls{adc} utilization.
 Suppressing the dominant DC and low-frequency voltage components allows a smaller oscilloscope vertical resolution, reducing the quantization-noise contribution.

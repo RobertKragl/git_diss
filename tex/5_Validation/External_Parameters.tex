@@ -1,6 +1,6 @@
 %!TeX root = main.tex
 %!encoding = UTF-8 Unicode
-\subsection{Influence of External Parameters}
+\subsection{Influence of Application Parameters}
 \label{sec:MR_External}
 
 This subsection investigates the effects of gate resistance, negative gate-driver bias, temperature, and commutation-loop inductance on intrinsic \gls{em} emissions.
@@ -87,7 +87,7 @@ All four events show a similar dependence on gate resistance, although their emi
 
 An approximately linear fit gives a sensitivity of \SI{-0.5}{dB/\Omega} for the average \gls{fom} over the measured range.
 Because the active-switch \gls{fom} at \SI{50}{\Omega} is biased upward by the noise floor, this value represents a lower bound for the magnitude of the actual sensitivity.
-As the summary in Section~\ref{sec:MR_Summary} confirms, gate resistance is the most effective of the four external parameters for reducing emissions, but the improvement comes at the cost of higher switching losses.
+As the summary in Section~\ref{sec:MR_Summary} confirms, gate resistance is the most effective of the four application parameters for reducing emissions, but the improvement comes at the cost of higher switching losses.
 The following sweeps examine how negative bias, temperature, and loop inductance affect the spectrum at fixed switching losses.
 
 \FloatBarrier
@@ -179,7 +179,7 @@ Contributions from the other temperature-dependent device properties cannot be r
 		\subcaption{Time-domain current measurement results.}
 		\label{fig:MR_T_constE_Sweep_Current_TD}
 	\end{subfigure}
-	\caption{Time-domain results of the case-temperature sweep.}
+	\caption{Time-domain results of the temperature sweep.}
 	\label{fig:MR_T_constE_Sweep_TD}
 \end{figure}
 
@@ -198,7 +198,7 @@ These observations are consistent with more bipolar charge being stored in the f
 \begin{figure}[ht]
 	\centering
 	\includegraphics[scale = 0.95]{figures/7_MeasurementResults/MR_T_constE/MR_T_constE_FD.pdf}
-	\caption{Frequency-domain measurement results of case-temperature sweep.}\label{fig:MR_T_constE_Sweep_FD}
+	\caption{Frequency-domain measurement results of the temperature sweep.}\label{fig:MR_T_constE_Sweep_FD}
 \end{figure}
 
 The corresponding spectra in \fref{fig:MR_T_constE_Sweep_FD} separate the active- and passive-device voltages from the commutation current.
@@ -216,13 +216,13 @@ Together with the larger reverse-recovery current peak, these changes indicate s
 	\label{fig:MR_T_constE_Emission}
 \end{figure}
 
-The event-resolved \gls{fom} in \fref{fig:MR_T_constE_Emission} quantifies the changes in the spectral average and resonance peak over the case-temperature sweep.
+The event-resolved \gls{fom} in \fref{fig:MR_T_constE_Emission} quantifies the changes in the spectral average and resonance peak over the temperature sweep.
 Active-off and passive-on show little change in the average \gls{fom}, consistent with their nearly overlapping time-domain waveforms.
 Passive-off shows the strongest response of the four events: between \SI{27}{\celsius} and \SI{110}{\celsius}, its average \gls{fom} increases by approximately \SI{6}{dB} and its resonance peak by approximately \SI{5}{dB}.
 Active-on follows the same trend, consistent with the influence of the complementary device's reverse-recovery current on the turn-on transient.
 The active-off resonance peak, by contrast, decreases slightly with increasing temperature.
 
-Within the measured case-temperature range, the largest emission increase thus occurs during passive-off, where reverse recovery excites the commutation-loop resonance.
+Within the measured temperature range, the largest emission increase thus occurs during passive-off, where reverse recovery excites the commutation-loop resonance.
 Because passive-off already dominates the emissions at room temperature in these measurements, its temperature dependence matters for converter design.
 The emission budget should therefore account for the increase observed at elevated temperatures.
 

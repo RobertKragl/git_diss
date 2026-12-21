@@ -8,8 +8,8 @@ These limitations are particularly significant for small, high-frequency signal 
 For conventional switching metrics, such as overvoltage, $\sddt{v}_\text{max}$, and switching energy, their influence is typically negligible under the measurement conditions considered.
 
 \fref{fig:QuantNoise} illustrates these limitations in the time and frequency domains by comparing a simulated voltage transient with its quantized counterpart contaminated by thermal noise.
-The spectral plot focuses on \SIrange{10}{500}{MHz}, where switching transients are particularly relevant to the \gls{em} emission behavior of power semiconductor devices.
-\Gls{em} emissions from inverters remain relevant above this range; however, practical experience from measurements in the \gls{emc} chamber indicates that emissions above approximately \SI{500}{MHz} are often dominated by digital clocking in microcontrollers or \glspl{fpga} rather than by power semiconductor switching.
+The spectral plot focuses on \SIrange{10}{400}{MHz}, where switching transients are particularly relevant to the \gls{em} emission behavior of power semiconductor devices.
+\Gls{em} emissions from inverters remain relevant above this range; however, practical experience from measurements in the \gls{emc} chamber indicates that emissions above approximately \SI{400}{MHz} are often dominated by digital clocking in microcontrollers or \glspl{fpga} rather than by power semiconductor switching.
 This frequency therefore serves as an empirical guideline for the scope of the present analysis, not as a strict boundary between emission sources.
 
 
@@ -34,7 +34,7 @@ A higher probe attenuation reduces the signal reaching the oscilloscope, making 
 
 For both instruments, the analogue bandwidth determines the integrated noise level.
 Reducing this bandwidth lowers the \gls{rms} noise, but also suppresses high-frequency signal components.
-Since the present analysis requires accurate measurement of signal components up to \SI{500}{MHz}, bandwidth reduction cannot be used to lower the noise floor at the expense of the required frequency response.
+Since the present analysis requires accurate measurement of signal components up to \SI{400}{MHz}, bandwidth reduction cannot be used to lower the noise floor at the expense of the required frequency response.
 The noise specifications must therefore be evaluated for the selected vertical range and probe attenuation, with sufficient analogue bandwidth to preserve these components.
 
 The following calculation uses the noise values specified in the instrument datasheets: \SI{1.61}{mV} for the oscilloscope at \SI{100}{mV/div} and \SI{500}{MHz} bandwidth~\cite{tektronix_mso_2026} and \SI{55}{mV} for the differential probe at an attenuation ratio of \mti{a}{probe}~=~250~\cite{pmk_gmbh_bumblebee_2017}.
@@ -153,8 +153,7 @@ The following simulation illustrates the resulting limitations for a conventiona
 	\end{subfigure}\par
 	\vspace{1cm}\par
 	\begin{subfigure}{\textwidth}
-		\hspace{-0.7cm}
-		\includegraphics[scale = 1]{figures/3_Methods/Measurement_Limitation/DPT_FD_new.png}
+		\makebox[\textwidth][l]{\hspace{-0.7cm}\includegraphics[scale = 1]{figures/3_Methods/Measurement_Limitation/DPT_FD_new.png}}
 		\caption{\acrshort{fft} of the simulated signal with and without thermal and quantization noise, shown for a single pulse (SP) and a pulse chain (PC). Calculated noise floors are added in dashed lines.}
 	\end{subfigure}
 	\caption{Noise-induced measurement limitations for switching transients in the time and frequency domains.}\label{fig:QuantNoise}

@@ -32,7 +32,7 @@ Semiconductor fabrication and packaging offer numerous degrees of freedom for th
 These parameters are traditionally optimized to minimize conduction and switching losses.
 However, every parameter that alters the switching behavior of the device also affects its \gls{em} emissions (see Chapter~\ref{ch:Fundamentals}).
 For example, the cell geometry determines the slope of the gate-drain capacitance, which in turn sets the voltage slope during switching \cite{fritz_toward_2020}.
-Device-level parameters that reduce \gls{em} emissions without increasing losses would therefore offer an alternative to the late-stage gate-resistance remedy.
+Device parameters that reduce \gls{em} emissions without increasing losses would therefore offer an alternative to the late-stage gate-resistance remedy.
 
 Exploiting this opportunity requires the intrinsic \gls{em} emissions of individual devices to be characterized at the component level in a simple test environment.
 Initial approaches have been proposed \cite{oswald_high-bandwidth_2011, juelich_fast_2024}, but none of them yet provides a comprehensive characterization of device-level \gls{em} emissions.
@@ -47,20 +47,16 @@ The methodology is, in principle, transferable to other semiconductor technologi
 However, the experimental validation in this work focuses on discrete \gls{sic} \glspl{mosfet}.
 
 \subsection*{Research Objectives}
-
-The preceding considerations lead to the central objective of this thesis: to establish a measurement methodology to characterize the intrinsic high-frequency \gls{em} emissions of power semiconductor devices. 
-
-To achieve this overall objective, the thesis pursues the following research objectives:
+The preceding considerations lead to the central objective of this thesis: to establish a measurement methodology that characterizes the intrinsic high-frequency \gls{em} emissions of power semiconductor devices.
+Building on the relationship between switching behavior and \gls{em} emissions (Chapter~\ref{ch:Fundamentals}), this objective is pursued along three pillars:
 \begin{enumerate}
-	\item To establish the relationship between semiconductor switching behavior and \gls{em} emissions, with particular consideration of the frequency range in which idealized switching-waveform models are no longer sufficient.
-	\item To develop a measurement methodology that characterizes the high-frequency signal components directly at the power terminals of the switching devices with sufficient bandwidth and \gls{snr}.
-	\item To measure the three relevant, intrinsic noise sources of a switching cell separately, namely the high-side voltage, low-side voltage, and commutation current, so that their individual contributions to the overall emission behavior can be analyzed.
-	\item To develop and apply signal-processing methods that reduce the measurement noise floor, separate relevant switching events, and extend the usable analysis range.
-	\item To integrate the sensors and processing methods into a measurement platform that permits a cross-check between intrinsic-emission measurements and conventional system-level \gls{emc} measurements, such as \gls{lisn} measurements.
-	\item To demonstrate how the resulting event-resolved measurements can support the identification of device or process parameters that influence \gls{em} emissions.
+    \item \textbf{Instrumentation:} to develop sensors that measure the three intrinsic noise sources of a switching cell (high-side voltage, low-side voltage, and commutation current) directly at the device terminals with sufficient bandwidth and \gls{snr} beyond the device resonance frequency, and to integrate them into a measurement platform with a system-level \gls{lisn} reference.
+    \item \textbf{Analysis framework:} to establish a signal-processing framework that lowers the effective noise floor and resolves the contributions of individual switching events, enabling a detailed analysis of how switching behavior influences \gls{em} emissions.
+    \item \textbf{Application:} to apply the methodology to \gls{sic} \glspl{mosfet} and quantify the influence of application and device parameters on their \gls{em} emissions, establishing these emissions as a semiconductor design metric.
 \end{enumerate}
 
-The final objective is not to replace conventional \gls{emc} compliance testing, but to complement it with a component-level characterization method that can be applied earlier in the development process. 
+
+The proposed methodology is not intended to replace conventional \gls{emc} compliance testing, but to complement it with a component-level characterization method that can be applied earlier in the development process. 
 This enables semiconductor, component, and converter engineers to assess \acrshort{emc}-relevant behavior before the complete system design has been finalized.
 
 
@@ -82,7 +78,7 @@ For each sensor, the chapter derives the electrical requirements, describes the 
 Chapter~\ref{ch:Validation} validates the resulting measurement environment on real switching events, demonstrating the impact of the individual noise-reduction steps and cross-referencing the intrinsic-emission measurements against the \gls{lisn} measurement to confirm their consistency with established \gls{emc} practice.
 This establishes the connection between the signals generated at the semiconductor terminals and the emissions observed at system level, which is relevant to converter and \gls{emc} engineers during system development and validation.
 The chapter then applies the complete measurement methodology to the characterization of intrinsic \gls{sic} \gls{mosfet} emissions. 
-The investigated parameters are divided into external parameters controlled by the application engineer and semiconductor parameters controlled by the device engineer. 
+The investigated parameters are divided into application parameters controlled by the application engineer and device parameters controlled by the device engineer. 
 The influence of these parameters is evaluated under defined constraints, including constant switching losses, to enable a meaningful comparison of their \gls{emc} impact. 
 The chapter demonstrates how the proposed method can be used to compare device variants, identify influential design parameters, and assess \gls{em} emissions as an additional semiconductor design metric.
 

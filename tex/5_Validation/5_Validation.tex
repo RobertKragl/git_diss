@@ -5,12 +5,12 @@
 \label{ch:Validation}
 
 The methodology developed in Chapter~\ref{ch:Methods} is implemented through the instrumentation and measurement platform presented in Chapter~\ref{ch:Sensors}.
-This chapter first validates the resulting measurement environment under real switching conditions and then uses it to investigate the influence of external and device parameters on the intrinsic \gls{em} emissions of \gls{sic} \glspl{mosfet}.
+This chapter first validates the resulting measurement environment under real switching conditions and then uses it to investigate the influence of application and device parameters on the intrinsic \gls{em} emissions of \gls{sic} \glspl{mosfet}.
 
 The validation first examines how oversampling and pulse-chain acquisition, high-pass compensation, and the \gls{tdf} each affect a measured spectrum.
 Intrinsic emission measurements are then compared with a conventional system-level \gls{lisn} measurement to assess their consistency with established \gls{emc} practice.
 Switching-event-resolved frequency-domain analysis separates the spectral contributions of the active-on, active-off, passive-on, and passive-off switching events.
-As the final step of this thesis, the validated methodology is applied to investigate how external and \gls{mosfet} parameters affect intrinsic \gls{em} emissions under defined measurement conditions.
+As the final step of this thesis, the validated methodology is applied to investigate how application and device parameters affect intrinsic \gls{em} emissions under defined measurement conditions.
 
 \input{5_Validation/Demonstration_Methodology.tex}
 \input{5_Validation/Measurement_Bench.tex}
@@ -20,7 +20,7 @@ As the final step of this thesis, the validated methodology is applied to invest
 \label{sec:Results}
 
 The methodology of Chapter~\ref{ch:Methods}, the probes described in Sections~\ref{ch:voltage} and~\ref{ch:AShunt}, and the measurement environment of Section~\ref{sec:Environment} are used here to characterize the intrinsic emissions of \gls{sic} \glspl{mosfet}.
-The selected studies cover two groups of parameters: external settings controlled by the application engineer and \gls{mosfet} properties determined by the device engineer.
+The selected studies cover two groups of parameters: application parameters controlled by the application engineer and device parameters determined by the device engineer.
 
 Interpreting a parameter sweep requires a defined comparison constraint, because a change in one parameter typically alters switching losses, overvoltage, and emissions simultaneously.
 The apparent emission sensitivity to a parameter therefore depends on which quantity is held constant.
@@ -31,7 +31,7 @@ Most comparisons in this section are accordingly performed at constant turn-on a
 The gate-resistance sweep is the exception, as it characterizes this trade-off itself.
 For completeness, the comparisons under constant gate resistance and constant maximum overvoltage are documented in Appendix~\ref{app:additional_measurements}.
 
-Section~\ref{sec:MR_External} examines external parameters, Section~\ref{sec:MR_MOSFET} compares \gls{mosfet} properties, and Section~\ref{sec:MR_Summary} summarizes their effects using the average spectral \gls{fom} introduced in Chapter~\ref{ch:Methods}.
+Section~\ref{sec:MR_External} examines application parameters, Section~\ref{sec:MR_MOSFET} compares device parameters, and Section~\ref{sec:MR_Summary} summarizes their effects using the average spectral \gls{fom} introduced in Chapter~\ref{ch:Methods}.
 Unless stated otherwise, the measurement conditions are those listed in \tref{tab:MR_conditions}.
 
 \begin{table}[ht]
@@ -54,6 +54,12 @@ Unless stated otherwise, the measurement conditions are those listed in \tref{ta
 		\bottomrule
 	\end{tabular}
 \end{table}
+
+The repeatability of the measurement was determined from 10 repeated measurements of the same device under the default conditions of \tref{tab:MR_conditions}.
+The average spectral \gls{fom} varied by less than \SI{0.3}{dB} for both the active-off and passive-off transients.
+Differences below this value are therefore not considered significant in the following comparisons and correspond to the measurement repeatability threshold mentioned in Section~\ref{sec:Results}.
+This repeatability applies to sweeps performed on a single device, such as those of the application parameters.
+Comparisons between different devices are additionally subject to sample-to-sample variation, which is expected to exceed the measurement repeatability but was not assessed in this work.
 
 
 \input{5_Validation/External_Parameters.tex}

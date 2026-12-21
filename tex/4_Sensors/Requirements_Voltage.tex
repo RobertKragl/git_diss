@@ -11,7 +11,7 @@ For \gls{sic} power modules or \gls{gan} devices, the requirements may need to b
 \subsubsection*{Small Signal Response}
 The probe's small-signal response must be characterized over the frequency range required by each measurement method. For low-pass measurements, the upper frequency limit is the highest voltage-component frequency that remains distinguishable above the noise floor. 
 
-For high-pass measurements, the range extends to \SI{500}{MHz}. 
+For high-pass measurements, the range extends to \SI{400}{MHz}. 
 This upper limit is an empirical scope for the present analysis: above it, emissions observed in the \gls{emc} chamber are often dominated by digital clock signals rather than semiconductor switching, as discussed in Section~\ref{sec:MeasurementLimitation}. 
 In accordance with the bandwidth criterion in Section~\ref{sec:fundamental_measurement_errors}, the probe's \SI{-3}{dB} bandwidth must exceed the maximum frequency of interest \mi{f}{interest,max}.
 
@@ -53,7 +53,7 @@ The design requirements are summarized in \tref{tab:VoltageProbeRequirements}.
     \midrule
     Small-signal & $\begin{gathered}                        
                         f_{\mathrm{interest,max,LP}}=\max\{f: V_{\mathrm{sig}}(f)>V_{\mathrm{noise}}(f)\}\\
-                        f_{\mathrm{interest,max,HP}}=\SI{500}{MHz}
+                        f_{\mathrm{interest,max,HP}}=\SI{400}{MHz}
                     \end{gathered}$ \\
     Input voltage & $V_{\mathrm{DS,max}}\geq\SI{1200}{V}$ \\
     \acrshort{dut} connection & $l_{\max}\leq\SI{2.9}{cm}$\\

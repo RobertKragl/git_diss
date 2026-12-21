@@ -13,7 +13,7 @@ The discussion below therefore briefly addresses both measurement accuracy and t
 \subsubsection*{Small-Signal Response}
 The current probe must support both conventional switching-current measurements and the analysis of the \acrshort{emc}-relevant high-frequency range.
 In the measurements considered here, the switching-current spectrum approaches the noise floor at approximately \SI{120}{MHz}.
-The low-pass channel must therefore have a \SI{-3}{dB} bandwidth above this frequency, while the high-pass channel must retain a rising magnitude response up to \SI{500}{MHz}, the upper limit for \acrshort{emc}-relevant components considered here (Section~\ref{sec:VoltageRequirements}).
+The low-pass channel must therefore have a \SI{-3}{dB} bandwidth above this frequency, while the high-pass channel must retain a rising magnitude response up to \SI{400}{MHz}, the upper limit for \acrshort{emc}-relevant components considered here (Section~\ref{sec:VoltageRequirements}).
 
 Conventional current sensors generally fall short of the high-pass target: typical usable bandwidths are approximately \SIrange{20}{50}{MHz} for commercial Rogowski coils, \SI{10}{MHz} to \SI{100}{MHz} for magnetoresistive sensors, and \SIrange{1}{10}{MHz} for Hall-effect sensors~\cite{xin_review_2022}.
 Custom Rogowski coils with very few turns can reach higher frequencies, but their response is sensitive to position and orientation, requiring careful calibration and controlled placement~\cite{wang_transmission_2023}.
@@ -80,7 +80,7 @@ The design requirements are summarized in \tref{tab:CurrentProbeRequirements}.
     \textbf{Requirement} & \textbf{Design limit} \\
     \midrule
     Low-pass response & $\mi{f}{\SI{3}{dB}}>\SI{120}{MHz}$ \\
-    High-pass response & $\mi{f}{interest,max} = \SI{500}{MHz}$ \\
+    High-pass response & $\mi{f}{interest,max} = \SI{400}{MHz}$ \\
     Peak current & $I_{\mathrm{max}}= \SI{150}{A}$ \\
     Sense resistance & $R_{\mathrm{shunt}}\leq\SI{2}{m\Omega}$ \\
     Internal connections & $l_{\max}\leq\SI{2.9}{cm}$ \\

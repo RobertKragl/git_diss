@@ -3,43 +3,50 @@
 \chapter{Conclusion}    
 \label{ch:Conclusion}
 
-\section*{Summary}
+\subsection*{Summary}
 
 \Gls{emc} results from the product of two contributions: the generation of emissions by the switching semiconductor, and their propagation through the passive components and layout of the converter.
 While the propagation path has long been accessible to system-level design and simulation, the generation side has remained comparatively opaque, since conventional characterization methods cannot resolve the \acrshort{emc}-relevant, high-frequency components of the device's own switching behavior; above the device resonance frequency, these components disappear below the measurement noise floor.
 As a result, \gls{emc} is still treated predominantly as a system-level property rather than as an intrinsic semiconductor design target.
 Without a way to measure this behavior, it cannot be optimized, so noise mitigation has traditionally been deferred to later, converter-level design stages, at the expense of efficiency, power density, and development time.
 
-To close this measurement gap, a \gls{davp} and a dual-channel active current shunt were developed, enabling the simultaneous, low-noise measurement of all three intrinsic noise sources of a switching cell, the high-side voltage, the low-side voltage, and the commutation current, well beyond their respective device resonance frequencies.
+To close this measurement gap, a \gls{davp} and a dual-channel active current probe were developed, enabling the simultaneous, low-noise measurement of all three intrinsic noise sources of a switching cell, the high-side voltage, the low-side voltage, and the commutation current, well beyond their respective device resonance frequencies.
 Both sensors were derived from an explicit set of bandwidth, \gls{snr}, and loading requirements rather than adapted from an existing design.
 The voltage probe combines a frequency-compensated divider, realized with a custom \acrshort{pcb}-integrated high-voltage capacitor for a stable divider ratio of \sfrac{1}{460}, with a unity-gain and subtractor stage to reject common-mode disturbances; verification against an independent reference confirmed a low-pass bandwidth of \SI{315}{MHz} and a high-pass path usable up to \SI{340}{MHz} on an absolute, calibrated basis.
-The current shunt combines a low-inductance, parallel metal-foil resistive element with an actively compensated differential amplifier stage that cancels the shunt's own high-pass roll-off, achieving a low-pass bandwidth of \SI{475}{MHz} while keeping the insertion resistance an order of magnitude below the device's on-resistance.
+The current probe, realized as an active shunt, combines a low-inductance, parallel metal-foil resistive element with an actively compensated differential amplifier stage that cancels the shunt's own high-pass roll-off, achieving a low-pass bandwidth of \SI{475}{MHz} while keeping the insertion resistance an order of magnitude below the device's on-resistance.
 Both sensors were verified not only in the small-signal domain via network analysis, but also in the large-signal domain against independent pulse-generator and reference-shunt measurements, confirming that the improved bandwidth did not come at the expense of accuracy in the conventional \glspl{fom}.
-Building on these sensors, post-processing methods, the \gls{tdf} and the switching-event-resolved snap-and-mirror separation, were introduced to further suppress residual noise and to isolate the spectral contribution of individual switching events, extending the usable analysis range from around \SI{80}{MHz} for a conventional measurement to up to \SI{400}{MHz}.
+Building on these sensors, the \gls{tdf} and the switching-event-resolved snap-and-mirror separation were introduced to further suppress residual noise and to isolate the spectral contribution of individual switching events.
+Together with the high-pass channel, these methods extend the usable analysis range from approximately \SI{115}{MHz} for a conventional measurement to \SI{220}{MHz} and, for relative comparisons, up to \SI{400}{MHz}.
+Absolute accuracy was independently verified up to \SI{340}{MHz}; above this frequency, results are comparative rather than absolute values.
 The resulting measurement environment was integrated into a power electronics standard block together with a system-level \gls{lisn} reference, allowing the intrinsic semiconductor emissions and the classical \glspl{fom}, switching losses, overvoltage, and \sddt{v}, to be recorded simultaneously and under application-representative conditions.
 
-Applying this methodology to a broad set of parameter studies confirmed that intrinsic device emissions are sensitive not only to conventional application-level parameters, but also to parameters that are exclusively under the control of the device engineer.
-Among the external parameters, the gate resistance was found to be the most effective lever available to the application engineer, while the negative gate-driver bias, the junction temperature, and the commutation-loop inductance were each shown to have a comparatively strong influence, the latter by shifting the resonance to lower frequencies rather than simply amplifying it, which exposed a structural weakness of a fixed-band spectral average as a \gls{fom}.
-The same weakness reappeared for the active chip area, where oversizing a device beyond the current rating strictly required by the application was shown to carry a hidden \gls{emc} cost in the form of a markedly higher resonance peak, even where the spectral average would suggest the opposite trend.
-Comparing two generations of Bosch's own \gls{sic} \gls{mosfet} portfolio further demonstrated that a considerable, several-decibel improvement in \gls{em} emissions can be achieved through technology development alone, while a benchmarking of devices from different manufacturers showed that the choice of semiconductor technology can affect the \gls{em} emissions to a similar or greater extent than the layout of the commutation loop itself.
+Applying this methodology to a broad set of parameter studies showed that intrinsic device emissions depend not only on application parameters, but also on device parameters, which are exclusively under the control of the device engineer.
+The comparisons were performed at constant switching losses to distinguish a genuine improvement from a shift along the loss--emission trade-off; other comparison constraints were shown to change both the magnitude and the sign of a parameter's apparent influence.
+The two dominant switching events respond to different parameters.
+The active-off event is governed by the gate loop and the capacitances of the active device: apart from the gate resistance, which reduces its average \gls{fom} by up to \SI{24.9}{dB} at the cost of higher switching losses, an external gate-source capacitance was the most effective lever at constant losses.
+The passive-off event, which dominates the emissions, is governed by the reverse recovery of the passive device's body diode and responds mainly to the temperature, the negative gate-driver bias, and the technology generation.
+For this event, the application engineer has only few levers, whereas the second generation of the Bosch \gls{sic} \gls{mosfet} portfolio reduces its average \gls{fom} by \SI{4.6}{dB} at constant switching losses; a considerable share of the dominant emissions is therefore determined at device level.
+In addition, the average \gls{fom} and the resonance peak were shown to diverge for the active chip area and the commutation-loop inductance.
+Oversizing a device beyond the current rating required by the application reduces the broadband emissions but raises the resonance peak by up to \SI{20.5}{dB}, a hidden \gls{emc} cost that a fixed-band spectral average alone does not reveal.
+Finally, a benchmark of devices from different manufacturers showed that the choice of semiconductor technology can affect the \gls{em} emissions to a similar or greater extent than the layout of the commutation loop itself.
 
-\section*{Contribution}
+\subsection*{Contribution}
 
 The contribution of this thesis follows the same three pillars set out in the introduction, each of which has been realized and verified over the course of this work.
 
-First, a \gls{davp} and a purpose-built dual-channel active current shunt were designed, built, and verified, providing simultaneous access to all three intrinsic noise sources of a switching cell at an \gls{snr} sufficient for \acrshort{emc}-relevant analysis well beyond the device resonance frequency, a capability not previously demonstrated in the open literature in a single, integrated setup.
-Second, the high-pass compensation and time-dependent noise-filtering methods were developed and shown to extend the usable analysis range far beyond what is achievable with the sensors alone, while the switching-event-resolved snap-and-mirror separation makes the spectral contribution of the individual active-on, active-off, passive-on, and passive-off transients accessible for the first time in this context.
-Third, this measurement environment was applied to a comprehensive set of external and device parameter studies, going beyond a mere sensor demonstration to establish \gls{em} emissions as a quantifiable and comparable semiconductor design metric.
-This experimental campaign showed, for parameters ranging from the gate resistance and junction temperature to the active chip area, the technology generation, and the semiconductor manufacturer, that a considerable share of a converter's \gls{em} emissions is already determined at the semiconductor level, before any converter- or system-level countermeasure is applied, and that the spectral average \glspl{fom} commonly used in practice can, in several of the studied cases, actively obscure this influence.
+First (instrumentation), a \gls{davp} and a purpose-built dual-channel active current probe were designed, built, and verified, providing simultaneous access to all three intrinsic noise sources of a switching cell at an \gls{snr} sufficient for \acrshort{emc}-relevant analysis well beyond the device resonance frequency, a capability not previously demonstrated in the open literature in a single, integrated setup.
+Second (analysis framework), a signal-processing framework combining high-pass compensation, time-dependent noise filtering, and switching-event-resolved snap-and-mirror separation was developed. It extends the usable analysis range far beyond what is achievable with the sensors alone and makes the spectral contribution of the individual active-on, active-off, passive-on, and passive-off transients accessible for the first time in this context.
+Third (application), this measurement environment was applied to a comprehensive set of application and device parameter studies, going beyond a mere sensor demonstration to establish \gls{em} emissions as a quantifiable and comparable semiconductor design metric.
+This experimental campaign showed, for parameters ranging from the gate resistance and temperature to the active chip area, the technology generation, and the semiconductor manufacturer, that a considerable share of a converter's \gls{em} emissions is already determined at the semiconductor level, before any converter- or system-level countermeasure is applied, and that the spectral average \glspl{fom} commonly used in practice can, in several of the studied cases, actively obscure this influence.
 
 Collectively, these contributions provide device engineers with direct, quantitative feedback on the \acrshort{em}-emission impact of their design choices alongside the classical \glspl{fom}, and provide application engineers with a measurement basis for benchmarking candidate devices with respect to \gls{em} emissions rather than conduction and switching losses alone, thereby supporting earlier, \acrshort{emc}-aware decisions across future power-semiconductor and converter development.
 
-\section*{Outlook}
+\subsection*{Outlook}
 
 Building on the presented methodology, future research should address three main directions.
 
 (1) The measurement setup should be further improved by reducing added noise through lower-noise operational amplifiers and enhancing common-mode robustness.
-In addition, verification should be extended to at least \SI{500}{MHz} using alternative band-pass filters.
+In addition, verification should be extended to at least \SI{400}{MHz} using alternative band-pass filters.
 Alternative sensor architectures, including purely passive designs, should also be benchmarked with respect to noise floor, bandwidth, isolation performance, and implementation effort.
 
 (2) A systematic measurement study of electrical and manufacturing variations in semiconductor devices should be conducted to identify design parameters that strongly influence \gls{em} emissions while only marginally affecting classical performance metrics, such as conduction losses, switching losses, and short-circuit robustness.

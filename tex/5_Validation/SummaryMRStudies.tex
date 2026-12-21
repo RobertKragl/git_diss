@@ -3,77 +3,150 @@
 \subsection{Summary of Measurement Studies}
 \label{sec:MR_Summary}
 
-Building on the individual comparisons discussed in Sections~\ref{sec:MR_External} and~\ref{sec:MR_MOSFET}, this final section condenses the influence of all investigated parameters into a single, compact overview.
-For each parameter, a linear sensitivity of the average \gls{fom} is derived from the measured data, separately for the active-off and passive-off transients, since these two switching events are, according to the discussions above, the dominant contributors to the overall \gls{em} emissions.
-Table~\ref{tab:SummaryMRStudies} reports this sensitivity for three different measurement constraints: constant gate resistance (Const. \mi{R}{G}), constant peak overvoltage (Const. OV), and constant switching-loss energy (Const. \mi{E}{sw}); the latter is the constraint discussed throughout the main text of this chapter, while the former two are documented only in Appendix~\ref{app:additional_measurements} but are included here for completeness.
-The gate resistance itself is the only parameter for which no such constraint applies, since it is the swept quantity itself rather than a co-adjusted compensation variable; its sensitivity is therefore reported directly in \si{dB/\ohm}, as well as related to the switching-loss energy it trades off, in \si{dB/mJ}, which quantifies the cost, in terms of \gls{em} emissions.
+This section condenses the results of Sections~\ref{sec:MR_External} and~\ref{sec:MR_MOSFET} into a quantitative overview.
+The overview is restricted to the active-off and passive-off transients, which, as discussed above, dominate the overall \gls{em} emissions.
+To compare the investigated parameters, the change in the average \gls{fom} is evaluated over a defined range of each parameter rather than per unit.
+The parameters differ in both unit and accessible range; a single technology-generation step, for example, cannot be compared directly with a temperature swing of more than \SI{100}{K}.
+\tref{tab:SummaryMRStudiesRange} therefore considers two ranges.
+The measured range shows the change observed in this work, which is limited by the experimental setup and the available devices.
+The practical range covers the values a parameter can realistically take in an application; the corresponding change is extrapolated linearly from the measurement and indicates the potential each parameter offers.
+Since the dependencies are generally nonlinear, this extrapolation is likely subject to a considerable error and should be interpreted as an indication of the order of magnitude only.
+All values refer to constant switching losses, except for the gate resistance.
+Changes below the measurement repeatability of \SI{0.3}{dB} (Section~\ref{sec:Results}) are not considered significant and are given in parentheses.
 
 \begin{table}[ht]
-	\caption{Summary of the impact of different parameters on the active-off and passive-off measurement results.}
-	\label{tab:SummaryMRStudies}
+	\caption{Change in the average \acrshort{fom} over the measured range and estimated change over the practical range of each parameter at constant switching losses. Estimates are linear extrapolations. \mi{R}{G}: gate resistance, \mi{V}{EE}: negative gate-driver bias, $T$: temperature, \mi{L}{\sigma}: commutation-loop inductance, \mi{C}{iss}: input capacitance, $A$: active chip area, Gen.: technology generation.}
+	\label{tab:SummaryMRStudiesRange}
 	\centering
-	\setlength{\tabcolsep}{18pt}
-	\begin{tabular}{@{}lccl@{}}
+	\small
+	\sisetup{range-units=single}
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
 		\toprule
-		\textbf{Parameter} & \textbf{Active Off} & \textbf{Passive Off} & \textbf{Condition} \\
+		& \multicolumn{3}{c}{\textbf{Measurement}} & \multicolumn{3}{c}{\textbf{Extrapolation}} \\
+		\cmidrule(lr){2-4} \cmidrule(l){5-7}
+		& \textbf{Range} & \textbf{Act.~off} & \textbf{Pass.~off} & \textbf{Range} & \textbf{Act.~off} & \textbf{Pass.~off} \\
 		\midrule
-		\multirow{2}{*}{Gate drive} & -0.56 dB/$\Omega$ & -0.39 dB/$\Omega$ & \mi{R}{G} sweep \\
-		                            & -14.53 dB/mJ & -9.88 dB/mJ & \mi{R}{G} sweep \\
+		\multicolumn{7}{@{}l}{\textit{Application parameters}} \\
+		\mi{R}{G}\textsuperscript{a} & \SIrange{5.6}{50}{\Omega} & \SI{-24.9}{dB} & \SI{-17.3}{dB} & \SIrange{1}{50}{\Omega} & \SI{-27.4}{dB} & \SI{-19.1}{dB} \\
+		\mi{V}{EE}\textsuperscript{b} & \SIrange{-10}{-0.5}{V} & \SI{-1.4}{dB} & \SI{-3.15}{dB} & \SIrange{-10}{0}{V} & \SI{-1.6}{dB} & \SI{-3.6}{dB} \\
+		$T$ & \SIrange{27}{110}{\celsius} & \SI{+2.9}{dB} & \SI{+5.9}{dB} & \SIrange{25}{175}{\celsius} & \SI{+5.3}{dB} & \SI{+10.7}{dB} \\
+		\mi{L}{\sigma} & \SIrange{24}{73}{nH} & \SI{+2.9}{dB} & \SI{-2.5}{dB} & \SIrange{5}{100}{nH} & \SI{+5.7}{dB} & \SI{-4.8}{dB} \\
 		\midrule
-		\multirow{3}{*}{Chip Size $A$} & -0.92 dB/mm & -0.59 dB/mm  & Const. \mi{R}{G} \\
-		                    & -0.92 dB/mm  & -0.38 dB/mm  & Const. OV \\
-		                    & -0.67 dB/mm  & -0.08 dB/mm  & Const. \mi{E}{sw} \\
+		\multicolumn{7}{@{}l}{\textit{Device parameters}} \\
+		\mi{C}{iss}\textsuperscript{c} & \SIrange{2.2}{6.9}{nF} & \SI{-4.5}{dB} & \SI{+0.2}{dB} & -- & -- & -- \\
+		$A$ & \SIrange{5}{11}{mm^2} & \SI{-4.0}{dB} & \SI{-0.5}{dB} & \SIrange{5}{50}{mm^2} & \SI{-30.2}{dB} & \SI{-3.6}{dB} \\
+		Gen. & 1 to 2 & \SI{-2.1}{dB} & \SI{-4.6}{dB} & -- & -- & -- \\
+		\bottomrule
+	\end{tabular*}
+	\par\smallskip
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textsuperscript{a}\,Swept without constraint. At \SI{50}{\Omega}, the noise floor biases the average \acrshort{fom} upward; the value therefore represents a lower bound (Section~\ref{sec:Rg_sweep}).\\
+		\textsuperscript{b}\,No influence is observed between \SI{-10}{V} and \SI{-4}{V}. The extrapolation is therefore based on the change between \SI{-4}{V} and \SI{-0.5}{V} and extended to \SI{0}{V}.\\
+		\textsuperscript{c}\,Emulated by an external gate-source capacitor.
+	\end{minipage}
+\end{table}
+
+The two dominant transients respond to different parameters.
+The active-off transient is governed by the turn-off of the active device and thus by its gate loop and its capacitances.
+The gate resistance reduces its average \gls{fom} by \SI{24.9}{dB} and the input capacitance by \SI{4.5}{dB}.
+The active chip area reduces it by \SI{4.0}{dB} through the larger device capacitances of a bigger chip.
+The passive-off transient hardly responds to the input capacitance and the chip area.
+Instead, it follows the behavior of the passive device, in particular the reverse recovery of its body diode.
+A higher temperature increases its average \gls{fom} by \SI{5.9}{dB} through a larger reverse-recovery current.
+A less negative gate-driver bias reduces it by \SI{3.15}{dB}, because partial channel conduction reduces the bipolar charge stored in the body diode.
+The second technology generation, which also addresses the diode characteristics, reduces it by \SI{4.6}{dB}.
+
+This distinction matters because the passive-off transient dominates the emissions in most measurements and shows the highest resonance peak (Sections~\ref{sec:MR_External} and~\ref{sec:MR_MOSFET}).
+For the active-off transient, the application engineer has effective levers: besides the gate resistance, an external gate-source capacitance is the most effective at constant switching losses, although it increases the active-on average \gls{fom} by approximately \SI{6.5}{dB}.
+For the passive-off transient, in contrast, few levers remain apart from the gate resistance, which trades emissions for switching losses.
+The negative gate-driver bias is the most effective, but it is limited by the margin against parasitic turn-on.
+The temperature affects this transient more strongly, but it is determined by the operating and cooling conditions rather than freely adjustable.
+At constant switching losses, the largest reduction of the passive-off emissions is instead achieved by the technology generation.
+The dominant emission event is therefore determined primarily at device level and is only partly accessible to converter-level measures.
+This finding supports the central premise of this thesis: \gls{em} emissions must be treated as a semiconductor design target.
+
+\begin{table}[ht]
+	\caption{Change in the average \acrshort{fom} and in the resonance peak over the measured range of each parameter at constant switching losses. Symbols as in \tref{tab:SummaryMRStudiesRange}.}
+	\label{tab:SummaryMRPeak}
+	\centering
+	\setlength{\tabcolsep}{12pt}
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		& \multicolumn{2}{c}{\textbf{Active off}} & \multicolumn{2}{c}{\textbf{Passive off}} \\
+		\cmidrule(lr){2-3} \cmidrule(l){4-5}
+		& \textbf{Average} & \textbf{Peak} & \textbf{Average} & \textbf{Peak} \\
 		\midrule
-		\multirow{3}{*}{\shortstack[l]{Neg. Driver Supply\\\mi{V}{ee,driver}}} & -0.67 dB/V & -0.47 dB/V & Const. \mi{R}{G} \\
-		                                      & +0.08 dB/V & +0.23 dB/V & Const. OV \\
-		                                      & -0.15 dB/V & -0.29 dB/V & Const. \mi{E}{sw} \\
+		\mi{R}{G} & \SI{-24.9}{dB} & \textcolor{red}{[x]} & \SI{-17.3}{dB} & \textcolor{red}{[x]} \\
+		\mi{V}{EE} & \SI{-1.4}{dB} & \textcolor{red}{[x]} & \SI{-3.15}{dB} & \SI{-10.5}{dB} \\
+		$T$ & \SI{+2.9}{dB} & \textcolor{red}{[x]} & \SI{+5.9}{dB} & \SI{+5}{dB} \\
+		\mi{L}{\sigma} & \SI{+2.9}{dB} & \SI{+15}{dB} & \SI{-2.5}{dB} & \SI{+9}{dB} \\
 		\midrule
-		\multirow{3}{*}{Temperature $T$} & 0.005 dB/K & 0.064 dB/K & Const. \mi{R}{G} \\
-		                    & 0.003 dB/K & 0.013 dB/K & Const. OV \\
-		                    & 0.035 dB/K & 0.071 dB/K & Const. \mi{E}{sw} \\
-		\midrule
-		\multirow{3}{*}{\shortstack[l]{Commutation-Loop\\ Inductance \mi{L}{\sigma}}} & 0.09 dB/nH & 0.01 dB/nH & Const. \mi{R}{G} \\
-		                              & -0.41 dB/nH & -0.12 dB/nH & Const. OV \\
-		                              & 0.06 dB/nH & -0.05 dB/nH & Const. \mi{E}{sw} \\
-		\midrule
-		\multirow{3}{*}{Bosch Generation} & +3 dB/Gen & -4.5 dB/Gen & Const. \mi{R}{G} \\
-		                                  & -3.5 dB/Gen & -2.9 dB/Gen & Const. OV \\
-		                                  & -2.1 dB/Gen & -4.6 dB/Gen & Const. \mi{E}{sw} \\
+		\mi{C}{iss} & \SI{-4.5}{dB} & \SI{-5}{dB} & (\SI{+0.2}{dB}) & \SI{+1}{dB} \\
+		$A$ & \SI{-4.0}{dB} & \SI{+13}{dB} & \SI{-0.5}{dB} & \SI{+20.5}{dB} \\
+		Gen. & \SI{-2.1}{dB} & \SI{-6.5}{dB} & \SI{-4.6}{dB} & \SI{-1}{dB} \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-Because these sensitivities are expressed per unit of each parameter, and the physically or economically accessible range of each parameter differs enormously from one another, from a single manufacturing step for the \gls{sic} technology generation to a swing of more than \SI{100}{K} for the temperature, the raw slopes reported in Table~\ref{tab:SummaryMRStudies} must not be compared directly across parameters to rank their importance: a numerically large sensitivity per generation, for instance, is not automatically more relevant in practice than a numerically small sensitivity per kelvin, once it is considered that the accessible temperature swing is more than two orders of magnitude larger than the single generation step it would otherwise be compared to.
-A fair comparison instead requires weighting each sensitivity by the range over which the corresponding parameter can realistically vary in an application; \tref{tab:SummaryMRStudiesRange} performs this weighting explicitly, by multiplying the constant-\mi{E}{sw} sensitivity of each parameter, or, for the gate resistance, its raw sensitivity in \si{dB/\ohm}, since no such constraint applies to it, with the full practically relevant range of that parameter, thereby reporting the maximum achievable change in the average \gls{fom} over the entire operating range.
-The present table is therefore best used to compare a given parameter across the three measurement constraints, rather than to compare different parameters against each other.
+The average \gls{fom} alone does not capture the full effect of a parameter.
+\tref{tab:SummaryMRPeak} therefore compares it with the resonance peak.
+For the active chip area and the commutation-loop inductance, the two metrics move in opposite directions.
+A larger chip reduces the active-off average \gls{fom} by \SI{4.0}{dB}, but raises the resonance peak by \SI{13}{dB} for the active-off and by \SI{20.5}{dB} for the passive-off transient.
+A larger inductance raises the resonance peaks by \SI{15}{dB} and \SI{9}{dB}, while the average \gls{fom} changes by less than \SI{3}{dB}.
+In both cases, the resonance shifts to lower frequencies and redistributes spectral content within the fixed averaging band.
+In contrast, the input capacitance, the negative gate-driver bias, and the technology generation reduce both metrics together and therefore improve the emissions without a trade-off between broadband and narrowband content.
+A ranking of parameters thus requires both metrics: the average \gls{fom} describes the broadband emissions, whereas the resonance peak describes the narrowband emissions that can determine compliance with limit lines.
+
+Over the practical ranges, the active chip area reaches an estimated potential of \SI{-30.2}{dB} for the active-off transient, comparable to the gate resistance, but without its switching-loss penalty.
+Given the opposite trend of the resonance peak, however, this potential applies to the broadband emissions only.
+The temperature and the commutation-loop inductance follow with approximately \SIrange{5}{11}{dB}, whereas the negative gate-driver bias and the technology generation remain limited to a few decibels because their accessible ranges are narrow.
+These values are first-order linear extrapolations rather than validated measurement results.
+The extrapolation factor is largest for the chip area, whose practical range exceeds the measured range by a factor of more than seven.
+Nonlinear effects, such as the noise floor at high gate resistance and the resonance shifts with inductance and chip area, are not captured.
+The estimates therefore indicate the order of magnitude of each parameter's potential rather than its exact value.
+
+All results above refer to constant switching losses, the comparison constraint used throughout this chapter.
+\tref{tab:SummaryMRStudies} compares them with the changes obtained under constant gate resistance (Const.~\mi{R}{G}) and constant peak overvoltage (Const.~OV), which are documented in Appendix~\ref{app:additional_measurements}.
 
 \begin{table}[ht]
-	\caption{Maximum change in average \acrshort{fom} over the full practical operating range of each parameter, obtained by scaling the constant-\mi{E}{sw} sensitivities of \tref{tab:SummaryMRStudies} with the stated operating range.}
-	\label{tab:SummaryMRStudiesRange}
+	\caption{Change in the average \acrshort{fom} over the measured range of each parameter (\tref{tab:SummaryMRStudiesRange}) for the active-off and passive-off transients under three comparison constraints. Values in parentheses are below the measurement repeatability.}
+	\label{tab:SummaryMRStudies}
 	\centering
-	{%
-	\renewcommand{\tabularxcolumn}[1]{>{\centering\arraybackslash}m{#1}}
-	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}XXXX@{}}
+	\setlength{\tabcolsep}{12pt}
+	\begin{tabular}{@{}lccl@{}}
 		\toprule
-		\textbf{Parameter} & \textbf{Operating Range} & \textbf{Active Off} & \textbf{Passive Off} \\
+		\textbf{Parameter} & \textbf{Active Off} & \textbf{Passive Off} & \textbf{Condition} \\
 		\midrule
-		Gate resistance \mi{R}{G} & \SIrange{1}{50}{\ohm} & -27.4 dB & -19.1 dB \\
-		Active chip area $A$ & \SIrange{5}{50}{mm^2} & -30.2 dB & -3.6 dB \\
-		Neg. driver supply \mi{V}{ee,driver} & \SIrange{-10}{0}{V} & -1.5 dB & -2.9 dB \\
-		Temperature $T$ & \SIrange{25}{175}{\celsius} & +5.3 dB & +10.7 dB \\
-		Inductance \mi{L}{\sigma} & \SIrange{5}{100}{nH} & +5.7 dB & -4.8 dB \\
-		Bosch generation & 1 -- 2 & -2.1 dB & -4.6 dB \\
+		\multirow{3}{*}{\shortstack[l]{Neg. gate-driver\\bias \mi{V}{EE}}} & \SI{-6.4}{dB} & \SI{-4.5}{dB} & Const.~\mi{R}{G} \\
+		                                      & \SI{+0.8}{dB} & \SI{+2.2}{dB} & Const.~OV \\
+		                                      & \SI{-1.4}{dB} & \SI{-3.15}{dB} & Const.~\mi{E}{sw} \\
+		\midrule
+		\multirow{3}{*}{Temperature $T$} & \SI{+0.4}{dB} & \SI{+5.3}{dB} & Const.~\mi{R}{G} \\
+		                    & (\SI{+0.2}{dB}) & \SI{+1.1}{dB} & Const.~OV \\
+		                    & \SI{+2.9}{dB} & \SI{+5.9}{dB} & Const.~\mi{E}{sw} \\
+		\midrule
+		\multirow{3}{*}{\shortstack[l]{Commutation-loop\\inductance \mi{L}{\sigma}}} & \SI{+4.4}{dB} & \SI{+0.5}{dB} & Const.~\mi{R}{G} \\
+		                              & \SI{-20.1}{dB} & \SI{-5.9}{dB} & Const.~OV \\
+		                              & \SI{+2.9}{dB} & \SI{-2.5}{dB} & Const.~\mi{E}{sw} \\
+		\midrule
+		\multirow{3}{*}{Active chip area $A$} & \SI{-5.5}{dB} & \SI{-3.5}{dB} & Const.~\mi{R}{G} \\
+		                    & \SI{-5.5}{dB} & \SI{-2.3}{dB} & Const.~OV \\
+		                    & \SI{-4.0}{dB} & \SI{-0.5}{dB} & Const.~\mi{E}{sw} \\
+		\midrule
+		\multirow{3}{*}{\shortstack[l]{Technology\\generation}} & \SI{+3}{dB} & \SI{-4.5}{dB} & Const.~\mi{R}{G} \\
+		                                  & \SI{-3.5}{dB} & \SI{-2.9}{dB} & Const.~OV \\
+		                                  & \SI{-2.1}{dB} & \SI{-4.6}{dB} & Const.~\mi{E}{sw} \\
 		\bottomrule
-	\end{tabularx}
-	}
+	\end{tabular}
 \end{table}
 
-Over their full practical operating ranges, the gate resistance and the active chip area emerge as the two parameters with by far the largest achievable impact on the average \gls{fom}, at approximately \SI{-27}{dB} to \SI{-30}{dB} for the active-off transient, whereas the \gls{sic} technology generation and the negative gate-driver bias, whose accessible range is inherently limited to a single manufacturing step and to a few volts, respectively, remain confined to a few decibels even at their extreme settings.
-The temperature and the commutation-loop inductance fall in between, each capable of shifting the average \gls{fom} by roughly \SIrange{5}{11}{dB} across their full practical range, despite their comparatively modest per-unit sensitivities in \tref{tab:SummaryMRStudies}.
-It must be emphasized that these figures are obtained by linearly extrapolating the fitted sensitivities beyond the narrower ranges that were actually measured for some parameters, most notably the chip area, the temperature, and the commutation-loop inductance, and should therefore be interpreted as first-order estimates of the maximum achievable impact rather than as validated measurement results; in particular, nonlinear effects such as the measurement noise floor at low emission levels, discussed for the gate resistance in Section~\ref{sec:MR_External}, are not captured by this linear extrapolation and may cause the true achievable change to deviate from the values reported here.
+The comparison constraint affects both the magnitude and the sign of the observed change.
+The negative gate-driver bias, for instance, reduces the average \gls{fom} under constant gate resistance and constant switching losses, but increases it under constant overvoltage.
+The technology generation reverses sign for the active-off transient between the constant-\mi{R}{G} and constant-\mi{E}{sw} conditions.
+The commutation-loop inductance shows the largest discrepancy: under constant overvoltage, a larger inductance requires slower switching to limit the voltage overshoot, which reduces the active-off average \gls{fom} by \SI{20.1}{dB}, whereas at constant switching losses it increases by \SI{2.9}{dB}.
+A statement about the \acrshort{em}-emission impact of a single parameter is therefore meaningful only if the quantities held constant alongside it are specified.
 
-Comparing the three measurement constraints further reveals that the sign and magnitude of a parameter's apparent sensitivity can depend strongly on which other quantity is held constant: the negative gate-driver bias, for instance, decreases the average \gls{fom} under constant gate resistance and constant switching-loss energy, but increases it under constant overvoltage, and the \gls{sic} technology generation even reverses sign for the active-off transient between the constant-\mi{R}{G} and the constant-\mi{E}{sw} conditions.
-This sensitivity to the chosen constraint confirms, once more, the central premise of this chapter: any statement about the \acrshort{em}-emission impact of a single parameter is only meaningful once the quantities that are held constant, or allowed to vary, alongside it are clearly specified.
-
-Taken together, this summary demonstrates that the measurement methodology and the spectral \gls{fom} framework developed in this thesis can not only characterize the \gls{em} emissions of a single device or converter, but also quantify and rank the often competing physical mechanisms that govern these emissions across a wide range of design and operating parameters, providing both the converter designer and the device engineer with a quantitative basis for weighing \gls{em} performance against the classical trade-offs of switching losses and blocking-voltage margin.
-
+Overall, the parameter studies show that the intrinsic \gls{em} emissions of \gls{sic} \glspl{mosfet} can be quantified and ranked under defined constraints, and that a considerable share of them is determined at device level.
+The application engineer can reduce the active-off emissions effectively through the gate drive, whereas the dominant passive-off emissions depend mainly on the device itself and its operating temperature.
+Device development therefore offers the most direct lever for the dominant emission event, and its assessment requires both the average \gls{fom} and the resonance peak.

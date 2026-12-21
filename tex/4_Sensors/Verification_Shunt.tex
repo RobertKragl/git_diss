@@ -47,7 +47,7 @@ The measured low-pass bandwidth therefore exceeds the \SI{120}{MHz} requirement 
 
 The high-pass channel exhibits a rising response with a slope of approximately \SI{+40}{dB/dec} from \SI{10}{MHz} to \SI{350}{MHz}, as shown in \fref{fig:VNA_Shunt_HP}.
 Above \SI{350}{MHz}, the response begins to roll off because of the finite gain-bandwidth product of the employed amplifiers~\cite{analog_devices_ada4927_2016}.
-The rising response therefore does not extend to the \SI{500}{MHz} design target.
+The rising response therefore does not extend to the \SI{400}{MHz} design target.
 Reducing the gain could extend the bandwidth, but would leave insufficient amplification for the high-pass signal to rise above the measurement floor.
 The usable range nevertheless covers the \SIrange{180}{340}{MHz} band in which the high-pass channel of the voltage probe is independently verified, so that voltage and current spectra can be compared within this band.
 
@@ -80,14 +80,9 @@ Because both shunts measure the same current simultaneously, this additional dam
 	\caption{Passive \SI{250}{m\Omega} reference shunt used for verification.}\label{fig:Diss_Pic_PShunt}
 \end{figure}
 
-The reference shunt's \gls{vna} measurement is shown in \fref{fig:VNA_PShunt}.
+The reference shunt's \gls{vna} measurement is given in Appendix~\ref{app:AShunt_ref}.
 Its bandwidth of $\mi{f}{3dB} = \SI{385}{MHz}$ is sufficient for the low-pass comparison up to the \SI{120}{MHz} target.
 
-\begin{figure}[ht]
-	\centering
-	\input{"figures/5_CurrentProbe/VNA_PShunt.tex"}
-	\caption{\acrshort{vna} measurement of the \SI{250}{m\Omega} passive reference shunt.}\label{fig:VNA_PShunt}
-\end{figure}
 
 
 A double-pulse test compares the active shunt's low-pass waveform with the passive reference to assess large-signal distortion and parasitic coupling under switching conditions.
@@ -153,7 +148,7 @@ The low-pass channel exceeds its bandwidth target with a small-signal bandwidth 
 Under switching conditions, it agrees closely with the passive reference shunt in transient slope and overshoot, and the residual common-mode output is small compared with the remaining deviation.
 The probe shield reduces overshoot and ringing in the time domain and, more pronouncedly, high-frequency components in the spectrum.
 
-The high-pass response rises only up to approximately \SI{350}{MHz}, below the \SI{500}{MHz} design target, but covers the band in which the voltage probe is independently verified.
+The high-pass response rises only up to approximately \SI{350}{MHz}, below the \SI{400}{MHz} design target, but covers the band in which the voltage probe is independently verified.
 Because no independent large-signal reference is available for the high-pass channel, its accuracy during switching remains unverified, and high-pass current spectra are interpreted as comparative rather than absolute values.
 Probe noise exceeds the oscilloscope quantization noise above approximately \SI{120}{MHz}, so the measured noise floor is included in all subsequent current spectra.
 

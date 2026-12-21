@@ -162,7 +162,7 @@ This expression has the same mathematical form as the preceding graphical approx
 Whereas the preceding models describe monotonic transitions, practical switching waveforms often exhibit overshoot followed by damped oscillations.
 The underlying resonances arise from the interaction between the commutation-loop inductance and the output capacitance of the device in the off state~\cite{fritz_toward_2020}.
 Their excitation adds spectral contributions at the resonance frequencies, with the magnitude and width governed by the excitation strength and damping.
-Differences in the effective capacitances and circuit conditions during turn-on and turn-off can produce distinct oscillation frequencies \mi{f}{on} and \mi{f}{off}, as modeled and predicted in~\cite{xu} and observed in the measurements in Section~\ref{sec:Results}.
+Differences in the effective capacitances and circuit conditions during turn-on and turn-off can produce distinct oscillation frequencies \mi{f}{on} and \mi{f}{off}, as modeled and predicted in~\cite{bi_prediction_2019} and observed in the measurements in Section~\ref{sec:Results}.
 \fref{fig:Diss_SpectrumCreation_res} illustrates the resulting modification of the switching-edge spectrum.
 \begin{figure}[h]
 	\centering
@@ -213,7 +213,7 @@ Unlike the graphical approximations, the nonlinear device model captures switchi
 	\par % Line break to stack subfigures
 	\vspace{0.5cm}
 	\begin{subfigure}{\textwidth}
-		\hspace{-0.5cm}\includegraphics[scale = 1]{figures/2_Fundamentals/DPT_FD_intro.png}
+		\makebox[\textwidth][l]{\hspace{-0.5cm}\includegraphics[scale = 1]{figures/2_Fundamentals/DPT_FD_intro.png}}
 		\caption{\acrshort{fft} of the simulated switching transient showing frequency regions dominated by different waveform phases.}
 	\end{subfigure}
 	\caption{Time-domain switching waveform and corresponding simulated voltage spectrum.}\label{fig:IntroFullSpec}

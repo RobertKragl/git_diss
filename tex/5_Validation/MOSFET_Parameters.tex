@@ -1,15 +1,16 @@
 %!TeX root = main.tex
 %!encoding = UTF-8 Unicode
-\subsection{Influence of MOSFET Parameters}
+\subsection{Influence of Device Parameters}
 \label{sec:MR_MOSFET}
 
 This subsection examines the influence of parameters that are determined by the device engineer during \gls{mosfet} design, rather than by the application engineer during converter design.
 In principle, the presented measurement methodology could also be used to investigate more fundamental design parameters, such as the doping concentration, the cell pitch, or the gate-oxide thickness, which are typically accessible only to the device engineer.
 However, because the measurement setup is built around the D2PAK package, only packaged devices can currently be characterized, rather than dedicated engineering samples with such tailored design variations, which are usually supplied as bare dies on adapter \glspl{pcb}.
 Consequently, this subsection is limited to parameters that vary among commercially available products, namely the input capacitance and the resulting Miller ratio, the active chip area, which is reflected in the current rating, the \gls{sic} technology generation within the Bosch \gls{sic} \gls{mosfet} portfolio, and the semiconductor manufacturer.
-These parameters directly affect the intrinsic switching behavior and, unlike the external parameters discussed in Section~\ref{sec:MR_External}, cannot be tuned by the application engineer once a device has been selected.
+These parameters directly affect the intrinsic switching behavior and, unlike the application parameters discussed in Section~\ref{sec:MR_External}, cannot be tuned by the application engineer once a device has been selected.
 For the first three parameters, the comparison is performed at constant switching losses, so that the differences observed in the frequency-domain spectra can be attributed to the parameter itself rather than to a shift in switching speed.
 The manufacturer comparison instead spans the entire loss-emission trade-off curve of each device.
+Because each variant is represented by a single sample, the observed differences include sample-to-sample variation in addition to the effect of the investigated parameter; small differences between devices should therefore be interpreted with caution.
 
 \subsubsection*{Input Capacitance/Miller Ratio}
 
@@ -157,7 +158,6 @@ Since the average \gls{fom} weighs all frequencies within the \SIrange{30}{200}{
 Since the active chip area is primarily selected by the application engineer to meet the required current rating of the converter, rather than to trade off \gls{em} emissions, this sensitivity is best understood as a design consequence rather than a free parameter.
 Oversizing a device beyond the current rating strictly required by the application therefore entails a trade-off between a higher resonance peak and lower broadband emissions at high frequencies.
 
-\FloatBarrier
 
 \subsubsection*{SiC Device Technology}
 
@@ -230,6 +230,8 @@ The presented measurement methodology thus provides device engineers with direct
 
 \subsubsection*{Benchmarking of SiC MOSFET Manufacturers}
 \label{sec:benchmark}
+xxx Comment: Delete this subsection? xxx
+
 The final comparison addresses the semiconductor manufacturer as the last device-related parameter.
 Unlike the chip-area and technology-generation comparisons, which isolate the parameter of interest by matching a single switching-loss operating point, a comparison of manufacturers at one such point would conflate the parameter under study with each device's individual loss-emission trade-off.
 Instead, this comparison spans the entire trade-off curve of each device.

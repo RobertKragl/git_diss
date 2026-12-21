@@ -2,6 +2,7 @@
 %!encoding = UTF-8 Unicode
 
 \subsection{Probe Architecture and Implementation}
+\label{sec:design_current}
 
 To meet the combined requirements for low insertion resistance, high-frequency response, and a defined output level (Section~\ref{sec:CurrentRequirements}), an active shunt design was chosen.
 The active-shunt concept is adapted from~\cite{shillaber_gigahertz_2020,shillaber_ultrafast_2022}; its dual-channel arrangement follows the voltage-probe architecture in Section~\ref{sec:design_voltage}.
@@ -27,7 +28,7 @@ The active-shunt concept is adapted from~\cite{shillaber_gigahertz_2020,shillabe
 The active shunt is integrated into the power board, which also carries the half-bridge.
 The \gls{pcb} photograph in \fref{fig:ESBActiveShuntPhoto} shows the physical arrangement of the signal chain: the passive shunt sits beside the low-side \gls{dut} \mi{Q}{LS}, followed by the compensation circuit and the separate low-pass and high-pass paths.
 The \gls{davp} connector, gate driver, and active shunt power supply are also shown.
-The three probe stages are described in detail below.
+The three probe stages are described below; component values and detailed derivations are given in Appendix~\ref{app:AShunt}.
 
 
 \begin{figure}[ht]
@@ -50,7 +51,7 @@ The relation therefore creates a trade-off between low insertion resistance and 
 Increasing the shunt resistance raises its passive bandwidth but also increases damping in the commutation loop.
 Conventional passive shunts targeting high bandwidth consequently use comparatively high resistances~\cite{xin_review_2022}, which are unsuitable for low-intrusion \gls{emc} analysis.
 For a parasitic inductance of \SI{250}{pH}, representative of a 0612 shunt package~\cite{cain_parasitic_2026}, \fref{fig:Diss_Current_PassiveShuntCalc} illustrates the trade-off.
-At \SI{1}{m\Omega}, the bandwidth is approximately \SI{636}{kHz}; reaching \SI{500}{MHz} would require approximately \SI{0.79}{\Omega}.
+At \SI{1}{m\Omega}, the bandwidth is approximately \SI{636}{kHz}; reaching \SI{400}{MHz} would require approximately \SI{0.63}{\Omega}.
 Increasing resistance alone therefore cannot meet the bandwidth target without sacrificing low insertion resistance.
 
 \begin{figure}[ht]
@@ -61,7 +62,7 @@ Increasing resistance alone therefore cannot meet the bandwidth target without s
 
 Reducing parasitic inductance alone does not remove this trade-off.
 Physical dimensions and current-carrying capability constrain the achievable inductance~\cite{cain_parasitic_2026}.
-Even the \SI{150}{pH} reported for a coaxial shunt~\cite{wang_high_} gives only approximately \SI{2}{MHz} at \SI{2}{m\Omega}.
+Even the \SI{150}{pH} reported for a coaxial shunt~\cite{wang_high-bandwidth_2024} gives only approximately \SI{2}{MHz} at \SI{2}{m\Omega}.
 The sensing element is therefore designed for low insertion resistance, while the subsequent active stage compensates for its inductive frequency response.
 
 Ten parallel-connected metal-foil resistors~\cite{ohmite_fcsl_2018} provide the low insertion resistance of the passive sensing element.
@@ -116,7 +117,7 @@ The signal is referenced to the negative DC-link potential rather than the \gls{
 The compensation amplifier counteracts the shunt's inductive frequency response.
 Above the shunt's characteristic frequency, its parasitic inductance causes the sensed voltage to rise relative to the resistive response.
 A differential low-pass network offsets this rise so that the output remains proportional to current over the usable frequency range~\cite{shillaber_gigahertz_2020}.
-The circuit is shown in \fref{fig:ESBCompensation}, with component values listed in \tref{tab:CompensationParameters}.
+The circuit is shown in \fref{fig:ESBCompensation}; its component values are listed in Appendix~\ref{app:AShunt_comp}.
 
 \begin{figure}[ht]
 	\centering
@@ -126,32 +127,6 @@ The circuit is shown in \fref{fig:ESBCompensation}, with component values listed
 \end{figure}
 
 
-\begin{table}[ht]
-	\caption{Component values of the active compensation stage.}
-	\label{tab:CompensationParameters}
-	\centering
-	\begin{tabular}{ll}
-		\toprule
-		\textbf{Parameter} &  \textbf{Value} \\
-		\midrule
-		\mi{L}{comp,p}, \mi{L}{comp,n} & \SI{82}{nH} \\
-		\mi{R}{comp,p}, \mi{R}{comp,n} & \SI{13}{\Omega} \\
-		\bottomrule
-	\end{tabular}
-	\hspace{1cm}
-	\begin{tabular}{ll}
-		\toprule
-		\textbf{Parameter} &  \textbf{Value} \\
-		\midrule
-		\mti{OP}{comp} & LTC6409~\cite{linear_technology_ltc6409_2010}\\
-		\mi{R}{1}, \mi{R}{2} & \SI{75}{\Omega} \\
-		\mi{R}{3}, \mi{R}{4} & \SI{120}{\Omega} \\
-		\mi{C}{1}, \mi{C}{2} & \SI{1.3}{pF} \\
-		\mi{R}{5}, \mi{R}{6} & \SI{10}{\Omega} \\
-		\mti{G}{comp}  & 1.6 \\
-		\bottomrule
-	\end{tabular}
-\end{table}
 
 
 In the idealized model, a flat response requires the pole of the compensation network to cancel the zero of the shunt, i.e., their characteristic frequencies must coincide.
@@ -162,28 +137,12 @@ The matching condition is
 	\frac{\mi{R}{shunt}}{2\pi \mi{L}{shunt}} &= \frac{\mi{R}{comp,eff}}{2\pi \mi{L}{comp}}. \label{eq:compensation}
 \end{align}
 
-The effective resistance \mi{R}{comp,eff} accounts for loading by the amplifier's resistor network:
-\begin{align}
-	\mi{R}{comp,eff} &= \mi{R}{comp} \parallel (\mi{R}{1}+\mi{R}{3}) \\
-					 &\approx \mi{R}{comp} \quad \text{for } \mi{R}{comp} \ll \mi{R}{1}+\mi{R}{3}.
-\end{align}
-For the implemented values, $\mi{R}{comp,eff} \approx \SI{12.2}{\Omega}$, so the approximation introduces an error of approximately \SI{6}{\percent}.
-
-When \mi{R}{comp} is small compared with the loading resistance, the matching condition gives the approximate compensation inductance:
-\begin{equation}
-	\mi{L}{comp} \approx \mi{L}{shunt}\cdot\frac{\mi{R}{comp}}{\mi{R}{shunt}}.
-\end{equation}
 
 \Gls{vna} measurements guide the adjustment of the compensation network.
-Transmission is measured from the \gls{mmcx} input \mi{v}{shunt} to the compensation-stage output \mi{v}{comp}.
-For single-ended acquisition, \mi{v}{comp+} connects to the \gls{vna} input.
-The other output, \mi{v}{comp-}, is terminated to ground through \SI{50}{\Omega}, so both amplifier outputs see the same load.
-\fref{fig:VNA_AShunt_comp} compares the responses with and without the discrete compensation inductor.
-
-The response without the discrete inductor does not isolate the shunt's parasitic inductance.
-Its characteristic frequency is approximately \SI{10}{MHz}, corresponding to an apparent shunt inductance of \SI{32}{pH}.
-However, the shunt-to-amplifier traces contribute inductance and already provide partial compensation.
-The apparent \SI{32}{pH} therefore cannot be attributed to the passive shunt alone.
+\fref{fig:VNA_AShunt_comp} compares the transmission from the shunt's \gls{mmcx} measurement port to the compensation-stage output with and without the discrete compensation inductor.
+The response is compensated with a discrete inductance of \SI{82}{nH} and a compensation resistance of \SI{13}{\Omega}.
+Including the inductance of the buried shunt-to-amplifier traces, \eref{eq:compensation} yields an effective shunt inductance of approximately \SI{24}{pH}, corresponding to a characteristic frequency of approximately \SI{13}{MHz}.
+The measurement configuration and the derivation of this estimate are given in Appendix~\ref{app:AShunt_comp}.
 
 \begin{figure}[ht]
 	\centering
@@ -191,25 +150,10 @@ The apparent \SI{32}{pH} therefore cannot be attributed to the passive shunt alo
 	\caption{Frequency response with and without the discrete compensation inductor, illustrating compensation of the passive shunt's inductive response.}\label{fig:VNA_AShunt_comp}
 \end{figure}
 
-The measured response is compensated with a discrete inductance of \SI{82}{nH} and a compensation resistance of \SI{13}{\Omega}.
-Buried differential traces of \SI{2.5}{cm} contribute a calculated additional inductance of approximately \SI{75}{nH}~\cite{saturn_pcb_design_inc._saturn_2024}.
-Including the trace inductance in the effective compensation inductance gives the following shunt-inductance estimate from \eref{eq:compensation}:
 
-\begin{equation}
-	\mi{L}{shunt,calc} = \frac{\mi{R}{shunt}}{\mi{R}{comp}}\cdot \mi{L}{comp,eff} = \frac{\SI{2}{m\Omega}}{\SI{13}{\Omega}}\cdot (\SI{82}{nH}+\SI{75}{nH}) \approx \SI{24}{pH}.
-\end{equation}
-This estimate corresponds to a shunt characteristic frequency of approximately \SI{13}{MHz}.
+A moderate compensation-stage gain of 1.6 limits the bandwidth penalty imposed by the finite gain-bandwidth product of the LTC6409~\cite{linear_technology_ltc6409_2010}.
 
-The amplifier's gain and phase correction are chosen to preserve its usable frequency response.
-Because of the finite gain-bandwidth product of the LTC6409~\cite{linear_technology_ltc6409_2010}, a moderate gain limits the bandwidth penalty of amplification.
-The resistor ratio sets its gain:
-\begin{equation}
-	\mti{G}{comp} = \frac{\mi{R}{3}}{\mi{R}{1}} = 1.6.
-\end{equation}
-Capacitors \mi{C}{1} and \mi{C}{2} compensate for the phase shift associated with parasitic input capacitance~\cite{carter_op_2009}.
-Both capacitors are trimmed to \SI{1.3}{pF} for this layout.
-
-The compensated response does not remain flat across the full \SI{500}{MHz} target range.
+The compensated response does not remain flat across the full \SI{400}{MHz} target range.
 As shown in \fref{fig:VNA_AShunt_comp}, the measured response remains within the \SI{3}{dB} band only up to \SI{369}{MHz}.
 Measurements of all four $S$-parameters in \fref{fig:VNA_AShunt_comp_S} help identify the root cause.
 Reverse transmission \mti{S}{12} increases above approximately \SI{300}{MHz}, indicating a parasitic passive path in parallel to the amplifier between its input and output.
@@ -240,42 +184,11 @@ Each path provides an output for oscilloscope acquisition.
 \subsubsection*{Low-Pass Path}
 The low-pass path amplifies the compensated current signal for time-domain switching analysis.
 A fully differential ADA4927 amplifier~\cite{analog_devices_ada4927_2016} subtracts the two compensation-stage outputs and amplifies their difference.
-\fref{fig:ESBLowpass} shows the circuit, and \tref{tab:LowPassParameters_Shunt} lists its component values.
-
-\begin{figure}[ht]
-	\centering
-	\tikzsetnextfilename{Diss_Lowpass_Shunt_ESB}
-	\import{./figures/5_CurrentProbe/}{"Diss_Lowpass_Shunt_ESB.pdf_tex"}
-	\caption{Circuit of the active current-shunt low-pass stage.}\label{fig:ESBLowpass}
-\end{figure}
-\FloatBarrier
-
-Single-ended acquisition of the oscilloscope input uses one of the low-pass amplifier's two differential outputs.
-The oscilloscope loads this output with \SI{50}{\Omega}.
-The other output is terminated to ground through \mi{R}{12} = \SI{60}{\Omega}, matching the series combination of \mi{R}{11} and the oscilloscope input.
-This balanced loading helps preserve common-mode rejection~\cite{carter_op_2009}.
-
-The following nominal gain and transimpedance expressions assume symmetric resistor values in both differential branches.
-Here, \mi{R}{5} = \mi{R}{6}, \mi{R}{7} = \mi{R}{8}, and \mi{R}{9} = \mi{R}{10}, as implemented in this design.
-Because only one output is measured, its voltage is half the differential output voltage.
-The resulting low-pass stage gain is
+With a single-ended stage gain of $\mti{G}{LP} = 2.25$ and an output-loading factor of $\mti{G}{out} \approx 0.83$, the nominal low-frequency transimpedance at the oscilloscope is
 \begin{equation}
-	\mti{G}{LP} = \frac{\mi{v}{LP}}{\mi{v}{comp}} = \frac{1}{2}\cdot\frac{\mi{R}{9}}{\mi{R}{7}+\mi{R}{5}} = 2.25.
+	\frac{\mi{v}{LP}}{\mi{i}{S}} = \mti{G}{shunt}\cdot\mti{G}{comp}\cdot\mti{G}{LP}\cdot\mti{G}{out} \approx \SI{6}{mV/A}.
 \end{equation}
-The compensation amplifier's output resistor \mi{R}{5} is in series with the subtractor input resistor \mi{R}{7}, giving an effective input resistance of \mi{R}{7}+\mi{R}{5}.
-
-The output resistor \mi{R}{11} forms a voltage divider with the oscilloscope input resistance \mi{R}{osci}.
-The fraction of the amplifier output measured at the oscilloscope is
-\begin{equation}
-	\mti{G}{out} = \frac{\mi{R}{osci}}{\mi{R}{11} + \mi{R}{osci}} = \frac{\SI{50}{\Omega}}{\SI{10}{\Omega} + \SI{50}{\Omega}} = 0.83.
-\end{equation}
-
-Combining the shunt sensitivity, amplifier gains, and output divider gives the nominal low-frequency transimpedance at the oscilloscope:
-\begin{align}
-	\frac{\mi{v}{LP}}{\mi{i}{S}} &= \mti{G}{shunt}\cdot\mti{G}{comp}\cdot\mti{G}{LP}\cdot\mti{G}{out} \\
-				&= \SI{2}{mV/A}\cdot 1.6\cdot 2.25\cdot 0.83 \\
-				&= \SI{6}{mV/A}.
-\end{align}
+The circuit, component values, and gain derivation are given in Appendix~\ref{app:AShunt_LP}.
 
 The nominal transimpedance determines the output voltage for a given shunt current.
 At the maximum current of \SI{150}{A}, the low-pass output therefore reaches approximately \SI{0.9}{V} at the oscilloscope, corresponding to approximately \SI{1.1}{V} at the amplifier output.
@@ -284,22 +197,6 @@ It therefore uses a higher supply range (\SI{\pm5}{\volt}) than the compensation
 The larger output signal also provides more margin above the oscilloscope noise floor.
 This amplifier choice comes at the cost of bandwidth, which is acceptable because low-pass analysis is limited to spectral components distinguishable above the noise floor.
 
-\begin{table}[ht]
-	\caption{Component values of the low-pass amplifier stage.}
-	\label{tab:LowPassParameters_Shunt}
-	\centering
-	\begin{tabular}{ll}
-		\toprule
-		\textbf{Parameter} &  \textbf{Value} \\
-		\midrule
-		\mti{OP}{LP} & ADA4927~\cite{analog_devices_ada4927_2016}\\
-		\mi{R}{7}, \mi{R}{8} & \SI{30}{\Omega} \\
-		\mi{R}{9}, \mi{R}{10} & \SI{180}{\Omega} \\
-		\mi{R}{11} & \SI{10}{\Omega} \\
-		\mi{R}{12} & \SI{60}{\Omega} \\
-		\bottomrule
-	\end{tabular}
-\end{table}
 \FloatBarrier
 
 \subsubsection*{High-Pass Path}
@@ -308,7 +205,7 @@ Above the frequency set by the rise time, the envelope of the commutation-curren
 Two cascaded first-order high-pass stages provide an approximately \SI{+40}{dB/dec} rising response below their corner frequencies, which compensates for this decrease.
 This equalization reduces the amplitude range presented to the oscilloscope.
 As in the voltage probe, the path is not intended to reproduce the original time-domain waveform.
-The circuit and component values are shown in \fref{fig:ESBHighpass} and \tref{tab:ComponentsHighPass_Shunt}.
+The circuit is shown in \fref{fig:ESBHighpass}; its component values and nominal transfer functions are given in Appendix~\ref{app:AShunt_HP}.
 
 \begin{figure}[ht]
 	\centering
@@ -335,15 +232,6 @@ The final stage, \mti{OP}{HP3}, a THS4302~\cite{texas_instrument_ths4302_2002}, 
 Matched resistor ratios in its positive and negative input branches give both signals equal gain.
 This balance is necessary for the output to represent their amplified difference.
 
-For ideal amplifiers, the stage transfer functions include the series output resistors of the preceding stages.
-Capacitors \mi{C}{9}, \mi{C}{10}, \mi{C}{13}, and \mi{C}{14} trim the amplifier poles and are omitted from this nominal model:
-\begin{align}
-	\mti{G}{HP1}(s) &= \frac{s\mi{C}{7}\mi{R}{15}}{1+s\mi{C}{7}(\mi{R}{5}+\mi{R}{13})} \\
-	\mti{G}{HP2}(s) &= \frac{s\mi{C}{11}\mi{R}{21}}{1+s\mi{C}{11}(\mi{R}{17}+\mi{R}{19})} \\
-	\mti{G}{HP3} &= \frac{\mi{R}{f}}{\mi{R}{24}+\mi{R}{g}} \\
-	\mti{G}{out} &= \frac{\mi{R}{osci}}{\mi{R}{27}+\mi{R}{osci}}.
-\end{align}
-Here, \mi{R}{osci} is the \SI{50}{\Omega} oscilloscope input resistance.
 The current high-pass path prioritizes gain because the low-resistance shunt produces a much smaller signal than the voltage probe.
 In the voltage probe, the stage gains can be distributed to improve noise performance.
 Here, the small current-probe signal requires as much amplification as the usable bandwidth permits.
@@ -351,10 +239,6 @@ Both high-pass stages therefore use equal resistor-only gain ratios of $\mi{R}{1
 Increasing either gain further would reduce usable bandwidth because of the finite gain-bandwidth product~\cite{linear_technology_ltc6409_2010,carter_op_2009}.
 The selected distribution thus prioritizes the oscilloscope signal level under the bandwidth constraint.
 
-The gain at the oscilloscope is the product of the three stage gains and the output-loading factor:
-\begin{equation}
-	\mti{G}{HP,osci}(s) = \frac{\mi{v}{HP,osci}(s)}{\mi{v}{comp}(s)} = \mti{G}{HP1}(s)\cdot\mti{G}{HP2}(s)\cdot\mti{G}{HP3}\cdot\mti{G}{out}.
-\end{equation}
 
 Above the input poles, the nominal transfer functions approach resistor-limited gains.
 Finite amplifier bandwidth can limit the realized response before those poles are reached.
@@ -362,49 +246,6 @@ The usable equalization range must therefore be established by the small-signal 
 
 
 
-\begin{table}[ht]
-	\caption{Component values of the high-pass path.}
-	\label{tab:ComponentsHighPass_Shunt}
-	\centering
-	\begin{tabular}[t]{l l}
-		\toprule
-		\textbf{Parameter} & \textbf{Value}\\
-		\midrule
-		\mti{OP}{HP1} & LTC6409~\cite{linear_technology_ltc6409_2010}\\
-		\mi{C}{7}, \mi{C}{8} & \SI{6}{pF}\\
-		\mi{R}{13}, \mi{R}{14} & \SI{30}{\Omega}\\
-		\mi{R}{15}, \mi{R}{16} & \SI{260}{\Omega}\\	
-		\mi{C}{9}, \mi{C}{10} & \SI{0.8}{pF}\\
-		\mi{R}{17}, \mi{R}{18} & \SI{10}{\Omega}\\
-		\bottomrule
-	\end{tabular}
-	\hspace{0.5cm}
-	\begin{tabular}[t]{l l} 
-		\toprule
-		\textbf{Parameter} & \textbf{Value}\\
-		\midrule
-		\mti{OP}{HP2} & LTC6409~\cite{linear_technology_ltc6409_2010}\\
-		\mi{C}{11}, \mi{C}{12} & \SI{6}{pF}\\
-		\mi{R}{19}, \mi{R}{20} & \SI{30}{\Omega}\\		
-		\mi{R}{21}, \mi{R}{22} & \SI{260}{\Omega}\\		
-		\mi{C}{13}, \mi{C}{14} & \SI{0.8}{pF}\\
-		\mi{R}{23}, \mi{R}{24} & \SI{10}{\Omega}\\
-		\bottomrule
-	\end{tabular}
-	\hspace{0.5cm}
-	\begin{tabular}[t]{l l}
-		\toprule
-		\textbf{Parameter} & \textbf{Value}\\
-		\midrule
-		\mti{OP}{HP3} & THS4302~\cite{texas_instrument_ths4302_2002}\\
-		\mi{R}{25} & \SI{50}{\Omega}\\		
-		\mi{R}{26} & \SI{200}{\Omega}\\
-		\mi{R}{g} & \SI{50}{\Omega}\\		
-		\mi{R}{f} & \SI{200}{\Omega}\\	
-		\mi{R}{27} & \SI{10}{\Omega}\\
-		\bottomrule
-	\end{tabular}
-\end{table}
 
 
 
